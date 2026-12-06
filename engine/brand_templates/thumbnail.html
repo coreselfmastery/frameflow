@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family:'Anton'; src:url('../../assets/fonts/Anton.ttf'); }
+@font-face { font-family:'JetBrains Mono'; src:url('../../assets/fonts/JetBrainsMono.ttf'); }
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#05080F;color:#F4F7FB;font-family:'Anton',sans-serif;position:relative;display:flex;flex-direction:column;justify-content:center;padding:64px 80px;}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:64px 64px;}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;top:-350px;right:-150px;opacity:0.22;}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:24px;letter-spacing:0.28em;margin-bottom:20px;z-index:2;}
+.l1{font-size:108px;line-height:0.95;z-index:2;}
+.l2{font-size:112px;line-height:0.95;margin-top:8px;z-index:2;}
+.sub{font-family:'JetBrains Mono',monospace;font-size:26px;letter-spacing:0.2em;color:#8C99AD;margin-top:34px;z-index:2;}
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="glow" id="glow"></div>
+<div class="kicker" id="kick"></div>
+<div class="l1" id="l1"></div>
+<div class="l2" id="l2"></div>
+<div class="sub" id="sub"></div>
+<script>
+const p = new URLSearchParams(location.search);
+const accent = p.get('accent') || '#F0C24B';
+const bg0 = p.get('bg0') || '#05080F';
+document.body.style.background = bg0;
+document.getElementById('glow').style.background = `radial-gradient(circle, ${accent}, transparent 68%)`;
+document.getElementById('kick').style.color = accent;
+document.getElementById('kick').textContent = p.get('brand') || 'FRAMEFLOW STUDIO';
+document.getElementById('l1').textContent = p.get('l1') || 'THE HIDDEN';
+document.getElementById('l2').style.color = accent;
+document.getElementById('l2').textContent = p.get('l2') || 'DESIGN';
+document.getElementById('sub').textContent = p.get('sub') || '';
+</script>
+</body>
+</html>

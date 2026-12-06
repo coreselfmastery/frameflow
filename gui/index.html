@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrameFlow — Linux Motion Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <div class="brand-name">FRAMEFLOW</div>
+          <div class="brand-sub">LINUX VIDEO STUDIO</div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-btn active" data-view="director">Channel &amp; Prompt</button>
+        <button class="nav-btn" data-view="storyboard">Beat Storyboard</button>
+        <button class="nav-btn" data-view="outputs">Rendered Outputs</button>
+        <button class="nav-btn" data-view="settings">API Keys &amp; Setup</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">PROJECTS</div>
+        <div id="projectList" class="project-list"></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="crumbs" id="crumbs">Projects / demo_fast</div>
+        <div class="topbar-actions">
+          <span id="keyIndicator" class="key-status">Checking API key...</span>
+          <button id="btnRenderTop" class="btn btn-primary">Render Video</button>
+        </div>
+      </header>
+
+      <section id="view-director" class="view active">
+        <div class="panel-grid">
+          <div class="panel">
+            <h2 class="panel-title">Create Any Channel &amp; Episode</h2>
+            <p class="panel-desc">Describe your channel identity and episode topic. FrameFlow builds a fast sentence-by-sentence storyboard with kinetic captions, matched stock photos, animated backgrounds, and 34 SFX cues.</p>
+
+            <div class="form-row">
+              <label for="inChannelPrompt">Channel Prompt &amp; Niche</label>
+              <textarea id="inChannelPrompt" rows="3" placeholder="e.g. Fast-paced investigative AI & tech channel exposing hidden engineering bottlenecks in sleek dark cyan style..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <label for="inTopic">Episode Topic / Hook</label>
+              <input id="inTopic" type="text" placeholder="e.g. Why 90% of AI wrappers fail within 6 months">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="inFormat">Format &amp; Pacing</label>
+                <select id="inFormat">
+                  <option value="reel_30s">Fast Vertical Reel (~30s, 12–14 cuts)</option>
+                  <option value="reel_60s">Vertical Short (~60s, 20+ cuts)</option>
+                  <option value="full_doc">Widescreen Documentary (16:9, 45+ cuts)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="inTheme">Visual Theme</label>
+                <select id="inTheme"></select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="inCaption">Motion Caption Style</label>
+                <select id="inCaption">
+                  <option value="auto">Auto (Match Theme)</option>
+                  <option value="popHighlight">Pop Highlight Dock</option>
+                  <option value="kineticStack">Kinetic Stack Punch</option>
+                  <option value="slideSweep">Slide Sweep Bar</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="inVoice">Narrator Voice</label>
+                <select id="inVoice"></select>
+              </div>
+            </div>
+
+            <div class="action-bar">
+              <button id="btnGenerate" class="btn btn-primary">Generate AI Beat Plan</button>
+              <button id="btnLoadEditor" class="btn btn-ghost">Inspect Current Storyboard</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">Render Pipeline Log</h2>
+            <p class="panel-desc">Live progress across stock matching, voiceover synthesis, Playwright frame capture, and 48kHz audio mixing.</p>
+            <div class="render-opts">
+              <label class="chk"><input type="checkbox" id="chkLocalTts"> Use Linux offline TTS fallback (no API audio quota)</label>
+              <label class="chk"><input type="checkbox" id="chkForce"> Force re-render all frames</label>
+            </div>
+            <pre id="renderLog" class="console-box">Ready. Select a project or generate a new beat plan to render.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-storyboard" class="view">
+        <div class="panel">
+          <div class="sb-header">
+            <div>
+              <h2 class="panel-title" id="sbTitle">Beat Storyboard</h2>
+              <p class="panel-desc" id="sbSub">Every spoken sentence triggers a distinct motion-design scene and transition.</p>
+            </div>
+            <button id="btnSaveBeats" class="btn btn-ghost">Save Edits</button>
+          </div>
+          <div id="beatsList" class="beats-grid"></div>
+        </div>
+      </section>
+
+      <section id="view-outputs" class="view">
+        <div class="panel">
+          <h2 class="panel-title">Rendered Videos &amp; Thumbnails</h2>
+          <p class="panel-desc">Generated MP4 exports and thumbnails for the selected project.</p>
+          <div id="outputsGrid" class="outputs-grid"></div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="panel max-w-2xl">
+          <h2 class="panel-title">API Keys &amp; Local Linux Configuration</h2>
+          <p class="panel-desc">Keys are stored strictly locally in <code>~/.frameflow/config.json</code> (0600 permissions) on your Linux machine and never committed or exposed.</p>
+
+          <div class="form-row">
+            <label for="inGeminiKey">Gemini API Key (AI Director + Gemini TTS)</label>
+            <input id="inGeminiKey" type="password" placeholder="Enter new GEMINI_API_KEY to save locally">
+            <div class="hint" id="geminiHint">Checking status...</div>
+          </div>
+
+          <div class="form-row">
+            <label for="inPexelsKey">Pexels API Key (Optional — Openverse &amp; Wikimedia work free without a key)</label>
+            <input id="inPexelsKey" type="password" placeholder="Optional PEXELS_API_KEY">
+          </div>
+
+          <div class="action-bar">
+            <button id="btnSaveKeys" class="btn btn-primary">Save Keys Locally</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

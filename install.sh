@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# FrameFlow — Linux-only one-command installer
+set -euo pipefail
+
+if [ "$(uname -s)" != "Linux" ]; then
+  echo "FrameFlow is built for Linux systems only."
+  exit 1
+fi
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+echo "==> Installing system dependencies (requires sudo for apt/dnf/pacman if missing)..."
+if command -v apt-get >/dev/null 2>&1; then
+  SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
+  $SUDO apt-get update -qq
+  $SUDO apt-get install -y -qq ffmpeg fontconfig python3 python3-pip espeak-ng chromium curl || \
+  $SUDO apt-get install -y -qq ffmpeg fontconfig python3 python3-pip espeak-ng chromium-browser curl || true
+fi
+
+echo "==> Installing Python audio/imaging libraries (numpy, scipy, pillow)..."
+python3 -c "import numpy, scipy, PIL" 2>/dev/null || \
+  pip3 install --user --break-system-packages numpy scipy pillow || \
+  pip3 install --user numpy scipy pillow
+
+echo "==> Installing Node dependencies (@google/genai, express, playwright-core, gsap)..."
+npm install --no-audit --no-fund
+
+echo "==> Installing local fonts..."
+mkdir -p ~/.local/share/fonts
+cp -f "$ROOT"/assets/fonts/*.ttf ~/.local/share/fonts/
+fc-cache -f ~/.local/share/fonts >/dev/null 2>&1 || true
+
+echo "==> Synthesizing 34 SFX clips & 5 BGM loops..."
+python3 "$ROOT/engine/audio_synth.py"
+
+echo "==> Linking 'frameflow' CLI command & desktop launcher..."
+chmod +x "$ROOT/bin/frameflow.mjs"
+mkdir -p ~/.local/bin ~/.local/share/applications
+ln -sf "$ROOT/bin/frameflow.mjs" ~/.local/bin/frameflow
+
+cat > ~/.local/share/applications/frameflow.desktop <<EOF
+[Desktop Entry]
+Name=FrameFlow Video Studio
+Comment=Fast-paced AI Motion Video Editor for Linux
+Exec=$HOME/.local/bin/frameflow gui
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;
+EOF
+
+echo ""
+echo "FrameFlow installed successfully!"
+echo "Make sure ~/.local/bin is in your PATH, then launch with:"
+echo "  frameflow gui"

@@ -1,0 +1,21 @@
+{
+  "name": "frameflow",
+  "version": "1.0.0",
+  "description": "FrameFlow — Fast-paced Linux AI motion-design video editor (Gemini Director + GSAP Chromium Renderer + Procedural Audio Engine)",
+  "type": "module",
+  "bin": {
+    "frameflow": "./bin/frameflow.mjs"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "gui": "node bin/frameflow.mjs gui",
+    "synth": "python3 engine/audio_synth.py",
+    "smoke": "node bin/frameflow.mjs smoke"
+  },
+  "dependencies": {
+    "@google/genai": "*",
+    "express": "^4.21.2",
+    "gsap": "*",
+    "playwright-core": "*"
+  }
+}

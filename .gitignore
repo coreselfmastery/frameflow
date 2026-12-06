@@ -1,0 +1,16 @@
+node_modules/
+.env
+.frameflow/
+assets/audio/bgm/*.wav
+assets/audio/sfx/*.wav
+assets/images/*.jpg
+projects/*/build/
+projects/*/output/
+projects/*/scenes/
+projects/*/assets/
+build/
+output/
+*.log
+__pycache__/
+*.pyc
+.DS_Store

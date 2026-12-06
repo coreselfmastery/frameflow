@@ -1,0 +1,270 @@
+/* FrameFlow Motion Design System v3.0 (Fast Software Compositor + Multi-Theme) */
+:root {
+  --bg0: #05080F;
+  --bg1: #09111F;
+  --panel: #0D1728;
+  --panel2: #111F36;
+  --accent: #F0C24B;
+  --accent-l: #F8DF8E;
+  --accent-d: #B8892D;
+  --accent2: #38BDF8;
+  --danger: #FF4B55;
+  --success: #22C55E;
+  --text: #F4F7FB;
+  --muted: #8C99AD;
+  --grid: rgba(240, 194, 75, 0.065);
+  /* Legacy color aliases for compatibility */
+  --gold: var(--accent);
+  --gold-l: var(--accent-l);
+  --gold-d: var(--accent-d);
+  --red: var(--danger);
+  --green: var(--success);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg0); }
+body { font-family: 'Inter', sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+.anton { font-family: 'Anton', sans-serif; }
+.mono  { font-family: 'JetBrains Mono', monospace; }
+
+@font-face { font-family: 'Anton'; src: url('../../assets/fonts/Anton.ttf'); font-display: block; }
+@font-face { font-family: 'Inter'; src: url('../../assets/fonts/Inter.ttf'); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../../assets/fonts/JetBrainsMono.ttf'); font-weight: 100 800; font-display: block; }
+@font-face { font-family: 'Archivo Black'; src: url('../../assets/fonts/ArchivoBlack.ttf'); font-display: block; }
+
+.scene-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(125% 95% at 50% 0%, var(--bg1) 0%, var(--bg0) 68%, #020307 100%);
+}
+
+/* 6 Procedural Animated Background Modes */
+.bg-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.scene-grid {
+  position: absolute; inset: -140px;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(84% 76% at 50% 45%, #000 32%, transparent 100%);
+}
+
+.bg-ledger-lines {
+  position: absolute; inset: -140px;
+  background-image: repeating-linear-gradient(
+    -35deg,
+    transparent 0px,
+    transparent 34px,
+    var(--grid) 34px,
+    var(--grid) 35px
+  );
+  -webkit-mask-image: radial-gradient(85% 80% at 50% 50%, #000 30%, transparent 100%);
+}
+
+.bg-scanline {
+  position: absolute; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.25;
+}
+
+.bg-beam-a {
+  position: absolute; width: 65vw; height: 140vh; top: -20vh; left: -12vw;
+  background: linear-gradient(115deg, transparent 15%, var(--grid) 50%, transparent 85%);
+  transform-origin: top center;
+}
+.bg-beam-b {
+  position: absolute; width: 55vw; height: 140vh; top: -20vh; right: -10vw;
+  background: linear-gradient(245deg, transparent 20%, rgba(255,255,255,0.03) 50%, transparent 80%);
+  transform-origin: top center;
+}
+
+.bg-prism-shard {
+  position: absolute;
+  border: 1px solid var(--grid);
+  background: linear-gradient(145deg, rgba(255,255,255,0.025), transparent 65%);
+}
+
+.bg-waveform {
+  position: absolute; left: 6%; right: 6%; bottom: 11%; height: 180px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  opacity: 0.22; pointer-events: none;
+}
+.bg-wave-bar {
+  flex: 1; background: linear-gradient(180deg, var(--accent), transparent);
+  border-radius: 4px 4px 0 0; min-height: 16px;
+}
+
+.bg-radar-wrap {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  opacity: 0.42; pointer-events: none;
+}
+.bg-radar-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid var(--grid);
+}
+.bg-radar-sweep {
+  position: absolute; width: 920px; height: 920px; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--grid) 0deg, transparent 58deg, transparent 360deg);
+}
+
+.gold-glow {
+  position: absolute; width: 64vw; height: 64vw; border-radius: 50%;
+  background: radial-gradient(circle, var(--grid) 0%, transparent 66%);
+  top: -22vw; left: 50%; transform: translateX(-50%);
+}
+.ambient-orb {
+  position: absolute; width: 48vw; height: 48vw; border-radius: 50%;
+  background: radial-gradient(circle, var(--grid) 0%, transparent 68%);
+  bottom: -16vw; right: -8vw;
+}
+.ambient-orb-2 {
+  position: absolute; width: 42vw; height: 42vw; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 75, 85, 0.065) 0%, transparent 68%);
+  top: 16%; left: -12vw;
+}
+
+.particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ptcl {
+  position: absolute; border-radius: 50%;
+  background: var(--accent-l);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.scene-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(94% 94% at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.68) 100%);
+}
+
+.cam-wrap { position: absolute; inset: 0; overflow: hidden; }
+#cam, #cam-imp { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.stage { position: absolute; inset: 0; }
+
+/* Watermark, Chapter Chip & Top HUD */
+.wm {
+  position: absolute; left: 56px; bottom: 40px;
+  display: flex; align-items: center; gap: 14px; opacity: 0.88; z-index: 20;
+}
+.wm .mark {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-l), var(--accent-d));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+.wm .txt {
+  font-family: 'Anton'; font-size: 22px; letter-spacing: 0.2em; color: var(--text);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+.wm .txt span { color: var(--accent); }
+
+.chapchip {
+  position: absolute; top: 40px; left: 56px;
+  display: flex; align-items: center; gap: 12px; z-index: 20;
+}
+.chapchip .dot { width: 10px; height: 10px; border-radius: 2px; background: var(--accent); }
+.chapchip .lbl { font-family: 'JetBrains Mono'; font-size: 16px; letter-spacing: 0.26em; color: var(--muted); }
+
+.hud-tr {
+  position: absolute; top: 40px; right: 56px;
+  display: flex; align-items: center; gap: 12px; z-index: 20; opacity: 0.78;
+}
+.hud-tr .rec { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.hud-tr .lbl { font-family: 'JetBrains Mono'; font-size: 14px; letter-spacing: 0.24em; color: var(--muted); }
+.hud-tr .meter { width: 52px; height: 3px; background: rgba(255, 255, 255, 0.12); border-radius: 2px; overflow: hidden; }
+.hud-tr .meter-fill { height: 100%; width: 40%; background: var(--accent); }
+
+.progress { position: absolute; top: 0; left: 0; height: 6px; width: 100%; background: rgba(255, 255, 255, 0.08); z-index: 35; }
+.progress .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-d), var(--accent-l)); }
+
+.reel .wm { left: 38px; bottom: 130px; transform: scale(0.88); transform-origin: bottom left; }
+.reel .chapchip { top: 64px; left: 38px; }
+.reel .hud-tr { top: 64px; right: 38px; }
+
+/* Typography & Shared Components */
+.kicker { font-family: 'JetBrains Mono'; letter-spacing: 0.32em; color: var(--accent); font-size: 20px; }
+.bignum { font-family: 'Anton'; color: var(--text); line-height: 0.94; }
+.sub-stat { border-left: 3px solid var(--accent); padding-left: 18px; }
+.divline { height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); position: relative; }
+
+.pill {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px; padding: 10px 24px;
+  font-family: 'JetBrains Mono'; letter-spacing: 0.22em; color: var(--accent-l); font-size: 16px;
+  background: rgba(13, 23, 40, 0.88);
+}
+
+.card {
+  background: linear-gradient(165deg, rgba(16, 29, 52, 0.92), rgba(9, 16, 30, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  position: relative; overflow: hidden;
+}
+
+.sheen-sweep {
+  position: absolute; top: -20%; left: -45%; width: 35%; height: 140%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+  transform: skewX(-18deg); pointer-events: none;
+}
+
+.fx-flare {
+  position: fixed; inset: 0; pointer-events: none; z-index: 99998; opacity: 0;
+  background: radial-gradient(60% 45% at 50% 50%, rgba(255, 255, 255, 0.26) 0%, var(--grid) 45%, transparent 75%);
+}
+
+/* Motion-Design Kinetic Captions */
+.kcap-wrap {
+  position: absolute; left: 0; right: 0; bottom: 72px;
+  display: flex; justify-content: center; align-items: center;
+  pointer-events: none; z-index: 45; padding: 0 110px;
+}
+.reel .kcap-wrap {
+  bottom: 310px; padding: 0 48px;
+}
+.kcap-box {
+  position: relative;
+  display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  gap: 10px 20px; padding: 14px 32px; border-radius: 14px;
+  background: rgba(4, 7, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.58);
+}
+.reel .kcap-box {
+  padding: 16px 30px; gap: 12px 22px; max-width: 960px;
+}
+.kcap-word {
+  display: inline-block;
+  font-family: 'Anton', sans-serif;
+  font-size: 46px; line-height: 1.06; letter-spacing: 0.04em; margin: 0 2px;
+  color: rgba(244, 247, 251, 0.55);
+  text-transform: uppercase;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+  transform-origin: center bottom;
+}
+.reel .kcap-word { font-size: 56px; }
+
+.kcap-word.active { color: var(--accent); }
+.kcap-word.spoken { color: var(--text); }
+
+.kcap-bar {
+  position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px;
+  border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden;
+}
+.kcap-bar-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-l));
+}
+
+/* Kinetic Stack Style */
+.kcap-stack .kcap-box {
+  background: transparent; border: none; box-shadow: none; padding: 8px 18px;
+}
+.kcap-stack .kcap-word {
+  font-family: 'Archivo Black', 'Anton', sans-serif;
+  font-size: 52px; color: var(--text);
+  -webkit-text-stroke: 2px rgba(5, 8, 15, 0.9);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.95);
+}
+.reel .kcap-stack .kcap-word { font-size: 62px; }
+.kcap-stack .kcap-word.active {
+  color: var(--accent);
+}

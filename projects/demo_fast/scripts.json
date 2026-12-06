@@ -1,0 +1,251 @@
+{
+  "episodeTitle": "WHY 90% OF APPS FAIL IN 90 DAYS",
+  "hookSubtitle": "THE SILENT RETENTION CLIFF NOBODY MEASURES",
+  "format": "reel_30s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "channel": {
+    "name": "SIGNAL LABS",
+    "handle": "@signallabs",
+    "tagline": "TECH & PRODUCT REALITY",
+    "themePreset": "cyber_cyan",
+    "bgStyle": "auto",
+    "captionStyle": "popHighlight",
+    "bgmStyle": "bgm_tech_pulse",
+    "voice": "Kore"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "HOOK",
+      "text": "Ninety percent of launched apps die within ninety days.",
+      "builder": "statcount",
+      "trans": "zoomThrough",
+      "bgStyle": "radar",
+      "params": {
+        "kicker": "THE RETENTION CLIFF",
+        "to": 90,
+        "suffix": "%",
+        "size": 250,
+        "color": "var(--danger)",
+        "label": "FAIL IN 90 DAYS"
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "HOOK",
+      "text": "Not because the code broke.",
+      "builder": "reeltext",
+      "trans": "glitchCut",
+      "bgStyle": "spotlight",
+      "params": {
+        "lines": [
+          {
+            "text": "NOT",
+            "size": 170,
+            "color": "var(--accent)"
+          },
+          {
+            "text": "BAD CODE",
+            "size": 120,
+            "color": "var(--text)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "REALITY",
+      "text": "Founders obsess over dark mode and landing animations.",
+      "builder": "stock",
+      "trans": "whipLeft",
+      "bgStyle": "blueprint",
+      "stockQuery": "software developer coding computer dark screen",
+      "params": {
+        "tag": "EXHIBIT // 01",
+        "badge": "BUILDING IN A VACUUM"
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "REALITY",
+      "text": "Meanwhile users vanish three minutes after signing up.",
+      "builder": "meter",
+      "trans": "diagSlice",
+      "bgStyle": "waveform",
+      "params": {
+        "kicker": "DAY-1 DROP OFF",
+        "value": 78,
+        "suffix": "%",
+        "label": "NEVER RETURN AFTER SIGNUP",
+        "color": "var(--danger)"
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "DATA",
+      "text": "Look at the brutal math behind retention curves.",
+      "builder": "section",
+      "trans": "curtainSplit",
+      "bgStyle": "prism",
+      "params": {
+        "num": 1,
+        "totalChapters": 3,
+        "kicker": "CHAPTER 01",
+        "title": "THE SILENT CHURN",
+        "sub": "WHERE USERS ACTUALLY LEAVE"
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "DATA",
+      "text": "Day one loses seventy percent of cold installs.",
+      "builder": "barchart",
+      "trans": "whipRight",
+      "bgStyle": "ledger",
+      "params": {
+        "kicker": "ACTIVE USERS REMAINING",
+        "bars": [
+          {
+            "label": "DAY 1",
+            "value": "30%",
+            "color": "var(--accent)",
+            "h": 0.9
+          },
+          {
+            "label": "DAY 7",
+            "value": "12%",
+            "color": "var(--accent2)",
+            "h": 0.4
+          },
+          {
+            "label": "DAY 30",
+            "value": "4%",
+            "color": "var(--danger)",
+            "h": 0.16
+          }
+        ]
+      }
+    },
+    {
+      "id": "b07",
+      "chapter": "SECRET",
+      "text": "The winners flip the order completely backwards.",
+      "builder": "reelsplit",
+      "trans": "slideUp",
+      "bgStyle": "radar",
+      "params": {
+        "a": {
+          "v": "BUILD",
+          "l": "MOST TEAMS",
+          "color": "var(--muted)"
+        },
+        "b": {
+          "v": "SELL",
+          "l": "WINNERS FIRST",
+          "color": "var(--accent)"
+        },
+        "punch": "VALIDATE BEFORE CODE"
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "SECRET",
+      "text": "They solve one painful workflow before writing feature two.",
+      "builder": "split_screen",
+      "trans": "irisDiamond",
+      "bgStyle": "blueprint",
+      "stockQuery": "team analytics dashboard strategy meeting",
+      "params": {
+        "kicker": "RULE 01",
+        "title": "ONE PAINFUL WORKFLOW",
+        "badge": "LASER FOCUS",
+        "sub": "CUT 80% OF EXTRA FEATURES"
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "SYSTEM",
+      "text": "First, kill every friction step in onboarding.",
+      "builder": "bullets_pop",
+      "trans": "whipLeft",
+      "bgStyle": "waveform",
+      "params": {
+        "kicker": "THE 3-STEP FIX",
+        "items": [
+          "CUT SIGNUP FRICTION",
+          "DELIVER VALUE IN 30 SECONDS",
+          "TRACK REAL RETENTION"
+        ]
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "PROOF",
+      "text": "Second, measure weekly active habits, not vanity clicks.",
+      "builder": "redacted",
+      "trans": "glitchCut",
+      "bgStyle": "spotlight",
+      "params": {
+        "kicker": "TRUTH METRIC",
+        "lines": [
+          {
+            "text": "VANITY DOWNLOADS LIE.",
+            "highlight": false,
+            "redact": true
+          },
+          {
+            "text": "WEEKLY RETENTION WINS.",
+            "highlight": true,
+            "redact": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "b11",
+      "chapter": "SHIFT",
+      "text": "One clear outcome beats fifty unused buttons.",
+      "builder": "kinetic_quote",
+      "trans": "zoomThrough",
+      "bgStyle": "prism",
+      "params": {
+        "quote": "ONE SHARP SOLUTION BEATS FIFTY BROKEN PROMISES.",
+        "author": "PRODUCT RULE #1",
+        "size": 54
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "CLOSE",
+      "text": "Ship faster, listen harder, and build what people keep.",
+      "builder": "reel_beat",
+      "trans": "diagSlice",
+      "bgStyle": "radar",
+      "stockQuery": "futuristic technology abstract neon light",
+      "params": {
+        "kicker": "THE PLAYBOOK",
+        "stat": "3\u00d7",
+        "title": "BETTER SURVIVAL ODDS"
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "CTA",
+      "text": "Follow Signal Labs for the full teardown tomorrow.",
+      "builder": "reelcta",
+      "trans": "curtainSplit",
+      "bgStyle": "blueprint",
+      "params": {
+        "pill": "NEW TEARDOWNS WEEKLY",
+        "title": "BUILD WHAT STICKS",
+        "rows": [
+          "REAL METRICS",
+          "ZERO HYPE",
+          "FAST BREAKDOWNS"
+        ],
+        "cta": "FOLLOW SIGNAL LABS"
+      }
+    }
+  ]
+}
