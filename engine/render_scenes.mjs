@@ -46,6 +46,7 @@ export async function renderProject(projectDir, opts = {}) {
       '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--force-color-profile=srgb',
       '--hide-scrollbars', '--mute-audio', '--force-device-scale-factor=1', '--font-render-hinting=none',
       '--disable-lcd-text', '--disable-features=CalculateNativeWinOcclusion',
+      '--enable-unsafe-swiftshader',
     ],
   });
 
@@ -108,6 +109,8 @@ export async function renderProject(projectDir, opts = {}) {
         }
         fs.rmSync(dir, { recursive: true, force: true });
         fs.mkdirSync(dir, { recursive: true });
+        /* v5: invalidate stale assembled segment for this scene */
+        try { fs.rmSync(path.join(buildDir, 'segments', s.name + '.mp4'), { force: true }); } catch {}
         const ts = Date.now();
         await p.goto('file://' + s.file, { waitUntil: 'load' });
         await p.waitForFunction('window.sceneReady === true', null, { timeout: 15000 });

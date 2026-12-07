@@ -117,7 +117,7 @@ export const THEME_PRESETS = {
 };
 
 export const BG_STYLES = ['blueprint', 'spotlight', 'waveform', 'radar', 'ledger', 'prism'];
-export const CAPTION_STYLES = ['popHighlight', 'kineticStack', 'slideSweep'];
+export const CAPTION_STYLES = ['popHighlight', 'kineticStack', 'slideSweep', 'wordChip', 'neonGlow', 'karaokeFill', 'bounceType', 'boxPunch', 'splitFlap'];
 export const VOICES = ['Kore', 'Puck', 'Charon', 'Fenrir', 'Zephyr'];
 
 export function resolveTheme(channel = {}) {

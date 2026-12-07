@@ -40,6 +40,12 @@ export function buildProjectScenes(projectDir) {
   const rtAbs = path.join(ENGINE_ROOT, 'engine', 'rt.js');
   const cssAbs = path.join(ENGINE_ROOT, 'engine', 'scene.css');
   const gsapAbs = path.join(ENGINE_ROOT, 'engine', 'vendor', 'gsap.min.js');
+  const threeAbs = path.join(ENGINE_ROOT, 'engine', 'vendor', 'three.min.js');
+  const rt3dAbs = path.join(ENGINE_ROOT, 'engine', 'rt3d.js');
+  const rtxAbs = path.join(ENGINE_ROOT, 'engine', 'rtx.js');
+  const rtxtAbs = path.join(ENGINE_ROOT, 'engine', 'rtxt.js');
+  const animeAbs = path.join(ENGINE_ROOT, 'engine', 'vendor', 'anime.min.js');
+  const matterAbs = path.join(ENGINE_ROOT, 'engine', 'vendor', 'matter.min.js');
 
   const outManifest = {
     bgmStyle: theme.bgmStyle,
@@ -71,8 +77,10 @@ export function buildProjectScenes(projectDir) {
     const expanded = [];
     for (let i = 0; i < vcfg.items.length; i++) {
       const item = vcfg.items[i];
-      const voDur = VO[item.id]?.dur || Math.max(2.0, (item.text || '').split(/\s+/).length / 2.4);
-      const totalDur = +(voDur + 0.16).toFixed(2);
+      const hasText = item.text && item.text.trim().length > 0;
+      const voDur = !hasText ? 0 : (VO[item.id]?.dur || Math.max(2.0, (item.text || '').split(/\s+/).length / 2.4));
+      const padSec = item.pad != null ? item.pad : 0.16;
+      const totalDur = +(voDur + padSec).toFixed(2);
       const clauses = splitIntoClauses(item.text, isReel ? 11 : 16);
 
       if (clauses.length > 1 && totalDur > 4.2) {
@@ -129,7 +137,13 @@ export function buildProjectScenes(projectDir) {
       if (rawBuilder === 'reel_beat' && !p.title) {
         p.title = b.captionText.toUpperCase().split(/\s+/).slice(0, 6).join(' ');
       }
-      if ((rawBuilder === 'stock' || rawBuilder === 'split_screen') && !p.badge && !p.title) {
+      if (rawBuilder === 'three_scene' && !p.title) {
+        p.title = b.captionText.toUpperCase().split(/\s+/).slice(0, 5).join(' ');
+      }
+      if (rawBuilder === 'terminal_type' && (!p.lines || !p.lines.length)) {
+        p.lines = [{ t: '$ ' + b.captionText, c: 'cmd' }];
+      }
+      if ((rawBuilder === 'stock' || rawBuilder === 'split_screen') && !p.badge && !p.title && !p.tag) {
         p.badge = b.captionText.toUpperCase().split(/\s+/).slice(0, 5).join(' ');
         p.title = p.badge;
       }
@@ -144,7 +158,7 @@ export function buildProjectScenes(projectDir) {
         bgStyle: b.bgStyle || BG_STYLES[idx % BG_STYLES.length],
         captionStyle: theme.captionStyle,
         captionText: b.captionText,
-        kineticCaptions: outManifest.kineticCaptions,
+        kineticCaptions: b.kineticCaptions !== undefined ? b.kineticCaptions !== false : outManifest.kineticCaptions,
         brandName,
         theme,
         hudTag: b.chapter ? `${b.chapter.toUpperCase()} // ${String(idx + 1).padStart(2, '0')}` : undefined,
@@ -154,12 +168,20 @@ export function buildProjectScenes(projectDir) {
         ...p,
       };
 
+      const needsThree = !!(p.three) || rawBuilder === 'three_scene';
+      const needsAnime = rawBuilder === 'chip_rain';
+      const needsMatter = rawBuilder === 'physics_drop';
       const html = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="file://${cssAbs}">
 <script src="file://${gsapAbs}"></script>
+${needsThree ? `<script src="file://${threeAbs}"></script>\n<script src="file://${rt3dAbs}"></script>` : ''}
+${needsAnime ? `<script src="file://${animeAbs}"></script>` : ''}
+${needsMatter ? `<script src="file://${matterAbs}"></script>` : ''}
 <style>body{width:${W}px;height:${H}px}</style>
 </head><body>
 <script src="file://${rtAbs}"></script>
+<script src="file://${rtxAbs}"></script>
+<script src="file://${rtxtAbs}"></script>
 <script>SCENE(${JSON.stringify(spec)});</script>
 </body></html>`;
 

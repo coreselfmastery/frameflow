@@ -27,10 +27,10 @@ body { font-family: 'Inter', sans-serif; color: var(--text); -webkit-font-smooth
 .anton { font-family: 'Anton', sans-serif; }
 .mono  { font-family: 'JetBrains Mono', monospace; }
 
-@font-face { font-family: 'Anton'; src: url('../../assets/fonts/Anton.ttf'); font-display: block; }
-@font-face { font-family: 'Inter'; src: url('../../assets/fonts/Inter.ttf'); font-weight: 100 900; font-display: block; }
-@font-face { font-family: 'JetBrains Mono'; src: url('../../assets/fonts/JetBrainsMono.ttf'); font-weight: 100 800; font-display: block; }
-@font-face { font-family: 'Archivo Black'; src: url('../../assets/fonts/ArchivoBlack.ttf'); font-display: block; }
+@font-face { font-family: 'Anton'; src: url('../assets/fonts/Anton.ttf'); font-display: block; }
+@font-face { font-family: 'Inter'; src: url('../assets/fonts/Inter.ttf'); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../assets/fonts/JetBrainsMono.ttf'); font-weight: 100 800; font-display: block; }
+@font-face { font-family: 'Archivo Black'; src: url('../assets/fonts/ArchivoBlack.ttf'); font-display: block; }
 
 .scene-bg {
   position: absolute; inset: 0;
@@ -135,7 +135,7 @@ body { font-family: 'Inter', sans-serif; color: var(--text); -webkit-font-smooth
   background: radial-gradient(94% 94% at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.68) 100%);
 }
 
-.cam-wrap { position: absolute; inset: 0; overflow: hidden; }
+.cam-wrap { position: absolute; inset: 0; overflow: hidden; z-index: 10; }
 #cam, #cam-imp { position: absolute; inset: 0; transform-origin: 50% 50%; }
 .stage { position: absolute; inset: 0; }
 
@@ -268,3 +268,74 @@ body { font-family: 'Inter', sans-serif; color: var(--text); -webkit-font-smooth
 .kcap-stack .kcap-word.active {
   color: var(--accent);
 }
+
+/* ===== v4: Three.js WebGL 3D layer (sits under DOM stage, above bg modes) ===== */
+#gl3d { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+
+/* ===== v4: wordChip kinetic captions (TikTok-style highlighted word chips) ===== */
+.kcap-chip .kcap-box {
+  background: rgba(3, 7, 14, 0.66); border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.62); padding: 10px 20px; gap: 10px 14px;
+  border-radius: 20px;
+}
+.kcap-chip .kcap-word {
+  font-family: 'Archivo Black', 'Anton', sans-serif;
+  font-size: 54px; padding: 5px 18px; border-radius: 14px; margin: 0 3px;
+  background: rgba(255, 255, 255, 0.22); color: var(--text);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+}
+.reel .kcap-chip .kcap-word { font-size: 62px; }
+.kcap-chip .kcap-bar { display: none; }
+
+/* ===== v5: FX canvas layer ===== */
+#ffx-canvas { position: fixed; inset: 0; z-index: 600; pointer-events: none; }
+
+/* ===== v5 caption style: neonGlow ===== */
+.kcap-neon .kcap-box { background: rgba(3, 7, 14, 0.6); border: 1px solid rgba(255,255,255,.09); box-shadow: 0 14px 44px rgba(0,0,0,.6); }
+.kcap-neon .kcap-word {
+  font-family: 'Archivo Black', 'Anton', sans-serif;
+  font-size: 54px; color: rgba(244, 247, 251, 0.36);
+}
+.reel .kcap-neon .kcap-word { font-size: 64px; }
+
+/* ===== v5 caption style: karaokeFill ===== */
+.kcap-fill .kcap-word {
+  position: relative; font-family: 'Archivo Black', 'Anton', sans-serif;
+  font-size: 52px; color: rgba(244, 247, 251, 0.34);
+}
+.reel .kcap-fill .kcap-word { font-size: 62px; }
+.kcap-fill .kcap-fillin {
+  position: absolute; left: 0; top: 0; width: 0%; overflow: hidden;
+  white-space: nowrap; color: var(--accent);
+  text-shadow: 0 3px 14px rgba(0,0,0,.8);
+}
+
+/* ===== v5 caption style: bounceType ===== */
+.kcap-bounce .kcap-word {
+  font-family: 'Archivo Black', 'Anton', sans-serif;
+  font-size: 52px; color: var(--text);
+}
+.reel .kcap-bounce .kcap-word { font-size: 62px; }
+.kcap-bounce .kcap-word.kcap-emph { color: var(--accent); }
+
+/* ===== v5 caption style: boxPunch ===== */
+.kcap-punch .kcap-box { border-radius: 18px; }
+.kcap-punch .kcap-word {
+  font-family: 'Archivo Black', 'Anton', sans-serif;
+  font-size: 52px; padding: 6px 16px; border-radius: 10px; margin: 0 4px;
+  background: rgba(255, 255, 255, 0.10); color: var(--text);
+  box-shadow: 0 8px 24px rgba(0,0,0,.45);
+}
+.reel .kcap-punch .kcap-word { font-size: 60px; }
+.kcap-punch .kcap-word.kcap-emph { font-size: 58px; }
+.reel .kcap-punch .kcap-word.kcap-emph { font-size: 66px; }
+
+/* ===== v5 caption style: splitFlap ===== */
+.kcap-flap .kcap-word {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 42px; letter-spacing: 0.06em; color: var(--text);
+  background: rgba(10, 18, 32, 0.94); border: 1px solid rgba(255,255,255,.15);
+  border-radius: 8px; padding: 8px 14px; margin: 0 4px;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.55), 0 8px 22px rgba(0,0,0,.5);
+}
+.reel .kcap-flap .kcap-word { font-size: 48px; }
