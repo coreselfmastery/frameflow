@@ -459,3 +459,174 @@ SFX_MAP = {
 for name, arr in SFX_MAP.items():
     save(f"{OUT}/sfx/{name}.wav", stereo(arr))
 print(f"SYNTH DONE: 5 BGM loops + {len(SFX_MAP)} SFX clips")
+
+# =====================================================================
+# v4 EXTENSION PACK — 15 new SFX + 2 new BGM + BPM sidecars (always runs;
+# appended after the classic pack so the shared rng stream stays deterministic)
+# =====================================================================
+
+def sfx_hi_tick(dur=0.05):
+    return sfx_tick(2600, dur, 165)
+
+def sfx_deep_boom(dur=2.3):
+    t = np.arange(int(dur * SR)) / SR
+    f = 68 * np.exp(-t * 2.2) + 30
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env_adsr(dur, 0.012, 0.3, 0.5, 0.9) * 0.95
+
+def sfx_crystal_ping(dur=1.7):
+    b = bell(n("E6"), dur) * 0.5 + bell(n("B6"), dur) * 0.22
+    return reverb(hp(b, 900), wet=0.4, decay=0.68) * 0.8
+
+def sfx_neon_hum(dur=1.3):
+    t = np.arange(int(dur * SR)) / SR
+    sig = saw_stack(55, dur, 4, 0.006) * 0.5 + saw_stack(110.5, dur, 3, 0.01) * 0.3
+    am = 0.82 + 0.18 * np.sin(2 * np.pi * 7.5 * t)
+    return lp(sig * am, 900) * env_adsr(dur, 0.5, 0.2, 0.7, 0.35) * 0.7
+
+def sfx_machine_boot(dur=1.15):
+    out = np.zeros(int(dur * SR))
+    for i, f in enumerate([660, 880, 1320]):
+        i0 = int(i * 0.16 * SR)
+        t = np.arange(max(1, len(out) - i0)) / SR
+        out[i0:] += np.sin(2 * np.pi * f * t) * np.exp(-t * 16) * 0.4
+    whir = lp(rng.uniform(-1, 1, len(out)), 800) * env_adsr(dur, 0.3, 0.2, 0.55, 0.3) * 0.22
+    clunk = np.zeros(len(out)); c = sfx_impact(0.4, 0.8)
+    clunk[:len(c)] += c * 0.8
+    i0 = int(0.62 * SR)
+    shifted = np.zeros(len(out)); shifted[i0:] += clunk[:len(out) - i0]
+    return np.tanh((out + whir + shifted) * 1.1) * 0.9
+
+def sfx_data_stream(dur=0.62):
+    out = np.zeros(int(dur * SR))
+    tt = 0.0
+    while tt < dur - 0.05:
+        i0 = int(tt * SR)
+        f = rng.uniform(1100, 4300)
+        seglen = int(rng.uniform(0.02, 0.05) * SR)
+        t = np.arange(seglen) / SR
+        seg = np.sin(2 * np.pi * f * t) * np.exp(-t * 90) * rng.uniform(0.25, 0.6)
+        out[i0:i0 + min(seglen, len(out) - i0)] += seg[:max(0, len(out) - i0)]
+        tt += rng.uniform(0.024, 0.06)
+    return hp(out, 700) * 0.8
+
+def sfx_charge_up(dur=0.95):
+    t = np.arange(int(dur * SR)) / SR
+    f = 170 + (2500 - 170) * (t / dur) ** 2.1
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    nz = bp(rng.uniform(-1, 1, len(t)), 1400, 5200) * 0.3
+    return (tone * 0.6 + nz * ((t / dur) ** 1.5)) * env_adsr(dur, 0.06, 0.2, 0.75, 0.12) * 0.72
+
+def sfx_spin_up(dur=0.75):
+    t = np.arange(int(dur * SR)) / SR
+    f = 55 + (390 - 55) * (t / dur) ** 1.6
+    pitch = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    am = 0.6 + 0.4 * np.sin(2 * np.pi * (24 + 70 * (t / dur)) * t)
+    return lp(pitch * am, 2600) * env_adsr(dur, 0.05, 0.15, 0.8, 0.1) * 0.8
+
+def sfx_power_chord(dur=0.95):
+    total = np.zeros(int(dur * SR))
+    for note in ["A2", "E3", "A3"]:
+        total += saw_stack(n(note), dur, 4, 0.007) * 0.3
+    total = lp(total, 2400) * env_adsr(dur, 0.008, 0.24, 0.42, 0.3)
+    return np.tanh(total * 1.6) * 0.85
+
+def sfx_riser_impact(dur=1.9):
+    r = sfx_riser(dur * 0.58)
+    im = sfx_impact(dur * 0.42, 1.2)
+    out = np.zeros(int(dur * SR))
+    out[:len(r)] += r * 0.9
+    out[len(r):len(r) + len(im)] += im[:max(0, len(out) - len(r))]
+    return out * 0.92
+
+def sfx_whoosh_snap(dur=0.24):
+    w = sfx_whoosh(0.15, 900, 8200)
+    out = np.zeros(int(dur * SR))
+    out[:len(w)] += w * 0.8
+    clk = hp(rng.uniform(-1, 1, int(0.03 * SR)), 3000) * np.exp(-np.arange(int(0.03 * SR)) / SR * 300) * 0.9
+    i0 = int(0.05 * SR)
+    out[i0:i0 + len(clk)] += clk[:max(0, len(out) - i0)]
+    return out * 0.9
+
+def sfx_bass_wobble(dur=1.05):
+    t = np.arange(int(dur * SR)) / SR
+    f = 46 + 7 * np.sin(2 * np.pi * 9 * t)
+    return np.tanh(np.sin(2 * np.pi * np.cumsum(f) / SR) * 2.2) * env_adsr(dur, 0.01, 0.2, 0.7, 0.3) * 0.9
+
+def sfx_zap_glitch(dur=0.22):
+    t = np.arange(int(dur * SR)) / SR
+    f = 3200 * np.exp(-t * 16) + 260
+    sweep = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.4
+    gl = sfx_glitch(dur) * 0.7
+    return hp(sweep + gl, 300) * 0.85
+
+def sfx_servo_move(dur=0.36):
+    t = np.arange(int(dur * SR)) / SR
+    am = 0.55 + 0.45 * np.sin(2 * np.pi * 15 * t)
+    nz = bp(rng.uniform(-1, 1, len(t)), 900, 2600) * am
+    return nz * env_adsr(dur, 0.03, 0.08, 0.7, 0.12) * 0.75
+
+def sfx_scroll_stop(dur=1.5):
+    """Designed hook SFX: accelerating scroll ticks then a hard slam."""
+    out = np.zeros(int(dur * SR))
+    offs = [0.0, 0.13, 0.24, 0.33, 0.40, 0.455, 0.50]
+    for i, off in enumerate(offs):
+        i0 = int(off * SR)
+        f = 1500 + i * 260
+        t = np.arange(max(1, len(out) - i0)) / SR
+        out[i0:] += np.sin(2 * np.pi * f * t) * np.exp(-t * 150) * (0.35 + i * 0.09)
+    i0 = int(0.56 * SR)
+    im = sfx_impact(0.85, 1.35)
+    out[i0:i0 + len(im)] += im[:max(0, len(out) - i0)] * 1.0
+    sb = sfx_sub_drop(0.8)
+    out[i0:i0 + len(sb)] += sb[:max(0, len(out) - i0)] * 0.55
+    return np.tanh(out * 1.05) * 0.95
+
+print("--- FrameFlow v4 SFX Extension Pack (15 sounds) ---")
+SFX_MAP_V4 = {
+    "hi_tick": sfx_hi_tick(0.05),
+    "deep_boom": sfx_deep_boom(2.3),
+    "crystal_ping": sfx_crystal_ping(1.7),
+    "neon_hum": sfx_neon_hum(1.3),
+    "machine_boot": sfx_machine_boot(1.15),
+    "data_stream": sfx_data_stream(0.62),
+    "charge_up": sfx_charge_up(0.95),
+    "spin_up": sfx_spin_up(0.75),
+    "power_chord": sfx_power_chord(0.95),
+    "riser_impact": sfx_riser_impact(1.9),
+    "whoosh_snap": sfx_whoosh_snap(0.24),
+    "bass_wobble": sfx_bass_wobble(1.05),
+    "zap_glitch": sfx_zap_glitch(0.22),
+    "servo_move": sfx_servo_move(0.36),
+    "scroll_stop": sfx_scroll_stop(1.5),
+}
+for _name, _arr in SFX_MAP_V4.items():
+    save(f"{OUT}/sfx/{_name}.wav", stereo(_arr))
+
+# ---- v4 BGM: neon drive (124 BPM synthwave) + hard trap (140 BPM) ----
+print("--- FrameFlow v4 BGM Loops ---")
+prog_neon = [(["A2", "E3", "C4"], "A1"), (["F2", "C3", "A3"], "F1"), (["C3", "G3", "E4"], "C2"), (["G2", "D3", "B3"], "G1")]
+arp_neon = [["A3", "E4", "A4", "C5", "E5", "C5", "A4", "E4"], ["F3", "C4", "F4", "A4", "C5", "A4", "F4", "C4"],
+            ["C4", "G4", "C5", "E5", "G5", "E5", "C5", "G4"], ["G3", "D4", "G4", "B4", "D5", "B4", "G4", "D4"]]
+save(f"{OUT}/bgm/bgm_neon_drive.wav", make_loop(124, prog_neon, pluck_arp=arp_neon, drums=True, snare_on_24=True, pad_vel=0.8))
+
+prog_hard = [(["D3", "F3", "A3"], "D1"), (["Bb2", "D3", "F3"], "Bb1"), (["G2", "Bb2", "D3"], "G1"), (["A2", "C#3", "E3"], "A1")]
+arp_hard = [["D4", None, "A4", None, "F4", None, "A4", None], ["Bb3", None, "F4", None, "D4", None, "F4", None],
+            ["G3", None, "D4", None, "Bb3", None, "D4", None], ["A3", None, "E4", None, "C#4", None, "E4", None]]
+save(f"{OUT}/bgm/bgm_trap_hard.wav", make_loop(140, prog_hard, pluck_arp=arp_hard, drums=True, snare_on_24=True, pad_vel=0.7))
+
+# ---- BPM sidecars so mix_audio.py can beat-sync ----
+BPM_MAP = {
+    "bgm_cinematic_dark": 88, "bgm_tech_pulse": 112, "bgm_uplift_arp": 98,
+    "bgm_reel_trap": 108, "bgm_documentary_warm": 82, "bgm_neon_drive": 124, "bgm_trap_hard": 140,
+}
+import json as _json
+for _name, _bpm in BPM_MAP.items():
+    _p = f"{OUT}/bgm/{_name}.wav"
+    if os.path.exists(_p):
+        _sr, _d = None, None
+        import wave as _w
+        with _w.open(_p, 'rb') as _wf:
+            _sr = _wf.getframerate(); _n = _wf.getnframes()
+        with open(f"{OUT}/bgm/{_name}.bpm.json", 'w') as _f:
+            _json.dump({"bpm": _bpm, "beatDur": round(60.0 / _bpm, 5), "loopSec": round(_n / _sr, 3), "sr": _sr}, _f)
+print(f"V4 SYNTH DONE: +{len(SFX_MAP_V4)} SFX (total {len(SFX_MAP) + len(SFX_MAP_V4)}), 7 BGM loops with BPM sidecars")
