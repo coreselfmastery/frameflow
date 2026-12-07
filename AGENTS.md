@@ -1,0 +1,297 @@
+# FrameFlow — Agent Pipeline Guide
+
+End-to-end recipe for AI agents to produce fast-paced motion-design videos with
+FrameFlow. Follow this document literally and you can go from a blank project to a
+finished 1080x1920 reel with 3D, kinetic captions, and a beat-synced soundtrack —
+fully offline, no cloud services required beyond optional TTS/stock helpers.
+
+```
+repo/
+├── bin/frameflow.mjs        CLI (gui / render / smoke)
+├── engine/
+│   ├── build_scenes.mjs     scripts.json -> per-scene HTML compiler
+│   ├── render_scenes.mjs    Playwright/Chromium frame seeker (deterministic)
+│   ├── assemble.mjs         x264 per-segment encode + concat + audio mux
+│   ├── mix_audio.py         numpy soundtrack mixer (SFX + smart BGM)
+│   ├── audio_synth.py       procedural SFX (49) + BGM (7) generator
+│   ├── audio_v5_pack.py     v5 expansion: +16 SFX + 3 BGM (65 SFX + 10 BGM total)
+│   ├── rt.js                in-scene motion runtime (27 builders, GSAP)
+│   ├── rtx.js               extension builders (14) + canvas FX layer (FFX)
+│   ├── rtxt.js              extension transitions (11) + caption styles (5)
+│   ├── rt3d.js              Three.js 3D layer (15 presets, seek-deterministic)
+│   ├── agent_pipeline.mjs   resumable multi-agent pipeline (director→QA)
+│   ├── scene.css            motion design system CSS
+│   ├── vendor/three.min.js  three.js r147 UMD (offline, vendored)
+│   ├── vendor/anime.min.js  anime.js v3.2.1 (offline, vendored)
+│   ├── vendor/matter.min.js matter-js 0.19 (offline, vendored)
+│   └── vendor/gsap.min.js   GSAP (offline, vendored)
+└── projects/<name>/
+    ├── scripts.json         THE storyboard (source of truth)
+    ├── assets/audio/vo/     voiceover wavs + vo_manifest.json
+    ├── assets/images/       stock photos + stock_index.json
+    ├── build/<videoKey>/    frames/, segments/, marks.json, mix.wav
+    ├── scenes/              compiled scene HTML (regenerated each build)
+    └── output/              final mp4 + thumbnail.png
+```
+
+## 0. One-time setup
+
+```bash
+cd frameflow
+npm install
+python3 engine/audio_synth.py          # 49 SFX + 7 BGM + BPM sidecars (~2 min)
+python3 engine/audio_v5_pack.py        # +16 SFX + 3 BGM => 65 SFX + 10 BGM total
+# Chromium: install via Playwright cache or system chromium; then:
+export CHROMIUM_PATH=~/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome
+node bin/frameflow.mjs smoke           # verify deps
+```
+
+WebGL note: scenes with a `three` layer need software WebGL. The renderer already
+passes `--enable-unsafe-swiftshader` (works headless with `--disable-gpu`).
+
+## 1. Create the storyboard — `projects/<name>/scripts.json`
+
+```jsonc
+{
+  "episodeTitle": "…",
+  "format": "reel_60s",              // reel_* => 1080x1920
+  "orientation": "reel",              // "reel" | "wide"
+  "kineticCaptions": true,            // word-synced captions from beat text
+  "videoKey": "my_reel",              // output/build key
+  "channel": {
+    "name": "@brand",                 // watermark + endcard brand
+    "themePreset": "cyber_cyan",      // noir_gold|cyber_cyan|crimson_dossier|emerald_growth|electric_violet|editorial_slate
+    "captionStyle": "wordChip",       // popHighlight|kineticStack|slideSweep|wordChip
+    "bgmStyle": "bgm_neon_drive"      // see BGM table below
+  },
+  "beats": [
+    {
+      "id": "b01",                    // unique; also the VO filename
+      "chapter": "HOOK",              // shows in HUD chip
+      "text": "Voiceover line.",      // captions derive from this
+      "builder": "three_scene",       // visual builder (table below)
+      "trans": "flashCut",            // transition INTO this beat (first beat: none)
+      "bgStyle": "blueprint",         // blueprint|spotlight|waveform|radar|ledger|prism
+      "stockQuery": "server room glowing lights racks",  // optional; must exist in stock_index.json
+      "pad": 0.16,                    // optional: scene dur = voDur + pad (default 0.16)
+      "params": { /* builder-specific */ }
+    }
+  ]
+}
+```
+
+Duration rule: `scene.dur = vo_dur + pad` (vo wav must exist, else word-count
+estimate). Beats with **empty text** are visual-only: duration = `pad`.
+Long beats (>4.2s AND multiple sentences) auto-split into sub-beats.
+
+## 2. Voiceover pipeline (pre-seed, no Gemini needed)
+
+1. Write all beat texts first (final copy), then TTS each beat:
+   `z-ai tts -i "<text>" -o projects/<p>/assets/audio/vo/b01.wav --voice jam --speed 1.12 --format wav`
+   Sleep 9-15s between calls (429 rate limit); retry with backoff.
+2. Post-process EVERY clip (this is what makes a 60s reel actually fit 60s):
+   ```
+   ffmpeg -i in.wav -af "
+     silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,
+     areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.10,areverse,
+     silenceremove=stop_periods=-1:stop_duration=0.30:stop_threshold=-42dB:stop_silence=0.16,
+     atempo=<TEMPO>,loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 out.wav
+   ```
+   - The internal `silenceremove` compresses TTS pauses >0.30s down to 0.16s
+     (saves 10-15% runtime and kills list-pause drag).
+   - Choose `<TEMPO>` so that `sum(vo_dur) + 0.16*(n-1) + pads ≈ target-1.5s`.
+     Compute from ffprobe durations; iterate once. (InstaBox v2: raw 69.9s ->
+     trims 65.5s -> net tempo ~1.01x -> 51.4s VO -> 57.5s video.)
+3. Write `assets/audio/vo_manifest.json`: `{"b01": {"file": "b01.wav", "dur": 3.28}, …}`.
+
+## 3. Stock imagery (optional)
+
+Place photos in `assets/images/`, map queries in `assets/images/stock_index.json`:
+`{"server room glowing lights racks": "/abs/path.jpg"}` — beats reference them via
+`stockQuery`. Use the image-search skill to fetch on-brand photos; audit each with
+VLM (reject office-lobby stock masquerading as datacenters etc.).
+
+## 4. Render + assemble
+
+```bash
+# all-in-one driver (skips VO/stock stages since they're pre-seeded):
+CHROMIUM_PATH=$HOME/.cache/ms-playwright/chromium-*/chrome-linux64/chrome \
+  node /path/to/run_render.mjs
+# or via CLI (will also try stock/VO stages; they no-op when pre-seeded):
+node bin/frameflow.mjs render <project> [--force]
+```
+
+Caching: `build/<video>/frames/<scene>/.done` marks a scene complete. Delete a
+scene's folder (and `lastframes/<scene>.jpg`) to re-render just that scene.
+Delete the whole `frames/` dir after engine/CSS changes.
+
+Output: `projects/<p>/output/<videoKey>.mp4` + `thumbnail.png`.
+
+## 5. Builder reference (v5 — 41 builders)
+
+| builder | params | notes |
+|---|---|---|
+| `feed_scroll` | `stopWord`, `subline` | **Scroll-stop hook.** Fake social feed accelerates, SLAMS halt, giant word + badge pop |
+| `terminal_type` | `title`, `lines:[{t,c}]` (c: cmd/ok/dim/err), `chips:[{t,ok}]` | live-typing terminal + status chips |
+| `three_scene` | `kicker`,`title`,`sub`,`stat`,`color`,`size` + `three:{…}` | DOM text over a Three.js preset (see §6) |
+| `reeltext` | `lines:[{text,size,color}]` | giant stacked kinetic words, impact marks |
+| `reel_beat` | `kicker`,`stat`,`title`,`sub`,`color`,`size`,`img` | fast generic beat, optional photo card |
+| `statcount` | `kicker`,`from`,`to`,`prefix`,`suffix`,`label`,`sub`,`size`,`color` | odometer counter |
+| `bullets_pop` | `kicker`,`title`,`items:[…]` (≤4) | numbered cards pop in sequence |
+| `barchart` | `kicker`,`bars:[{label,value,color,h}]` | bars grow staggered |
+| `stock` | `tag`,`badge` + `stockQuery` | full-bleed photo, slow zoom, tag+badge |
+| `split_screen` | `kicker`,`title`,`sub`,`badge` + `stockQuery` | photo card + info card |
+| `redacted` | `kicker`,`lines:[{text,highlight,redact}]`,`sub` | classified-redaction reveal |
+| `meter` | `kicker`,`value`,`label`,`suffix` | gauge needle sweep |
+| `kinetic_quote` | `quote`,`author`,`size` | quote card |
+| `timeline` | `nodes:[{date,title,sub,color}]` | phase rail |
+| `compare` | `cols:[{title,body,color,icon}]` | two-column compare |
+| `flow` | `rows:[{left,right,color}]` | left→right flow cards |
+| `step` | `num`,`title`,`sub`,`rows` | numbered step |
+| `formula` | `tokens:[{text,note}]`,`result` | equation builder |
+| `cascade` | `rows:[{label,sub,to,color}]` | big-number ledger |
+| `donut` | `pct`,`legend`,`centerSub` | donut chart |
+| `curvechart` | `points:[[x,y]…]` | SVG growth curve |
+| `logo` | `sub` | brand open |
+| `section` | `num`,`totalChapters`,`kicker`,`title`,`sub` | chapter card |
+| `bigtext` | `kicker`,`lines`,`sub` | wide-format headline |
+| `reelsplit` | `a:{v,l}`,`b:{v,l}`,`punch` | two-stat split |
+| `reelcta` | `pill`,`title`,`rows`,`cta` | CTA card |
+| `endcard` | `kicker`,`headline` | outro |
+| `hook_glitch` | `word`,`kicker` | **Cold-open hook.** giant word SLAM + RGB split + letterbox snap (rtx) |
+| `hook_question` | `q`,`kicker` | question hook, answer reveal (rtx) |
+| `countdown` | `from`,`to` | 3-2-1 countdown slam (rtx) |
+| `title_drop` | `title`,`sub` | heavy title drop w/ camera shake (rtx) |
+| `kinetic_words` | `words:[…]` | word-by-word kinetic stack (rtx) |
+| `shatter_text` | `word` | text shatters into shards (FFX) (rtx) |
+| `physics_drop` | `items:[…]` | Matter.js real-physics drop (rtx) |
+| `feature_grid` | `cells:[{icon,title,sub}]` | animated feature grid (rtx) |
+| `quote_slam` | `quote`,`author` | quote slams in (rtx) |
+| `chip_rain` | `chips:[…]` | anime.js elastic chip cascade (rtx) |
+| `stat_barrage` | `stats:[…]` | rapid-fire stat punches (rtx) |
+| `confetti_cta` | `title`,`cta` | CTA + FFX confetti burst (rtx) |
+| `outro_card` | `title`,`sub`,`rows` | polished outro CTA card (rtx) |
+| `logo_reveal` | — | animated logo reveal (rtx) |
+
+## 6. Three.js 3D layer (`three` param)
+
+Add to any beat's params: `"three": { "preset": "…", … }` (mounts for ANY builder,
+but `three_scene` is the purpose-built overlay):
+
+| preset | params | look |
+|---|---|---|
+| `tunnel` | `speed` (1=calm, 3.4=hyperspeed) | neon square frames + dual grids + speed streaks, FOV widens with speed |
+| `core` | `burstAt`, `slow` | INSTABOX canvas-texture cube, orbit rings, particle burst + flash sprite |
+| `ring` | `burstAt` | icosahedron core, 3 tilted rings, 16 orbiting cubes |
+| `swarm` | `burstAt`, `speed` | 460 agent particles vortex-converge into a machine cube |
+| `gpu_grid` | — | 84 breathing GPU bars with bright caps, low dolly camera |
+| `cubes` | `burstAt` | 30 floating wireframe cubes (cloud machines) |
+| `datastream` | `speed` | matrix-style 3D data rain |
+| `city` | — | server skyline flyover + stars |
+| `helix` | — | DNA-style double helix |
+| `wormhole` | — | warped hyperspace tube |
+| `globe` | — | wireframe globe + arcs |
+| `particles_text` | `word` | particles converge into a word |
+| `terrain` | — | wireframe terrain sweep |
+| `circuit` | — | circuit-board traces |
+| `orbitals` | — | orbiting satellites/bodies |
+
+Extra keys: `accent`/`accent2` (hex overrides), `shakeAt: [{t, power}]` (3D camera
+shake). All presets are pure functions of scene time -> perfectly frame-deterministic.
+
+## 7. Transitions (into-beat)
+
+Core 11: `whipLeft` `whipRight` `slideUp` `zoomThrough` `diagSlice` `curtainSplit`
+`irisDiamond` `glitchCut` `flashCut` `blindsZip` `spinWipe`
+Extension 11 (rtxt.js): `pixelDissolve` `liquidSwipe` `warpSpeed` `prismSplit`
+`dotMatrix` `clockWipe` `shutterFan` `magnify` `tileFlip` `smokeOut` `dataCorrupt`
+— or `"auto"` (hash-picked from all 22).
+
+## 8. Sound design
+
+- **SFX cues** are emitted by builders via `mark(t, name)` and mixed automatically.
+  Available (49): impact, impact_heavy, impact_soft, sub_drop, boom_cinematic,
+  bass_swell, whoosh, whoosh_fast, whoosh_soft, whoosh_metal, swipe, paper_slide,
+  tick, tick_soft, pop_ui, pop_caption, shutter, camera_flash, keyboard_type,
+  cash_register, coin, alarm_pulse, tension_sting, laser_scan, glitch,
+  rewind_glitch, heartbeat, stamp, dread, chime_reveal, sparkle_accent, riser,
+  riser_short, countdown_beep, **hi_tick, deep_boom, crystal_ping, neon_hum,
+  machine_boot, data_stream, charge_up, spin_up, power_chord, riser_impact,
+  whoosh_snap, bass_wobble, zap_glitch, servo_move, scroll_stop**.
+  Gains tuned in `mix_audio.py` `SFX_GAIN`. Cut whooshes are auto-added.
+- **BGM** (10, procedural, loop seamlessly, BPM sidecars auto-read):
+  `bgm_neon_drive` 124bpm synthwave (default for tech reels) · `bgm_trap_hard` 140 ·
+  `bgm_reel_trap` 108 · `bgm_tech_pulse` 112 · `bgm_uplift_arp` 98 ·
+  `bgm_cinematic_dark` 88 · `bgm_documentary_warm` 82 · `bgm_epic_hybrid` 100 ·
+  `bgm_lofi_glow` 84 · `bgm_hyperpop_rush` 150.
+- **v5 SFX** (+16 from `audio_v5_pack.py`, 65 total): zoom_warp, pixel_pop,
+  water_drop, crowd_cheer, alarm_siren, dial_up, rise_shimmer, sub_impact,
+  future_pad, typewriter_ding, glass_break, switch_click, energy_pulse, choir_hit,
+  snare_build, vinyl_scratch.
+- **Smart mixer** (`mix_audio.py` v4): beat-phase-aligns the BGM loop so scene cuts
+  land on beats; adds a 124th-note sidechain pump (15% dip, 85ms recovery); applies
+  section energy automation (hook +8%, body -15%, CTA +14%); ducks BGM to 26% under
+  VO; accent sub-booms on the first and final cuts; normalizes to -0.1dBFS.
+
+## 9. QA loop (mandatory before delivery)
+
+1. Extract 2 frames per scene (40% + 80% of each segment) with ffmpeg.
+2. VLM-audit in batches of ~14 frames: "ONLY report defects: text cutoff/overlap,
+   broken 3D, unreadable text, missing elements, layout collisions."
+3. Fix engine/storyboard, delete affected scene caches, re-render, re-audit until
+   clean. Verify audio: `peak ≤ 0.9`, no near-silent seconds, VO audible over BGM.
+4. Sanity: `ffprobe` duration/size; scene count == beat count (+auto-splits).
+
+## 10. Case study — the InstaBox reel (v2, this repo)
+
+`projects/instabox_reel/scripts.json` — 22 beats / 57.5s / 22 cuts:
+HOOK (feed_scroll stop-slam → 3D tunnel → text punch → terminal fail → 3D swarm) →
+MEET (3D core logo reveal → server-room stock → OS bullets → terminal boot w/ green
+chips) → SPEED (3D tunnel x3.4 → 45→9s counter → desktop split) → POWER (GPU bars →
+3D gpu_grid → redacted clone) → AGENTS/PROOF (Claude Code stock → 117,648 counter →
+4.1M stat → customer bullets) → CTA (3D ring SOLVED → NPX card → 3D core endcard).
+VO: `jam` @1.12, silence-compressed, net ~1.0x tempo, 51.4s.
+BGM: `bgm_neon_drive` 124bpm phase-aligned; captionStyle `wordChip`.
+
+## 11. Gotchas
+
+- Never edit `scenes/` — regenerated from scripts.json on every build.
+- `pad` replaces (not adds) the default 0.16s only when text exists; for empty-text
+  beats `dur = pad` exactly.
+- `three` scenes render ~2.6-4 fps in SwiftShader — budget render time.
+- Keep individual VO clips ≤ 4s post-processing or beats auto-split.
+- The `stock`/`split_screen`/`three_scene`/`feed_scroll` builders hide the HUD chip
+  by design (cleaner frames over photos/3D).
+
+---
+
+## FrameFlow v5 MOTION ENGINE (this upgrade)
+
+### New frameworks (engine/vendor)
+- **anime.js 3.2.1** — elastic stagger cascades (`chip_rain` builder, deterministic via `anim.seek`)
+- **Matter.js 0.19** — real physics, pre-baked fixed-step simulation (`physics_drop` builder)
+- **Three.js r147** — expanded 7 -> 15 deterministic 3D presets
+- **FFX canvas compositor** (`engine/rtx.js`) — confetti/sparks/shockwaves/rays/bokeh/streaks/light-leaks/particle-text, all pure functions of scene time
+
+### New runtime modules
+- `engine/rtx.js` — FFX layer + 14 new builders: hook_glitch, hook_question, countdown, title_drop, kinetic_words, shatter_text, physics_drop, feature_grid, quote_slam, chip_rain, stat_barrage, confetti_cta, outro_card, logo_reveal
+- `engine/rtxt.js` — 11 new transitions (pixelDissolve, liquidSwipe, warpSpeed, prismSplit, dotMatrix, clockWipe, shutterFan, magnify, tileFlip, smokeOut, dataCorrupt; auto pool via FFTRANS) + 5 new caption styles (neonGlow, karaokeFill, bounceType, boxPunch, splitFlap) + smart keyword emphasis (FF_EMPH)
+- `engine/rt3d.js` — new 3D presets: city (server skyline flyover + stars), helix, wormhole, globe (arcs), particles_text (particle-to-word), terrain, circuit, orbitals
+
+### Engine bug fixes
+- **Z-ORDER BUG (critical):** `#gl3d` (z-index 5) painted OVER all DOM stage content in every 3D scene since rt3d was introduced — DOM headlines/kickers/stats were invisible over 3D. Fixed: `.cam-wrap` z-index 10.
+- **Font loading:** scene.css font URLs pointed outside the repo (`../../assets/fonts`) — every render silently used fallback fonts. Fixed to `../assets/fonts`.
+- **Stale segments:** assemble reused old segment MP4s after frames were re-rendered. render_scenes now invalidates the segment when a scene re-renders.
+- **Auto-badge duplication:** stock/split_screen auto-generated a big badge from the caption even when a tag existed.
+- **Per-beat captions:** `kineticCaptions:false` per beat was ignored (only the global flag worked).
+- **Caption box layout:** extension caption styles used relative positioning — multi-phrase captions laid out side-by-side instead of crossfading in place.
+- GSAP cannot interpolate `var(--x)` colors — boxPunch/shadow tweens now use computed hex values.
+- TDZ crash in transition extension dispatch (wrap referenced before init).
+
+### Audio v5
+- +16 SFX (zoom_warp, pixel_pop, water_drop, crowd_cheer, alarm_siren, dial_up, rise_shimmer, sub_impact, future_pad, typewriter_ding, glass_break, switch_click, energy_pulse, choir_hit, snare_build, vinyl_scratch) — 65 total
+- +3 BGM loops with BPM sidecars: bgm_epic_hybrid (100), bgm_lofi_glow (84), bgm_hyperpop_rush (150) — 10 total
+- Smarter mixer: riser + snare-build into final CTA, choir hit on CTA, energy pulses every 12s, sharper CTA energy surge
+
+### Agent pipeline
+- `engine/agent_pipeline.mjs` + `frameflow agent <project>` — 7 checkpointed agents: Director (z-ai chat storyboard w/ full engine catalog), Assets, Voice, Scenes, Render, Audio, QA (z-ai vision per-scene frame review, optional `--auto-fix` re-render of flagged scenes). Resumable via `.agent/state.json`; QA report at `output/qa_report.json`.
