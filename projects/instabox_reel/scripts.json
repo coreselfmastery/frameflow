@@ -1,0 +1,528 @@
+{
+  "episodeTitle": "INSTABOX — CLOUD COMPUTERS FOR AI AGENTS (v5 MOTION ENGINE CUT)",
+  "hookSubtitle": "GIVE YOUR AGENT ITS OWN MACHINE",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "instabox_reel",
+  "channel": {
+    "name": "@instabox",
+    "handle": "@instabox",
+    "tagline": "CLOUD COMPUTERS FOR AI AGENTS",
+    "themePreset": "cyber_cyan",
+    "bgStyle": "auto",
+    "captionStyle": "boxPunch",
+    "bgmStyle": "bgm_epic_hybrid",
+    "voice": "Kore"
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "HOOK",
+      "text": "Stop scrolling. This one's for your AI agent.",
+      "builder": "hook_glitch",
+      "bgStyle": "ledger",
+      "params": {
+        "word": "STOP.",
+        "kicker": "// SCROLL DETECTED",
+        "sub": "5 SECONDS. THAT'S ALL I NEED."
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "HOOK",
+      "text": "Your agent can think.",
+      "builder": "three_scene",
+      "trans": "warpSpeed",
+      "bgStyle": "blueprint",
+      "params": {
+        "kicker": "THE SITUATION",
+        "title": " ",
+        "three": {
+          "preset": "particles_text",
+          "text": "THINK",
+          "convDur": 0.55
+        }
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "HOOK",
+      "text": "But it can't touch a real computer.",
+      "builder": "shatter_text",
+      "trans": "dataCorrupt",
+      "bgStyle": "spotlight",
+      "params": {
+        "word": "REAL COMPUTER",
+        "kicker": "THE PROBLEM",
+        "sub": "API SANDBOX. NOT A MACHINE."
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "HOOK",
+      "text": "No kernel. No Docker. No desktop.",
+      "builder": "terminal_type",
+      "trans": "prismSplit",
+      "bgStyle": "blueprint",
+      "params": {
+        "title": "AGENT://SANDBOX",
+        "lines": [
+          {
+            "t": "$ whoami",
+            "c": "cmd"
+          },
+          {
+            "t": "agent",
+            "c": "dim"
+          },
+          {
+            "t": "$ docker ps",
+            "c": "cmd"
+          },
+          {
+            "t": "✗ no docker daemon",
+            "c": "err"
+          },
+          {
+            "t": "$ open desktop",
+            "c": "cmd"
+          },
+          {
+            "t": "✗ no desktop found",
+            "c": "err"
+          }
+        ],
+        "chips": [
+          {
+            "t": "KERNEL",
+            "ok": false
+          },
+          {
+            "t": "DOCKER",
+            "ok": false
+          },
+          {
+            "t": "DESKTOP",
+            "ok": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "HOOK",
+      "text": "Agents don't need APIs. They need machines.",
+      "builder": "three_scene",
+      "trans": "liquidSwipe",
+      "bgStyle": "prism",
+      "params": {
+        "kicker": "NOT ANOTHER API WRAPPER",
+        "title": "MACHINES.",
+        "color": "var(--danger)",
+        "three": {
+          "preset": "swarm",
+          "speed": 1.15
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "MEET",
+      "text": "Meet InstaBox. Cloud computers for AI agents.",
+      "builder": "title_drop",
+      "trans": "flashCut",
+      "bgStyle": "radar",
+      "params": {
+        "kicker": "INTRODUCING",
+        "lines": [
+          "MEET",
+          "INSTABOX"
+        ],
+        "sub": "CLOUD COMPUTERS FOR AI AGENTS"
+      },
+      "kineticCaptions": false
+    },
+    {
+      "id": "b07",
+      "chapter": "MEET",
+      "text": "A whole machine with its own kernel.",
+      "builder": "stock",
+      "trans": "magnify",
+      "bgStyle": "ledger",
+      "stockQuery": "server room glowing lights racks",
+      "params": {
+        "tag": "FULL VIRTUAL MACHINE"
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "MEET",
+      "text": "Pick your OS.",
+      "builder": "feature_grid",
+      "trans": "tileFlip",
+      "bgStyle": "radar",
+      "params": {
+        "kicker": "CHOOSE YOUR WEAPON",
+        "cells": [
+          {
+            "icon": "terminal",
+            "t": "LINUX",
+            "d": "ubuntu · debian · arch"
+          },
+          {
+            "icon": "globe",
+            "t": "ANDROID",
+            "d": "full emulator"
+          },
+          {
+            "icon": "cloud",
+            "t": "MACOS",
+            "d": "native arm"
+          },
+          {
+            "icon": "shield",
+            "t": "WINDOWS",
+            "d": "11 pro"
+          },
+          {
+            "icon": "cpu",
+            "t": "+ MORE",
+            "d": "any workload"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "MEET",
+      "text": "One command. The machine boots.",
+      "builder": "terminal_type",
+      "trans": "clockWipe",
+      "bgStyle": "spotlight",
+      "params": {
+        "title": "INSTABOX://BOOT",
+        "lines": [
+          {
+            "t": "$ npx instabox@latest sh",
+            "c": "cmd"
+          },
+          {
+            "t": "▸ booting sandbox .......... OK",
+            "c": "ok"
+          },
+          {
+            "t": "▸ os: linux · gpu: H100 · root: YES",
+            "c": "dim"
+          },
+          {
+            "t": "root@instabox:~#",
+            "c": "ok"
+          }
+        ],
+        "chips": [
+          {
+            "t": "KERNEL",
+            "ok": true
+          },
+          {
+            "t": "GPU H100",
+            "ok": true
+          },
+          {
+            "t": "ROOT",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "SPEED",
+      "text": "Seconds. Not minutes.",
+      "builder": "three_scene",
+      "trans": "warpSpeed",
+      "bgStyle": "blueprint",
+      "params": {
+        "title": "SECONDS.",
+        "sub": "NOT MINUTES.",
+        "three": {
+          "preset": "wormhole",
+          "speed": 1.3
+        }
+      },
+      "kineticCaptions": false
+    },
+    {
+      "id": "b11",
+      "chapter": "SPEED",
+      "text": "Spin-up time? Under ten seconds.",
+      "builder": "statcount",
+      "trans": "magnify",
+      "bgStyle": "waveform",
+      "params": {
+        "kicker": "SPIN-UP TIME",
+        "from": 45,
+        "to": 9,
+        "size": 230,
+        "color": "var(--accent)",
+        "label": "SECONDS TO FIRST BOOT",
+        "suffix": "s",
+        "fxo": [
+          {
+            "type": "sparks",
+            "at": 1.15,
+            "origin": [
+              0.5,
+              0.42
+            ],
+            "count": 44,
+            "power": 1.0
+          },
+          {
+            "type": "shockwave",
+            "at": 1.15,
+            "origin": [
+              0.5,
+              0.42
+            ],
+            "power": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "SPEED",
+      "text": "Your agent gets a real desktop.",
+      "builder": "split_screen",
+      "trans": "tileFlip",
+      "bgStyle": "waveform",
+      "stockQuery": "desktop computer monitor workspace",
+      "params": {
+        "kicker": "COMPUTER USE",
+        "title": "A REAL DESKTOP",
+        "sub": "YOUR AGENT DRIVES THE MOUSE",
+        "badge": "AGENT DRIVEN"
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "POWER",
+      "text": "Need muscle? NVIDIA GPUs on tap.",
+      "builder": "barchart",
+      "trans": "pixelDissolve",
+      "bgStyle": "ledger",
+      "params": {
+        "kicker": "PICK YOUR GPU",
+        "bars": [
+          {
+            "label": "H100",
+            "value": "FLAGSHIP",
+            "color": "var(--accent)",
+            "h": 1.0
+          },
+          {
+            "label": "A100",
+            "value": "FLAGSHIP",
+            "color": "var(--accent)",
+            "h": 0.82
+          },
+          {
+            "label": "L4",
+            "value": "EFFICIENT",
+            "color": "var(--accent-l)",
+            "h": 0.45
+          },
+          {
+            "label": "T4",
+            "value": "ENTRY",
+            "color": "var(--accent2)",
+            "h": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "b14",
+      "chapter": "POWER",
+      "text": "",
+      "pad": 2.3,
+      "builder": "three_scene",
+      "trans": "shutterFan",
+      "bgStyle": "prism",
+      "params": {
+        "kicker": "ON TAP",
+        "title": "H100 · A100 · L4 · T4",
+        "three": {
+          "preset": "gpu_grid",
+          "speed": 1.0
+        }
+      }
+    },
+    {
+      "id": "b15",
+      "chapter": "POWER",
+      "text": "Clone any live machine in seconds.",
+      "builder": "physics_drop",
+      "trans": "smokeOut",
+      "bgStyle": "spotlight",
+      "params": {
+        "kicker": "STATE CLONING",
+        "chips": [
+          "SNAPSHOT",
+          "PAUSE",
+          "FORK",
+          "CLONE",
+          "RUN LIVE",
+          "INSTANT"
+        ]
+      }
+    },
+    {
+      "id": "b16",
+      "chapter": "AGENTS",
+      "text": "Claude Code, Codex, OpenCode run native.",
+      "builder": "stock",
+      "trans": "dataCorrupt",
+      "bgStyle": "waveform",
+      "stockQuery": "programmer coding terminal screen",
+      "params": {
+        "tag": "RUNS NATIVE"
+      }
+    },
+    {
+      "id": "b17",
+      "chapter": "PROOF",
+      "text": "Over one hundred seventeen thousand users.",
+      "builder": "statcount",
+      "trans": "clockWipe",
+      "bgStyle": "radar",
+      "params": {
+        "kicker": "COMMUNITY",
+        "to": 117648,
+        "size": 122,
+        "color": "var(--accent)",
+        "label": "USERS ONBOARD",
+        "sub": "AND CLIMBING",
+        "fxo": [
+          {
+            "type": "sparks",
+            "at": 1.25,
+            "origin": [
+              0.5,
+              0.4
+            ],
+            "count": 40
+          },
+          {
+            "type": "confetti",
+            "at": 1.25,
+            "mode": "burst",
+            "count": 90,
+            "origin": [
+              0.5,
+              0.42
+            ],
+            "power": 0.8,
+            "dur": 1.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "b18",
+      "chapter": "PROOF",
+      "text": "Four million machines and counting.",
+      "builder": "three_scene",
+      "trans": "warpSpeed",
+      "bgStyle": "spotlight",
+      "params": {
+        "kicker": "AND COUNTING",
+        "title": "4.1M+",
+        "sub": "MACHINES SPAWNED",
+        "three": {
+          "preset": "city",
+          "speed": 1.2
+        }
+      },
+      "kineticCaptions": false
+    },
+    {
+      "id": "b19",
+      "chapter": "PROOF",
+      "text": "Trusted by Teable, YouArt, and Tilion.",
+      "builder": "chip_rain",
+      "trans": "blindsZip",
+      "bgStyle": "blueprint",
+      "params": {
+        "kicker": "POWERING TEAMS AT",
+        "chips": [
+          "TEABLE",
+          "YOUART",
+          "TILION",
+          "SIGNALSURF"
+        ]
+      },
+      "kineticCaptions": false
+    },
+    {
+      "id": "b20",
+      "chapter": "CTA",
+      "text": "Computer use? Solved.",
+      "builder": "three_scene",
+      "trans": "prismSplit",
+      "bgStyle": "prism",
+      "params": {
+        "kicker": "COMPUTER USE",
+        "title": "SOLVED.",
+        "three": {
+          "preset": "orbitals",
+          "speed": 1.0
+        }
+      },
+      "kineticCaptions": false
+    },
+    {
+      "id": "b21",
+      "chapter": "CTA",
+      "text": "Your first box: instabox dot sh.",
+      "builder": "confetti_cta",
+      "trans": "liquidSwipe",
+      "bgStyle": "waveform",
+      "params": {
+        "kicker": "YOUR MOVE",
+        "title": "SPIN UP YOUR FIRST BOX",
+        "url": "INSTABOX.SH",
+        "chip": "START IN ONE COMMAND"
+      }
+    },
+    {
+      "id": "b22",
+      "chapter": "CTA",
+      "text": "InstaBox. Cloud computers for AI agents.",
+      "builder": "outro_card",
+      "trans": "flashCut",
+      "bgStyle": "radar",
+      "pad": 0.6,
+      "params": {
+        "tag": "CLOUD COMPUTERS FOR AI AGENTS",
+        "handle": "@instabox",
+        "marquee": [
+          "CLOUD COMPUTERS",
+          "AI AGENTS",
+          "ANY OS",
+          "NVIDIA GPUS",
+          "10s BOOT",
+          "INSTANT CLONE"
+        ],
+        "three": {
+          "preset": "orbitals",
+          "speed": 0.7
+        },
+        "name": "INSTABOX"
+      },
+      "kineticCaptions": false
+    }
+  ]
+}

@@ -31,8 +31,9 @@ mkdir -p ~/.local/share/fonts
 cp -f "$ROOT"/assets/fonts/*.ttf ~/.local/share/fonts/
 fc-cache -f ~/.local/share/fonts >/dev/null 2>&1 || true
 
-echo "==> Synthesizing 34 SFX clips & 5 BGM loops..."
+echo "==> Synthesizing 65 SFX clips & 10 BGM loops (with BPM sidecars)..."
 python3 "$ROOT/engine/audio_synth.py"
+python3 "$ROOT/engine/audio_v5_pack.py"
 
 echo "==> Linking 'frameflow' CLI command & desktop launcher..."
 chmod +x "$ROOT/bin/frameflow.mjs"
