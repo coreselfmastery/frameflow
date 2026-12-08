@@ -31,8 +31,19 @@ fi
 python3 -c "import kokoro, soundfile" 2>/dev/null || \
   pip3 install --user --break-system-packages kokoro soundfile || \
   pip3 install --user kokoro soundfile
+# py3.13 boxes (e.g. InstaBox Ubuntu 24+): pin the pure-python spacy chain BEFORE
+# kokoro, or pip resolves spacy 4.0.0.dev3 sdist (unbuildable) via
+# spacy-curated-transformers 2.x. Order matters:
+if ! python3 -c "import spacy" 2>/dev/null; then
+  python3 -c "import sys; exit(0 if sys.version_info >= (3,13) else 1)" && \
+    { pip3 install --user --break-system-packages "spacy==3.8.7" "spacy-curated-transformers==0.3.1" "curated-transformers==0.1.1" click || \
+      pip3 install --user "spacy==3.8.7" "spacy-curated-transformers==0.3.1" "curated-transformers==0.1.1" click; }
+fi
 python3 -c "import spacy; spacy.load('en_core_web_sm')" 2>/dev/null || \
+  pip3 install --user --break-system-packages "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" || \
   python3 -m spacy download en_core_web_sm || true
+python3 -c "import kokoro, soundfile" 2>/dev/null || \
+  { pip3 install --user --break-system-packages kokoro soundfile || pip3 install --user kokoro soundfile; }
 echo "    (Kokoro-82M weights ~330MB download from HuggingFace on first synthesis — cached after)"
 
 echo "==> Installing Node dependencies (@google/genai, express, playwright-core, gsap)..."
