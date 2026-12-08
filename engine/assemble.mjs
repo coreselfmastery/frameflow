@@ -17,6 +17,9 @@ function probe(file) {
 }
 
 export async function assembleProject(projectDir, opts = {}) {
+  projectDir = path.resolve(projectDir); // batch_produce may pass relative paths —
+  // the ffmpeg concat demuxer resolves concat.txt entries against the LIST file's
+  // directory, so every path we hand it must be absolute (VM batch bug, v3.2.1).
   const manifest = JSON.parse(fs.readFileSync(path.join(projectDir, 'scenes', 'scenes_manifest.json'), 'utf8'));
   const targets = opts.target && opts.target !== 'all' ? [opts.target] : Object.keys(manifest.scenes);
   const log = opts.log || console.log;
@@ -73,7 +76,9 @@ export async function assembleProject(projectDir, opts = {}) {
     }));
 
     const listFile = path.join(buildDir, 'concat.txt');
-    fs.writeFileSync(listFile, segFiles.map(f => `file '${f}'`).join('\n'));
+    // absolute entries only — the concat demuxer prepends the list file's own
+    // directory to relative entries (which doubled paths and broke the VM batch)
+    fs.writeFileSync(listFile, segFiles.map(f => `file '${path.resolve(f)}'`).join('\n'));
     const silent = path.join(buildDir, 'silent.mp4');
     run('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', silent]);
 
