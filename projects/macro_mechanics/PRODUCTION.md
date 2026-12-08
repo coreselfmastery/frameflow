@@ -1,7 +1,7 @@
 # MacroMechanics — 50-Reel Production Slate (v2)
 
 Voice: `bm_george` · Theme: `noir_gold` · BGM: `bgm_cinematic_dark` · Captions: `karaokeFill`
-Pattern per episode: HOOK (3) → MEET (4) → MECH (8) → IMPACT (4) → CTA (3) = 22 beats, ~70-85s.
+Pattern per episode: HOOK (3) → MEET (4) → MECH (8) → IMPACT (4) → CTA (3) = 22 beats, ~70-90s.
 Audit target: 100/100 — every beat 3D (three preset or React components), ≥40% bespoke,
 ≥8 builders, ≥6 transitions, terminal/curvechart/physics/step mixed in for variety.
 
@@ -9,20 +9,26 @@ Audit target: 100/100 — every beat 3D (three preset or React components), ≥4
 agent's own sandbox. `engine/vm_guard.mjs` blocks local production.**
 
 Run the queue (inside the InstaBox VM only):
-`node engine/batch_produce.mjs macro_mechanics macro_ep02 ... macro_ep10 --prune-build`
+`node engine/batch_produce.mjs projects/macro_mechanics projects/macro_ep02 … --prune-build`
 
-## Batch 1 — the first 10 flagship episodes (all scripted, audit-passing)
+## Batch 1 — the first 10 flagship episodes — ALL RENDERED (v3.2.0)
 
-1. EP01 — The $9T Machine (Fed balance sheet) — `macro_mechanics` — **scripted ✅**
-2. EP02 — Reverse Repo: The $2.5T Parking Garage — `macro_ep02` — **scripted ✅**
-3. EP03 — QT: The $95B Drain — `macro_ep03` — **scripted ✅**
-4. EP04 — IORB: The Interest Rate That Steers Everything — `macro_ep04` — **scripted ✅**
-5. EP05 — September 2019: The Night Repo Broke — `macro_ep05` — **scripted ✅**
-6. EP06 — The Yield Curve: Reading the Fear — `macro_ep06` — **scripted ✅**
-7. EP07 — The Basis Trade: The Leveraged Monster — `macro_ep07` — **scripted ✅**
-8. EP08 — VaR Shock: When Volatility Becomes the Trade — `macro_ep08` — **scripted ✅**
-9. EP09 — LTCM: The Margin Spiral — `macro_ep09` — **scripted ✅**
-10. EP10 — COVID March 2020: The Dash for Cash — `macro_ep10` — **scripted ✅**
+Rendered inside the InstaBox VM (batch 10 ok / 0 failed, every run_report
+stamped `host: instabox`, QC 0 failures). Videos ship as release assets:
+https://github.com/coreselfmastery/frameflow/releases/tag/v3.2.0
+
+| EP | Project | Topic | Duration | Size |
+|---|---|---|---|---|
+| 01 | `macro_mechanics` | The $9T Machine — the Fed balance sheet | 76s | 71MB |
+| 02 | `macro_ep02` | Reverse Repo — the $2.5T overnight parking garage | 75s | 64MB |
+| 03 | `macro_ep03` | QT — the $95B drain | 82s | 69MB |
+| 04 | `macro_ep04` | IORB — the interest rate that steers everything | 87s | 73MB |
+| 05 | `macro_ep05` | September 2019 — the night repo broke | 87s | 71MB |
+| 06 | `macro_ep06` | The yield curve — reading the fear | 87s | 73MB |
+| 07 | `macro_ep07` | The basis trade — the leveraged monster | 88s | 71MB |
+| 08 | `macro_ep08` | VaR shock — when volatility becomes the trade | 93s | 81MB |
+| 09 | `macro_ep09` | LTCM — the margin spiral | 91s | 76MB |
+| 10 | `macro_ep10` | COVID March 2020 — the dash for cash | 84s | 74MB |
 
 Each: 100% 3D coverage · 16-17 distinct builders · 20 distinct transitions ·
 4 bespoke custom-code scenes + 5-6 declarative component stages per episode ·
