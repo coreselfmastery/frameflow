@@ -162,7 +162,10 @@ def main():
     t0 = time.time()
     from kokoro import KPipeline
     lang = 'b' if args.voice.startswith('b') else 'a'
-    pipeline = KPipeline(lang_code=lang, repo_id='hexgrad/Kokoro-82M')
+    try:
+        pipeline = KPipeline(lang_code=lang, repo_id='hexgrad/Kokoro-82M')
+    except TypeError:  # kokoro < 0.8 — no repo_id kwarg, defaults to the same repo
+        pipeline = KPipeline(lang_code=lang)
     print(f'[vo] Kokoro model loaded in {time.time()-t0:.1f}s '
           f'(voice={args.voice}, speed={args.speed}, LOCAL inference)', file=sys.stderr)
 
