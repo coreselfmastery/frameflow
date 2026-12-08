@@ -5,11 +5,40 @@ FrameFlow. Follow this document literally and you can go from a blank project to
 finished 1080x1920 reel with 3D, kinetic captions, and a beat-synced soundtrack —
 fully offline, no cloud services required beyond optional TTS/stock helpers.
 
+## InstaBox-first mandate
+
+FrameFlow is built **InstaBox-first**: the intended runtime is an InstaBox sandbox VM
+(Firecracker Linux, persistent `/data`, outbound internet, an agent at the keyboard,
+nobody at the screen). Everything in this repo assumes that shape of machine:
+
+1. **Fresh box?** Clone this repo, run `./install.sh`, then reproduce the two demos
+   FIRST — `demo/2min_vertical/README_DEMO.md` and `projects/creative_demo/`
+   (`make_demo.py` → `run_demo.mjs`). They are the engine's self-test: if both
+   reproduce, the box is healthy.
+2. **Then read [SKILLS.md](SKILLS.md)** — the shot recipe book & creative direction
+   contract. Directors think; templates don't. At least 40% of beats should be
+   bespoke (`custom` code or declarative `components`/`camera`).
+3. **The machine brief** (`~/MACHINE.md` inside an InstaBox) describes VM specifics
+   (ID, size, tools, persistent disk). Persistent work belongs under `/data`;
+   long steps run via `nohup … &` + log polling (exec calls cap at 600s).
+4. **The QA loop (§9) is mandatory before delivery** — the demos shipped only after
+   the critique pass caught and fixed real defects.
+
 ```
 repo/
-├── bin/frameflow.mjs        CLI (gui / render / smoke)
+├── AGENTS.md              THIS file — the agent pipeline recipe
+├── SKILLS.md              shot recipe book & creative direction contract
+├── bin/frameflow.mjs      CLI (gui / render / smoke / qc / agent)
+├── demo/
+│   ├── 2min_vertical/     2-min vertical demo — full stage-by-stage build
+│   │                      (gen_vo → build_storyboard → record → mix) + README_DEMO.md
+│   └── stills/            frames from the two demo videos (release trailers)
+├── video-studio-pro/      the bundled creative kit: recipes/, transitions/,
+│                          openpencil/ (svg2scene), qa/ audit gates, plugins/
+├── recipes/               FrameFlow creative recipes: camera moves, GSAP springs,
+│                          shader glow, kinetic type, custom-scene examples
 ├── engine/
-│   ├── build_scenes.mjs     scripts.json -> per-scene HTML compiler
+│   ├── build_scenes.mjs     scripts.json -> per-scene HTML (esbuild React bundle)
 │   ├── render_scenes.mjs    Playwright/Chromium frame seeker (deterministic)
 │   ├── assemble.mjs         x264 per-segment encode + concat + audio mux
 │   ├── mix_audio.py         numpy soundtrack mixer (SFX + smart BGM)
@@ -19,19 +48,24 @@ repo/
 │   ├── rtx.js               extension builders (14) + canvas FX layer (FFX)
 │   ├── rtxt.js              extension transitions (11) + caption styles (5)
 │   ├── rt3d.js              Three.js 3D layer (15 presets, seek-deterministic)
+│   ├── rt_react_3d.mjs     React+Three.js scene-component runtime (bundled by esbuild
+│   │                        into engine/vendor/rt3d_bundle.js)
+│   ├── scene_components.mjs 12 composable 3D stages + 11 camera rigs (declarative)
+│   ├── lib3d.mjs            shared 3D stage helpers (mount, camera rigs, resize)
 │   ├── agent_pipeline.mjs   resumable multi-agent pipeline (director→QA)
+│   ├── qc.mjs / qc_stats.py keyframe extraction + QC report tooling
+│   ├── themes.mjs           theme presets + style catalogs (bg/caption/3D/BGM)
 │   ├── scene.css            motion design system CSS
-│   ├── vendor/three.min.js  three.js r147 UMD (offline, vendored)
-│   ├── vendor/anime.min.js  anime.js v3.2.1 (offline, vendored)
-│   ├── vendor/matter.min.js matter-js 0.19 (offline, vendored)
-│   └── vendor/gsap.min.js   GSAP (offline, vendored)
-└── projects/<name>/
-    ├── scripts.json         THE storyboard (source of truth)
-    ├── assets/audio/vo/     voiceover wavs + vo_manifest.json
-    ├── assets/images/       stock photos + stock_index.json
-    ├── build/<videoKey>/    frames/, segments/, marks.json, mix.wav
-    ├── scenes/              compiled scene HTML (regenerated each build)
-    └── output/              final mp4 + thumbnail.png
+│   └── vendor/              three.min.js · anime.min.js · matter.min.js · gsap.min.js
+├── projects/<name>/
+│   ├── scripts.json         THE storyboard (source of truth)
+│   ├── creative_demo/       space-science demo project (make_demo.py + run_demo.mjs)
+│   ├── assets/audio/vo/     voiceover wavs + vo_manifest.json
+│   ├── assets/images/       stock photos + stock_index.json
+│   ├── build/<videoKey>/    frames/, segments/, marks.json, mix.wav
+│   ├── scenes/              compiled scene HTML (regenerated each build)
+│   └── output/              final mp4 + thumbnail.png
+└── assets/fonts/            Anton · Inter · JetBrains Mono · Archivo Black
 ```
 
 ## 0. One-time setup
@@ -42,8 +76,9 @@ npm install
 python3 engine/audio_synth.py          # 49 SFX + 7 BGM + BPM sidecars (~2 min)
 python3 engine/audio_v5_pack.py        # +16 SFX + 3 BGM => 65 SFX + 10 BGM total
 # Chromium: install via Playwright cache or system chromium; then:
-export CHROMIUM_PATH=~/.cache/ms-playwright/chromium-1200/chrome-linux64/chrome
+export CHROMIUM_PATH=~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome
 node bin/frameflow.mjs smoke           # verify deps
+node scripts/smoke_all.mjs instabox_reel   # full-engine scene smoke (22/22 clean)
 ```
 
 WebGL note: scenes with a `three` layer need software WebGL. The renderer already

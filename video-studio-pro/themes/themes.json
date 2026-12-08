@@ -1,0 +1,75 @@
+{
+  "_comment": "themes/themes.json — per-niche palettes, motion profiles, particle + transition picks. 'from_design' is generated at runtime by openpencil_bridge.py design2theme from the actual .fig file. Color grade pass (vignette+grain) reads `grade`.",
+  "tech": {
+    "bg": "#05070d", "bgAlt": "#0a0f18", "primary": "#e8eefc", "accent": "#4f8cff", "accent2": "#2de0a5",
+    "font": { "display": "Inter / Noto Sans SC 800", "body": "Inter / Noto Sans SC 400" },
+    "particle": "codeRain", "stage": "DarkGridStage", "energy_curve": [4, 3, 3, 4, 5, 3],
+    "motion": { "spring": "cubic-bezier(.34,1.56,.64,1)", "speed_scale": 1.0, "stagger_ms": 55 },
+    "transitions": ["whipPan", "zoomBlurPush", "glitchSlice", "cubeRotate"],
+    "grade": { "vignette": 0.35, "grain": 0.06, "temp": "cool" },
+    "thumbnail": { "pattern": "three_word_hook", "bg_contrast": 1.6 }
+  },
+  "finance": {
+    "bg": "#060806", "bgAlt": "#0b1108", "primary": "#e9f2e6", "accent": "#2de0a5", "accent2": "#ffb36b",
+    "font": { "display": "IBM Plex Sans / Noto Sans SC 700", "body": "IBM Plex Sans / Noto Sans SC 400" },
+    "particle": "contours", "stage": "NeonDataChart", "energy_curve": [4, 3, 4, 3, 5, 3],
+    "motion": { "spring": "cubic-bezier(.22,1,.36,1)", "speed_scale": 0.92, "stagger_ms": 70 },
+    "transitions": ["zoomBlurPush", "parallaxDolly", "maskWipe", "depthDolly"],
+    "grade": { "vignette": 0.4, "grain": 0.05, "temp": "green-warm" },
+    "thumbnail": { "pattern": "contrast_arrow", "bg_contrast": 1.7 }
+  },
+  "history": {
+    "bg": "#0d0906", "bgAlt": "#161008", "primary": "#f0e6d2", "accent": "#ffb36b", "accent2": "#e86f4c",
+    "font": { "display": "Playfair Display / Noto Serif SC 700", "body": "Source Serif / Noto Serif SC 400" },
+    "particle": "fog", "stage": "DarkGridStage", "energy_curve": [5, 3, 3, 4, 4, 5, 3],
+    "motion": { "spring": "cubic-bezier(.65,0,.35,1)", "speed_scale": 0.8, "stagger_ms": 90 },
+    "transitions": ["filmBurn", "cinematicFade", "parallaxDolly", "irisExpand"],
+    "grade": { "vignette": 0.5, "grain": 0.12, "temp": "sepia" },
+    "thumbnail": { "pattern": "story_object", "bg_contrast": 1.4 }
+  },
+  "science": {
+    "bg": "#04060c", "bgAlt": "#0a101c", "primary": "#e8f0fc", "accent": "#7a5cff", "accent2": "#2de0a5",
+    "font": { "display": "Space Grotesk / Noto Sans SC 700", "body": "Inter / Noto Sans SC 400" },
+    "particle": "starfield", "stage": "GlobeZoom", "energy_curve": [4, 3, 3, 4, 5, 4, 3],
+    "motion": { "spring": "cubic-bezier(.22,1,.36,1)", "speed_scale": 0.9, "stagger_ms": 60 },
+    "transitions": ["zoomBlurPush", "cinematicFade", "depthDolly", "irisExpand"],
+    "grade": { "vignette": 0.38, "grain": 0.05, "temp": "cool" },
+    "thumbnail": { "pattern": "three_word_hook", "bg_contrast": 1.5 }
+  },
+  "motivation": {
+    "bg": "#0a0508", "bgAlt": "#120a10", "primary": "#f4eaf0", "accent": "#ff4f8c", "accent2": "#ffb36b",
+    "font": { "display": "Archivo Black / Noto Sans SC 900", "body": "Inter / Noto Sans SC 400" },
+    "particle": "embers", "stage": "DarkGridStage", "energy_curve": [4, 3, 4, 4, 5, 5, 4],
+    "motion": { "spring": "cubic-bezier(.34,1.56,.64,1)", "speed_scale": 1.15, "stagger_ms": 40 },
+    "transitions": ["whipPan", "zoomBlurPush", "typeSwap", "filmBurn"],
+    "grade": { "vignette": 0.42, "grain": 0.07, "temp": "warm" },
+    "thumbnail": { "pattern": "three_word_hook", "bg_contrast": 1.8 }
+  },
+  "mystery": {
+    "bg": "#060409", "bgAlt": "#0c0810", "primary": "#e6dcf0", "accent": "#9a7cff", "accent2": "#e86f4c",
+    "font": { "display": "Cormorant / Noto Serif SC 600", "body": "Inter / Noto Sans SC 400" },
+    "particle": "fog", "stage": "FloatingEvidenceBoard", "energy_curve": [5, 3, 4, 3, 4, 5, 3],
+    "motion": { "spring": "cubic-bezier(.55,-0.35,.25,1.35)", "speed_scale": 0.75, "stagger_ms": 110 },
+    "transitions": ["maskWipe", "glitchSlice", "cinematicFade", "liquidSlide"],
+    "grade": { "vignette": 0.55, "grain": 0.1, "temp": "cool-violet" },
+    "thumbnail": { "pattern": "story_object", "bg_contrast": 1.5 }
+  },
+  "tutorial": {
+    "bg": "#060a0d", "bgAlt": "#0b1116", "primary": "#e8eefc", "accent": "#2de0a5", "accent2": "#4f8cff",
+    "font": { "display": "Inter / Noto Sans SC 700", "body": "Inter / Noto Sans SC 400" },
+    "particle": "contours", "stage": "NeonDataChart", "energy_curve": [4, 3, 3, 4, 4, 3],
+    "motion": { "spring": "cubic-bezier(.34,1.56,.64,1)", "speed_scale": 1.0, "stagger_ms": 50 },
+    "transitions": ["irisExpand", "maskWipe", "parallaxDolly", "cubeRotate"],
+    "grade": { "vignette": 0.3, "grain": 0.04, "temp": "neutral" },
+    "thumbnail": { "pattern": "contrast_arrow", "bg_contrast": 1.5 }
+  },
+  "general": {
+    "bg": "#07070c", "bgAlt": "#0d0d16", "primary": "#eceef4", "accent": "#4f8cff", "accent2": "#ff4f8c",
+    "font": { "display": "Inter / Noto Sans SC 700", "body": "Inter / Noto Sans SC 400" },
+    "particle": "embers", "stage": "DarkGridStage", "energy_curve": [4, 3, 4, 4, 5, 3],
+    "motion": { "spring": "cubic-bezier(.34,1.56,.64,1)", "speed_scale": 1.0, "stagger_ms": 55 },
+    "transitions": ["whipPan", "cinematicFade", "zoomBlurPush", "maskWipe"],
+    "grade": { "vignette": 0.35, "grain": 0.06, "temp": "neutral" },
+    "thumbnail": { "pattern": "three_word_hook", "bg_contrast": 1.5 }
+  }
+}

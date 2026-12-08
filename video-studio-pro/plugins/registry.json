@@ -1,0 +1,54 @@
+{
+  "_comment": "Plugin registry — every plugin is local, free, offline. The agent loads plugins by id when a storyboard needs them. Register new plugins here (id, entry, provides).",
+  "plugins": [
+    {
+      "id": "openpencil-bridge",
+      "entry": "openpencil/openpencil_bridge.py",
+      "provides": "local .fig design pipeline: tree/frames/export/design2theme/lint/query/eval",
+      "requires": "npm i -g @open-pencil/cli",
+      "zero_cost": true,
+      "offline": true
+    },
+    {
+      "id": "svg2scene",
+      "entry": "openpencil/svg2scene.js",
+      "provides": "exported SVG groups -> animated DOM layers (float/parallax/drawOn/spotlight)",
+      "requires": "none (browser)",
+      "zero_cost": true,
+      "offline": true
+    },
+    {
+      "id": "sfx-bank",
+      "entry": "plugins/sfx_bank.sh",
+      "provides": "7 synthesized SFX (whoosh/impact/riser/pop/glitch/subhit/tick) via ffmpeg",
+      "requires": "ffmpeg",
+      "zero_cost": true,
+      "offline": true
+    },
+    {
+      "id": "thumbnail-forge",
+      "entry": "plugins/thumbnail_forge.py",
+      "provides": "3 CTR thumbnail patterns from real rendered frames",
+      "requires": "python3 + pillow",
+      "zero_cost": true,
+      "offline": true
+    },
+    {
+      "id": "transitions",
+      "entry": "transitions/transitions.js",
+      "provides": "12 named transitions + TransitionRouter",
+      "requires": "browser (WAAPI)",
+      "zero_cost": true,
+      "offline": true
+    },
+    {
+      "id": "recipes",
+      "entry": "recipes/",
+      "provides": "3D stages, particles, data-viz, kinetic type",
+      "requires": "THREE (stages only)",
+      "zero_cost": true,
+      "offline": true
+    }
+  ],
+  "extensible": "Drop new plugins into plugins/ and register here: the AGENTS.md sandbox rule (§5) invites brand-new code — this registry is how the agent discovers them."
+}

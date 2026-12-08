@@ -1,20 +1,37 @@
-// engine/build_scenes.mjs — Fast-paced FrameFlow scene compiler
+// engine/build_scenes.mjs — Bundles React + Three.js + GSAP runtime & compiles scene HTMLs
+// v2: supports agent-directed scenes — beats may carry `code` (bespoke scene JS),
+// `components` ([{name, params}]) and `camera` ({move, ...}) which flow into SCENE(spec).
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import * as esbuild from 'esbuild';
 import { resolveTheme, BG_STYLES } from './themes.mjs';
 
 const ENGINE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function splitIntoClauses(text, maxWords = 11) {
+let bundleReady = false;
+export async function ensureRuntimeBundle() {
+  const outFile = path.join(ENGINE_ROOT, 'engine', 'vendor', 'rt3d_bundle.js');
+  await esbuild.build({
+    entryPoints: [path.join(ENGINE_ROOT, 'engine', 'rt_react_3d.mjs')],
+    bundle: true,
+    minify: true,
+    format: 'iife',
+    outfile: outFile,
+    logLevel: 'silent',
+  });
+  bundleReady = true;
+  return outFile;
+}
+
+function splitIntoClauses(text, maxWords = 12) {
   const clean = String(text || '').trim();
   const sents = clean.split(/(?<=[.!?—])\s+/).filter(Boolean);
   const out = [];
   for (const s of sents) {
     const words = s.split(/\s+/);
-    if (words.length <= maxWords) {
-      out.push(s);
-    } else {
+    if (words.length <= maxWords) out.push(s);
+    else {
       const mid = Math.ceil(words.length / 2);
       out.push(words.slice(0, mid).join(' '));
       out.push(words.slice(mid).join(' '));
@@ -23,7 +40,13 @@ function splitIntoClauses(text, maxWords = 11) {
   return out.length ? out : [clean];
 }
 
-export function buildProjectScenes(projectDir) {
+// JSON that is safe to inline in a <script> block (kills "</script>" breakouts).
+function sceneJSON(spec) {
+  return JSON.stringify(spec).replace(/<\/script/gi, '<\\/script');
+}
+
+export async function buildProjectScenes(projectDir) {
+  if (!bundleReady) await ensureRuntimeBundle();
   const scriptsPath = path.join(projectDir, 'scripts.json');
   const scripts = JSON.parse(fs.readFileSync(scriptsPath, 'utf8'));
   const voPath = path.join(projectDir, 'assets', 'audio', 'vo_manifest.json');
@@ -37,16 +60,6 @@ export function buildProjectScenes(projectDir) {
   fs.rmSync(scenesDir, { recursive: true, force: true });
   fs.mkdirSync(scenesDir, { recursive: true });
 
-  const rtAbs = path.join(ENGINE_ROOT, 'engine', 'rt.js');
-  const cssAbs = path.join(ENGINE_ROOT, 'engine', 'scene.css');
-  const gsapAbs = path.join(ENGINE_ROOT, 'engine', 'vendor', 'gsap.min.js');
-  const threeAbs = path.join(ENGINE_ROOT, 'engine', 'vendor', 'three.min.js');
-  const rt3dAbs = path.join(ENGINE_ROOT, 'engine', 'rt3d.js');
-  const rtxAbs = path.join(ENGINE_ROOT, 'engine', 'rtx.js');
-  const rtxtAbs = path.join(ENGINE_ROOT, 'engine', 'rtxt.js');
-  const animeAbs = path.join(ENGINE_ROOT, 'engine', 'vendor', 'anime.min.js');
-  const matterAbs = path.join(ENGINE_ROOT, 'engine', 'vendor', 'matter.min.js');
-
   const outManifest = {
     bgmStyle: theme.bgmStyle,
     orientation: scripts.orientation || (scripts.format?.startsWith('reel') ? 'reel' : 'wide'),
@@ -56,10 +69,7 @@ export function buildProjectScenes(projectDir) {
 
   const videos = {};
   if (Array.isArray(scripts.beats) && scripts.beats.length) {
-    videos[scripts.videoKey || 'main'] = {
-      orientation: outManifest.orientation,
-      items: scripts.beats,
-    };
+    videos[scripts.videoKey || 'main'] = { orientation: outManifest.orientation, items: scripts.beats };
   } else {
     if (scripts.full) videos.full = { orientation: 'wide', items: scripts.full };
     if (scripts.reel1) videos.reel1 = { orientation: 'reel', items: scripts.reel1 };
@@ -73,38 +83,33 @@ export function buildProjectScenes(projectDir) {
     const W = isReel ? 1080 : 1920;
     const H = isReel ? 1920 : 1080;
 
-    // Expand any overly long narration item into fast visual sub-beats automatically
     const expanded = [];
     for (let i = 0; i < vcfg.items.length; i++) {
       const item = vcfg.items[i];
-      const hasText = item.text && item.text.trim().length > 0;
-      const voDur = !hasText ? 0 : (VO[item.id]?.dur || Math.max(2.0, (item.text || '').split(/\s+/).length / 2.4));
-      const padSec = item.pad != null ? item.pad : 0.16;
-      const totalDur = +(voDur + padSec).toFixed(2);
-      const clauses = splitIntoClauses(item.text, isReel ? 11 : 16);
-
-      if (clauses.length > 1 && totalDur > 4.2) {
+      const isCustom = item.builder === 'custom' || item.type === 'custom' || (item.params && item.params.code);
+      // Custom scenes own their whole beat — never split them into sub-clauses.
+      const voDur = VO[item.id]?.dur || Math.max(1.9, (item.text || '').split(/\s+/).length / 2.5);
+      const totalDur = +(voDur + 0.14).toFixed(2);
+      if (isCustom) {
+        expanded.push({ ...item, subIdx: 0, playVo: true, dur: totalDur, captionText: item.text });
+        continue;
+      }
+      const clauses = splitIntoClauses(item.text, isReel ? 13 : 18);
+      if (clauses.length > 1 && totalDur > 4.6) {
         const totChars = clauses.reduce((a, c) => a + c.length, 0) || 1;
         clauses.forEach((cl, ci) => {
-          const sliceDur = +Math.max(1.6, totalDur * (cl.length / totChars)).toFixed(2);
           expanded.push({
             ...item,
             subIdx: ci,
             playVo: ci === 0,
-            dur: sliceDur,
+            dur: +Math.max(1.6, totalDur * (cl.length / totChars)).toFixed(2),
             captionText: cl,
-            bgStyle: BG_STYLES[(i + ci) % BG_STYLES.length],
-            builder: ci === 0 ? item.builder : (isReel ? 'reel_beat' : 'bigtext'),
+            // v2: continuation clauses KEEP the beat's builder & params (was: forced hero_3d)
+            params: item.params || {},
           });
         });
       } else {
-        expanded.push({
-          ...item,
-          subIdx: 0,
-          playVo: true,
-          dur: totalDur,
-          captionText: item.text,
-        });
+        expanded.push({ ...item, subIdx: 0, playVo: true, dur: totalDur, captionText: item.text });
       }
     }
 
@@ -117,84 +122,41 @@ export function buildProjectScenes(projectDir) {
       const p0 = cumT / totalDurAll;
       cumT += b.dur;
       const p1 = cumT / totalDurAll;
-
-      let imgSrc = '';
-      const q = b.stockQuery || b.params?.stockQuery;
-      if (q && stockIndex[q]) imgSrc = 'file://' + stockIndex[q];
-
-      const rawBuilder = b.builder || b.type || (isReel ? 'reel_beat' : 'bigtext');
       const p = { ...(b.params || {}) };
-
-      // Normalize parameters gracefully so any AI-produced params look sharp
-      if ((rawBuilder === 'bigtext' || rawBuilder === 'reeltext') && (!p.lines || !p.lines.length)) {
-        const words = b.captionText.toUpperCase().split(/\s+/);
-        const mid = Math.ceil(words.length / 2);
-        p.lines = [
-          { text: words.slice(0, mid).join(' '), size: isReel ? 96 : 92, color: theme.text },
-          ...(words.length > 3 ? [{ text: words.slice(mid).join(' '), size: isReel ? 110 : 104, color: theme.accent }] : []),
-        ];
-      }
-      if (rawBuilder === 'reel_beat' && !p.title) {
-        p.title = b.captionText.toUpperCase().split(/\s+/).slice(0, 6).join(' ');
-      }
-      if (rawBuilder === 'three_scene' && !p.title) {
-        p.title = b.captionText.toUpperCase().split(/\s+/).slice(0, 5).join(' ');
-      }
-      if (rawBuilder === 'terminal_type' && (!p.lines || !p.lines.length)) {
-        p.lines = [{ t: '$ ' + b.captionText, c: 'cmd' }];
-      }
-      if ((rawBuilder === 'stock' || rawBuilder === 'split_screen') && !p.badge && !p.title && !p.tag) {
-        p.badge = b.captionText.toUpperCase().split(/\s+/).slice(0, 5).join(' ');
-        p.title = p.badge;
-      }
-
       const spec = {
-        type: rawBuilder,
+        type: b.builder || b.type || 'hero_3d',
+        scene3d: b.scene3d || p.scene3d || undefined,
+        code: p.code || b.code || undefined,
+        components: p.components || b.components || undefined,
+        camera: p.camera || b.camera || undefined,
         dur: b.dur,
         voId: b.id,
         beatIdx: idx,
+        chapter: b.chapter || 'MAIN',
         orientation: vcfg.orientation,
         trans: idx === 0 ? undefined : (b.trans || 'auto'),
-        bgStyle: b.bgStyle || BG_STYLES[idx % BG_STYLES.length],
+        bgStyle: b.bgStyle || p.bgStyle || BG_STYLES[idx % BG_STYLES.length],
         captionStyle: theme.captionStyle,
         captionText: b.captionText,
-        kineticCaptions: b.kineticCaptions !== undefined ? b.kineticCaptions !== false : outManifest.kineticCaptions,
+        kineticCaptions: outManifest.kineticCaptions,
         brandName,
         theme,
-        hudTag: b.chapter ? `${b.chapter.toUpperCase()} // ${String(idx + 1).padStart(2, '0')}` : undefined,
-        imgSrc: imgSrc || undefined,
+        hudTag: b.chapter ? `${b.chapter.toUpperCase()} · ${String(idx + 1).padStart(2, '0')}` : undefined,
         globalProgressStart: +p0.toFixed(4),
         globalProgressEnd: +p1.toFixed(4),
-        ...p,
       };
-
-      const needsThree = !!(p.three) || rawBuilder === 'three_scene';
-      const needsAnime = rawBuilder === 'chip_rain';
-      const needsMatter = rawBuilder === 'physics_drop';
-      const html = `<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="file://${cssAbs}">
-<script src="file://${gsapAbs}"></script>
-${needsThree ? `<script src="file://${threeAbs}"></script>\n<script src="file://${rt3dAbs}"></script>` : ''}
-${needsAnime ? `<script src="file://${animeAbs}"></script>` : ''}
-${needsMatter ? `<script src="file://${matterAbs}"></script>` : ''}
-<style>body{width:${W}px;height:${H}px}</style>
-</head><body>
-<script src="file://${rtAbs}"></script>
-<script src="file://${rtxAbs}"></script>
-<script src="file://${rtxtAbs}"></script>
-<script>SCENE(${JSON.stringify(spec)});</script>
-</body></html>`;
-
+      for (const [k, v] of Object.entries(p)) {
+        if (k === 'code' || k === 'components' || k === 'camera' || k === 'scene3d') continue;
+        spec[k] = v;
+      }
+      // file:// absolute asset paths — scenes must be self-contained when loaded
+      // by the Playwright renderer and smoke_all.mjs (file:// protocol, no http server)
+      const CSS = 'file://' + path.join(ENGINE_ROOT, 'engine', 'scene.css');
+      const BUNDLE = 'file://' + path.join(ENGINE_ROOT, 'engine', 'vendor', 'rt3d_bundle.js');
+      const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${CSS}"><style>body{width:${W}px;height:${H}px}</style></head><body><script src="${BUNDLE}"><\/script><script>SCENE(${sceneJSON(spec)});<\/script></body></html>`;
       const file = path.join(vDir, `${name}.html`);
       fs.writeFileSync(file, html);
-      sceneList.push({
-        name,
-        file,
-        dur: b.dur,
-        vo: b.id,
-        playVo: b.playVo,
-        captionText: b.captionText,
-      });
+      sceneList.push({ name, file, urlPath: `/scenes/${videoKey}/${name}.html`, dur: b.dur, vo: b.id, playVo: b.playVo, captionText: b.captionText });
     });
 
     outManifest.scenes[videoKey] = sceneList;

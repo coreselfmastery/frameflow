@@ -1,8 +1,15 @@
-# FrameFlow — Linux AI Motion Video Studio
+# FrameFlow — InstaBox-First Linux AI Motion Video Studio
 
 **FrameFlow** is a Linux-native, fast-paced motion-design video editor and AI director. Provide any channel prompt and topic, add your Gemini API key, and FrameFlow generates a sentence-by-sentence visual storyboard with **kinetic motion-design captions**, **Three.js 3D scenes**, **scroll-stop hooks**, **live-typing terminals**, **6 animated procedural backgrounds**, **spoken-matched stock photography**, **22 cinematic transitions**, and **65 synthesized sound effects + 10 procedural BGM loops with a beat-synced smart mixer** — then renders crisp `1080p` / `9:16` MP4 videos locally using Playwright + FFmpeg.
 
-> Building videos as an AI agent? Read **[AGENTS.md](AGENTS.md)** — the complete, copy-paste pipeline recipe (storyboard schema, VO post-processing, render caching, QA loop, and the full builder/3D/SFX reference).
+## InstaBox-first (the mandate)
+
+FrameFlow is built **InstaBox-first**: its primary deployment target is an [InstaBox](https://instabox.sh) sandbox VM — a fresh Linux box with an AI agent (Claude Code / Codex / OpenCode) at the keyboard and nobody at the screen. The whole repo is written to be **the agent's operating manual**, not just a tool:
+
+- **[AGENTS.md](AGENTS.md)** — the end-to-end agent pipeline recipe (storyboard schema, VO post-processing, render caching, QA loop, full builder/3D/SFX reference).
+- **[SKILLS.md](SKILLS.md)** — the shot recipe book & creative direction contract: think as a Director first, then write bespoke motion code, never template picks.
+
+The two demos below were produced exactly that way — **one prompt in, finished MP4 out**, inside an InstaBox. If you are an agent that just cloned this repo into a box: read `AGENTS.md`, then `SKILLS.md`, reproduce `demo/2min_vertical/` and `projects/creative_demo/` first, and only then direct new videos.
 
 ## Features
 
@@ -17,6 +24,27 @@
 - **Spoken-Matched Stock Photography**: Automatically queries Openverse & Wikimedia Commons (plus optional Pexels API key) to match real imagery to each spoken sentence.
 - **65 SFX + 10 BGM Procedural Audio Engine**: Pure NumPy/SciPy synthesis, beat-phase-aligned BGM with BPM sidecars, sidechain pump, section energy automation, and automatic voiceover ducking.
 - **Linux Studio GUI + CLI + Agent Pipeline**: Lightweight local web GUI (`frameflow gui`), CLI (`frameflow render`, `frameflow config`, `frameflow smoke`), and a resumable multi-agent pipeline (`frameflow agent`) that any AI agent can drive end-to-end.
+
+## Demos — made by the engine, inside an InstaBox
+
+Two real, unedited production videos ship with every release (attached to the [v3.0.0 release](https://github.com/coreselfmastery/frameflow/releases/tag/v3.0.0)):
+
+| Demo | What it proves | Where the code lives |
+|---|---|---|
+| **`faceless_engine_2min_vertical.mp4`** (2:04, 1080×1920) | The full agent pipeline: 27 beats auto-split at silences, word-level timing, re-hooks every 15s, the bundled `video-studio-pro` kit + bespoke renderers, QA loop that caught 2 real bugs mid-build | `demo/2min_vertical/` (see its `README_DEMO.md`) |
+| **`frameflow_v2_creative_demo_main.mp4`** (0:33, 1080×1920) | Creative range beyond templates: a **space-science** reel with 5 bespoke `custom` code beats + 6 declarative component/camera beats | `projects/creative_demo/` (`make_demo.py` → `run_demo.mjs`) |
+
+### The 2-minute vertical demo
+
+<p><img src="demo/stills/vertical_hook.jpg" width="180"> <img src="demo/stills/vertical_jsoncards.jpg" width="180"> <img src="demo/stills/vertical_barrace.jpg" width="180"></p>
+
+Hook punch-headline · stage-1 JSON cards · stack bar-race — every frame driven by the word-level VO clock.
+
+### The creative demo (any topic, not just tech)
+
+<p><img src="demo/stills/creative_hook.jpg" width="180"> <img src="demo/stills/creative_mid.jpg" width="180"> <img src="demo/stills/creative_end.jpg" width="180"></p>
+
+Bespoke 3D fly-through hook · declarative component stage · payoff endcard — agent-authored scene code, zero templates.
 
 ## Linux Installation
 
@@ -51,6 +79,26 @@ Ensure `~/.local/bin` is on your `PATH` (e.g. `export PATH="$HOME/.local/bin:$PA
    ```bash
    frameflow render demo_fast --local-tts
    ```
+
+5. **Reproduce the demos (the InstaBox way)**:
+   ```bash
+   # 2-min vertical demo (stage-by-stage, headless)
+   cd demo/2min_vertical && cat README_DEMO.md
+
+   # creative demo (full agent pipeline: storyboard → VO → scenes → render → mix → QA)
+   python3 projects/creative_demo/make_demo.py
+   node projects/creative_demo/run_demo.mjs
+   ```
+
+## What's new in v3.0.0
+
+- **React + Three.js scene components** (`engine/rt_react_3d.mjs`, `engine/scene_components.mjs`): 12 composable 3D stages + 11 camera rigs as declarative JSON (`components` + `camera` per beat), bundled to a single self-contained runtime via esbuild (`engine/vendor/rt3d_bundle.js`).
+- **Agent-authored custom scenes**: beats may carry `code` (bespoke scene JS), `components`, or `camera` — flowing straight into `SCENE(spec)`.
+- **Creative-recipe book** (`recipes/` + `SKILLS.md`): camera fly-throughs, GSAP springs, shader glow, kinetic type, custom-scene examples.
+- **QC tooling** (`engine/qc.mjs`, `engine/qc_stats.py`): keyframe extraction + report to close the self-critique loop.
+- **Bundled `video-studio-pro` kit**: recipes, transitions, openpencil SVG stage, QA audit gates — used end-to-end by the 2-min demo.
+- **Two demo projects** committed with full build scripts (`demo/2min_vertical/`, `projects/creative_demo/`).
+- Engine fixes: missing `SCENE3D_STYLES`/`BGM_STYLES` theme exports, scene HTML asset paths back to self-contained `file://` (renderer + smoke load scenes without an HTTP server).
 
 ## License
 

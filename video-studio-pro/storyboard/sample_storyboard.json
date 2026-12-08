@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "title": "Why AI hallucinates (and why nobody can stop it)",
+    "niche": "tech",
+    "arc": "myth_truth",
+    "theme": "tech",
+    "voice": "narrator-calm",
+    "hook": "Bold Claim",
+    "total_duration": 62,
+    "aspect": "16:9",
+    "music": { "track": "pulse-minimal", "energy_curve": [4, 3, 3, 4, 4, 5, 3] }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0, "duration": 4.5,
+      "hook": true,
+      "viz_type": "3d_stage", "stage": "DarkGridStage", "particle": "codeRain",
+      "vo": "An AI that writes code lied to 40 million people this year. Not once. Constantly.",
+      "word_events": [
+        { "word": 7, "action": "countUp", "target": "40M" },
+        { "word": 9, "action": "camera.punch" }
+      ],
+      "energy": 4, "camera": "push_in",
+      "transition": "zoomBlurPush",
+      "sfx": [{ "at": 0.1, "name": "riser" }, { "at": 3.9, "name": "whoosh" }]
+    },
+    {
+      "id": "myth",
+      "start": 4.5, "duration": 6,
+      "viz_type": "kinetic_type", "particle": "contours",
+      "vo": "The official story is that hallucinations are random errors you can prompt away.",
+      "word_events": [{ "word": 4, "action": "punchWords", "target": ["random"] }],
+      "energy": 3, "camera": "static",
+      "transition": "cinematicFade",
+      "sfx": []
+    },
+    {
+      "id": "crack",
+      "start": 10.5, "duration": 5.5,
+      "viz_type": "data_viz",
+      "vo": "But the failure rate hasn't dropped in two years of fixes. Look at this chart.",
+      "word_events": [{ "word": 9, "action": "drawOnLineChart", "target": "halluc-rate" }],
+      "energy": 3, "camera": "parallax_pan",
+      "transition": "maskWipe",
+      "sfx": [{ "at": 0.6, "name": "whoosh" }, { "at": 2.2, "name": "pop" }]
+    },
+    {
+      "id": "collapse1",
+      "start": 16, "duration": 6,
+      "pattern_interrupt": true,
+      "viz_type": "diagram",
+      "vo": "Here's the mechanism nobody explains. Next-token prediction doesn't know truth at all.",
+      "word_events": [{ "word": 2, "action": "flowDiagram", "target": "prediction-flow" }],
+      "energy": 4, "camera": "push_in",
+      "transition": "whipPan",
+      "sfx": [{ "at": 0.15, "name": "whoosh" }, { "at": 2.8, "name": "pop" }]
+    },
+    {
+      "id": "collapse2",
+      "start": 22, "duration": 5.5,
+      "viz_type": "3d_stage", "stage": "FloatingEvidenceBoard",
+      "vo": "It knows what true things LOOK like.  That's it. That's the whole bug.",
+      "word_events": [{ "word": 6, "action": "evidenceCards.scatter" }],
+      "energy": 4, "camera": "orbit",
+      "transition": "cubeRotate",
+      "sfx": [{ "at": 0.2, "name": "pop" }, { "at": 3.4, "name": "glitch" }]
+    },
+    {
+      "id": "mechanism",
+      "start": 27.5, "duration": 6,
+      "pattern_interrupt": true,
+      "viz_type": "design_asset", "design_frame": "mechanism-board",
+      "vo": "So confidence and correctness are completely unrelated signals inside the model.",
+      "word_events": [{ "word": 1, "action": "svg2scene.staggerIn" }],
+      "energy": 4, "camera": "dolly_in",
+      "transition": "parallaxDolly",
+      "sfx": [{ "at": 0.8, "name": "whoosh" }]
+    },
+    {
+      "id": "evidence",
+      "start": 33.5, "duration": 6,
+      "viz_type": "data_viz",
+      "vo": "Telling it to be careful moves the error rate by about two percent. Two.",
+      "word_events": [
+        { "word": 8, "action": "countUp", "target": "2%" },
+        { "word": 9, "action": "punchWords", "target": ["Two"] }
+      ],
+      "energy": 3, "camera": "static",
+      "transition": "irisExpand",
+      "sfx": [{ "at": 0.5, "name": "rise" }, { "at": 4.2, "name": "impact" }]
+    },
+    {
+      "id": "turn",
+      "start": 39.5, "duration": 5.5,
+      "pattern_interrupt": true,
+      "viz_type": "3d_stage", "stage": "GlobeZoom",
+      "vo": "Now millions of people ask it medical questions. The stakes just went global.",
+      "word_events": [{ "word": 3, "action": "globe.crashToPin" }],
+      "energy": 4, "camera": "push_in",
+      "transition": "zoomBlurPush",
+      "sfx": [{ "at": 0.3, "name": "whoosh" }, { "at": 3.0, "name": "subhit" }]
+    },
+    {
+      "id": "model2",
+      "start": 45, "duration": 6,
+      "viz_type": "kinetic_type", "particle": "embers",
+      "vo": "The honest framing is stranger: an AI that speaks fluent truth-shaped language.",
+      "word_events": [{ "word": 7, "action": "punchWords", "target": ["truth-shaped"] }],
+      "energy": 4, "camera": "static",
+      "transition": "typeSwap",
+      "sfx": [{ "at": 0.4, "name": "pop" }]
+    },
+    {
+      "id": "payoff",
+      "start": 51, "duration": 7,
+      "pattern_interrupt": true,
+      "viz_type": "3d_stage", "stage": "NeonDataChart",
+      "vo": "So stop asking it to be sure. Start asking it to show its work. That's the fix.",
+      "word_events": [
+        { "word": 8, "action": "barRace", "target": "show-work" },
+        { "word": 11, "action": "camera.punch" }
+      ],
+      "energy": 5, "camera": "crane",
+      "transition": "whipPan",
+      "sfx": [{ "at": 0.2, "name": "whoosh" }, { "at": 4.5, "name": "impact" }]
+    },
+    {
+      "id": "outro",
+      "start": 58, "duration": 4,
+      "viz_type": "particles",
+      "particle": "starfield",
+      "vo": "Fluent language. Fluent doubt. That's the skill now.",
+      "energy": 3, "camera": "static",
+      "transition": "cinematicFade",
+      "sfx": []
+    }
+  ],
+  "thumbnail": {
+    "pattern": "three_word_hook",
+    "text": "AI LIED CONSTANTLY",
+    "source_frame": 75
+  }
+}

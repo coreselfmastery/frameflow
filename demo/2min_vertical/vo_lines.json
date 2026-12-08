@@ -1,0 +1,30 @@
+{
+  "topic": "The engine that made this video",
+  "voice": "jam",
+  "speed": 1.05,
+  "lines": {
+    "hook": "A video with zero templates, zero editors, and zero clicks. Made entirely by code.",
+    "myth": "The myth is that AI video means picking a template, and filling in the blanks.",
+    "crack": "But template channels are drowning. Retention data says viewers leave in seconds.",
+    "flow": "So this engine works differently. Five stages, from raw script to final render.",
+    "stage1": "Stage one, a director AI writes the storyboard. Every single line gets a visual.",
+    "stage2": "Stage two, assets and voice. Design files drop in as living, animated layers.",
+    "stage3": "Stage three, motion. Three D stages, particles, and charts, synced to every word.",
+    "stage4": "Stage four, the engine screenshots itself, and rewrites anything it doesn't like.",
+    "stage5": "Stage five, render, mix the audio, cut a thumbnail. Done, hands free.",
+    "audit": "Thirty gaps were audited and closed. Every one of them is enforced by code.",
+    "energy": "Half of this video carries no text at all. That is not an accident, that is the rule.",
+    "transitions": "Every single cut is a named transition. Nothing here is a raw jump cut.",
+    "sound": "Every moment lands with sound, synthesized from raw mathematics.",
+    "sync": "The words you are hearing are the master clock, for what you are seeing.",
+    "design": "Design files come in as living layers. Each group moves on its own.",
+    "qa": "The engine looks at its own video, and rejects its own lazy work.",
+    "stack": "Watch it stack up. Four stages, five particle systems, seven synthesized sounds.",
+    "oldnew": "Old pipeline. New pipeline. Same script. A different universe.",
+    "payoff": "Two minutes, thousands of lines of choreography, zero human clicks.",
+    "proof": "This frame, right now, is the proof.",
+    "notpl": "No templates were used. The next video won't use them either.",
+    "cta": "Give it one prompt. It does the rest.",
+    "endcard": "Made by the engine, inside the box."
+  }
+}

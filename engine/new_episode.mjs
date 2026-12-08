@@ -1,4 +1,5 @@
-// engine/new_episode.mjs — End-to-end FrameFlow render pipeline for a project directory
+// engine/new_episode.mjs — End-to-end FrameFlow 3D + React render pipeline
+// v2: adds the Visual QA self-critique pass (qc.mjs) between scene compile and full render.
 import fs from 'fs';
 import path from 'path';
 import { fetchStockForProject } from './fetch_stock.mjs';
@@ -7,32 +8,40 @@ import { buildProjectScenes } from './build_scenes.mjs';
 import { renderProject } from './render_scenes.mjs';
 import { assembleProject } from './assemble.mjs';
 import { makeThumbnail } from './make_brand.mjs';
+import { qcProject } from './qc.mjs';
 
 export async function runProjectPipeline(projectDir, opts = {}) {
   const log = opts.log || console.log;
   const scripts = JSON.parse(fs.readFileSync(path.join(projectDir, 'scripts.json'), 'utf8'));
-
-  log('==> 1/5 Matching stock photography to spoken narration...');
+  log('==> 1/6 Matching stock photography...');
   if (!opts.skipStock) {
     await fetchStockForProject(projectDir, scripts, { pexelsKey: opts.pexelsKey, log });
   }
-
-  log('==> 2/5 Generating voiceovers...');
+  log('==> 2/6 Generating Kokoro/Gemini studio voiceovers...');
   if (!opts.skipVo) {
     await generateVoiceovers(projectDir, scripts, { apiKey: opts.apiKey, localTts: opts.localTts, force: opts.forceVo, log });
   }
-
-  log('==> 3/5 Compiling fast-paced motion-design scenes & kinetic captions...');
-  buildProjectScenes(projectDir);
-
-  log('==> 4/5 Rendering frames via Chromium...');
+  log('==> 3/6 Compiling React + Three.js 3D motion-design scenes...');
+  await buildProjectScenes(projectDir);
+  let qcSummary = null;
+  if (opts.qcOnly) {
+    const report = await qcProject(projectDir, { target: opts.target || 'all', log });
+    log('QC-ONLY run finished. Frames + report in ' + path.join(projectDir, 'build', 'qc'));
+    return { finishedAt: new Date().toISOString(), qcOnly: true, qc: report.summary };
+  }
+  if (opts.skipQc !== true) {
+    log('==> 4/6 Visual QA — capturing keyframes for self-critique (before the expensive render)...');
+    const qcReport = await qcProject(projectDir, { target: opts.target || 'all', log });
+    qcSummary = qcReport.summary;
+    if (qcSummary.fail > 0) log(`  [qc] ${qcSummary.fail} FAILING scene(s):`);
+    for (const g of (qcReport.agentGuidance || []).slice(0, 12)) log('  [qc] ' + g);
+  }
+  log('==> 5/6 Rendering 3D + React frames via SwiftShader Chromium CDP...');
   await renderProject(projectDir, { target: opts.target || 'all', force: opts.forceRender, log });
-
-  log('==> 5/5 Mixing 34-SFX cinema soundtrack & assembling MP4...');
+  log('==> 6/6 Mixing 48kHz BGM + 40-SFX soundtrack & assembling MP4...');
   const report = await assembleProject(projectDir, { target: opts.target || 'all', force: opts.forceRender, log });
-  const thumb = await makeThumbnail(projectDir);
-
-  const summary = { finishedAt: new Date().toISOString(), videos: report, thumbnail: thumb };
+  const thumb = await makeThumbnail(projectDir).catch(() => null);
+  const summary = { finishedAt: new Date().toISOString(), videos: report, thumbnail: thumb, qc: qcSummary };
   fs.writeFileSync(path.join(projectDir, 'output', 'run_report.json'), JSON.stringify(summary, null, 2));
   log('DONE! Outputs ready in ' + path.join(projectDir, 'output'));
   return summary;

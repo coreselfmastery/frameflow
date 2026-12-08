@@ -119,6 +119,10 @@ export const THEME_PRESETS = {
 export const BG_STYLES = ['blueprint', 'spotlight', 'waveform', 'radar', 'ledger', 'prism'];
 export const CAPTION_STYLES = ['popHighlight', 'kineticStack', 'slideSweep', 'wordChip', 'neonGlow', 'karaokeFill', 'bounceType', 'boxPunch', 'splitFlap'];
 export const VOICES = ['Kore', 'Puck', 'Charon', 'Fenrir', 'Zephyr'];
+// Three.js 3D layer presets (engine/rt3d.js PRESETS) — 'none' = DOM-only scene
+export const SCENE3D_STYLES = ['none', 'tunnel', 'cubes', 'ring', 'swarm', 'gpu_grid', 'datastream', 'core', 'city', 'helix', 'wormhole', 'globe', 'particles_text', 'terrain', 'circuit', 'orbitals'];
+// Procedural BGM loops (engine/audio_synth.py + audio_v5_pack.py, BPM sidecars in assets/audio/bgm/)
+export const BGM_STYLES = ['bgm_neon_drive', 'bgm_trap_hard', 'bgm_reel_trap', 'bgm_tech_pulse', 'bgm_uplift_arp', 'bgm_cinematic_dark', 'bgm_documentary_warm', 'bgm_epic_hybrid', 'bgm_lofi_glow', 'bgm_hyperpop_rush'];
 
 export function resolveTheme(channel = {}) {
   const presetKey = channel.themePreset && THEME_PRESETS[channel.themePreset] ? channel.themePreset : 'noir_gold';

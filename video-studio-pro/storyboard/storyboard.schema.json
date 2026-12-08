@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "video-studio-pro/storyboard.schema.json",
+  "title": "Director Storyboard",
+  "description": "Strict storyboard for the 5-stage pipeline. motion_audit.py validates these rules: hook scenes (H1/H2), re-hook cadence R1, beat cap B1, non-text energy budget M1, no consecutive text scenes M2, text-scene caps M3, transition coverage T1, SFX binding S1.",
+  "type": "object",
+  "required": ["meta", "scenes"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "niche", "arc", "theme", "voice", "total_duration"],
+      "properties": {
+        "title": { "type": "string" },
+        "niche": { "type": "string", "enum": ["tech", "finance", "history", "science", "health", "motivation", "tutorial", "mystery", "general"] },
+        "arc": { "type": "string", "enum": ["problem_solution", "myth_truth", "timeline", "countdown", "story_vehicle", "deep_dive"] },
+        "theme": { "type": "string", "description": "key into themes/themes.json, or 'from_design' if built from a .fig file" },
+        "voice": { "type": "string", "description": "TTS voice id; word-level timestamps are mandatory" },
+        "music": { "type": "object", "properties": { "track": { "type": "string" }, "energy_curve": { "type": "array", "items": { "type": "number" } } } },
+        "hook": { "type": "string", "description": "which of the 8 hook patterns scene 1 uses" },
+        "total_duration": { "type": "number", "minimum": 15 },
+        "aspect": { "type": "string", "enum": ["16:9", "9:16", "1:1"], "default": "16:9" }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "start", "duration", "viz_type", "energy", "transition"],
+        "properties": {
+          "id": { "type": "string" },
+          "start": { "type": "number", "minimum": 0 },
+          "duration": { "type": "number", "minimum": 0.5, "maximum": 7 },
+          "viz_type": {
+            "type": "string",
+            "enum": ["3d_stage", "particles", "data_viz", "diagram", "kinetic_type", "design_asset", "map", "footage", "mixed", "text_card"],
+            "description": "text_card scenes face rules M2/M3; only kinetic_type + animated backgrounds make text acceptable"
+          },
+          "stage": { "type": "string", "description": "optional: named 3D stage from recipes/threejs_stages.js" },
+          "particle": { "type": "string", "description": "optional: particle system id from recipes/particles.js" },
+          "design_frame": { "type": "string", "description": "optional: frame name in the .fig file, exported via OpenPencil" },
+          "vo": { "type": "string", "description": "voiceover line for this beat; TTS word timestamps bind all events" },
+          "word_events": {
+            "type": "array",
+            "description": "visual events bound to word indexes, e.g. [{word: 4, action: 'countUp', target: 'gdp'}]",
+            "items": { "type": "object", "properties": { "word": { "type": "integer" }, "action": { "type": "string" }, "target": { "type": "string" } } }
+          },
+          "energy": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "pattern_interrupt": { "type": "boolean", "default": false, "description": "mark re-hooks; at least one every 20s (R1)" },
+          "hook": { "type": "boolean", "default": false, "description": "scene 1 must set true (H2) and be non-text (H1)" },
+          "transition": { "type": "string", "description": "named transition from transitions/transitions.js OR 'hard_cut' (T1)" },
+          "sfx": {
+            "type": "array",
+            "description": "SFX bound to timestamps in-scene; every transition needs at least one (S1)",
+            "items": {
+              "type": "object",
+              "required": ["at", "name"],
+              "properties": { "at": { "type": "number" }, "name": { "type": "string", "enum": ["whoosh", "impact", "rise", "pop", "glitch", "riser", "subhit"] }, "gain": { "type": "number" } }
+            }
+          },
+          "camera": { "type": "string", "description": "camera choreography: dolly_in | orbit | crane | push_in | parallax_pan | static" },
+          "grade": { "type": "object", "properties": { "vignette": { "type": "boolean", "default": true }, "grain": { "type": "number", "default": 0.08 } } },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "thumbnail": {
+      "type": "object",
+      "properties": {
+        "pattern": { "type": "string", "enum": ["three_word_hook", "story_object", "contrast_arrow"] },
+        "text": { "type": "string", "maxLength": 24 },
+        "source_frame": { "type": "integer" }
+      }
+    }
+  }
+}

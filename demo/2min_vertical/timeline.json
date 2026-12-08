@@ -1,0 +1,2362 @@
+{
+ "total": 123.8,
+ "scenes": [
+  {
+   "id": "hook-a",
+   "start": 0.0,
+   "duration": 4.05,
+   "kind": "punchHeadline",
+   "args": {
+    "words": [
+     "NO TEMPLATES.",
+     "NO EDITORS."
+    ],
+    "p": "embers"
+   },
+   "viz": "particles",
+   "vo": "A video with zero templates, zero editors, and zero clicks. Made entirely by code.",
+   "wav": "build/vo_hook_a.wav",
+   "vo_start": 0.2,
+   "words": [
+    {
+     "word": "A",
+     "start": 0.25,
+     "end": 0.384
+    },
+    {
+     "word": "video",
+     "start": 0.384,
+     "end": 0.658
+    },
+    {
+     "word": "with",
+     "start": 0.658,
+     "end": 0.897
+    },
+    {
+     "word": "zero",
+     "start": 0.897,
+     "end": 1.136
+    },
+    {
+     "word": "templates,",
+     "start": 1.136,
+     "end": 1.584
+    },
+    {
+     "word": "zero",
+     "start": 1.584,
+     "end": 1.823
+    },
+    {
+     "word": "editors,",
+     "start": 1.823,
+     "end": 2.201
+    },
+    {
+     "word": "and",
+     "start": 2.201,
+     "end": 2.405
+    },
+    {
+     "word": "zero",
+     "start": 2.405,
+     "end": 2.644
+    },
+    {
+     "word": "clicks.",
+     "start": 2.644,
+     "end": 2.987
+    },
+    {
+     "word": "Made",
+     "start": 2.987,
+     "end": 3.226
+    },
+    {
+     "word": "entirely",
+     "start": 3.226,
+     "end": 3.604
+    },
+    {
+     "word": "by",
+     "start": 3.604,
+     "end": 3.773
+    },
+    {
+     "word": "code.",
+     "start": 3.773,
+     "end": 4.047
+    }
+   ],
+   "transition": "zoomBlurPush",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "hook-b",
+   "start": 4.05,
+   "duration": 4.49,
+   "kind": "punchHeadline",
+   "args": {
+    "words": [
+     "NO CLICKS.",
+     "MADE BY CODE."
+    ],
+    "p": "codeRain",
+    "chip": "0 templates \u00b7 0 editors \u00b7 0 clicks"
+   },
+   "viz": "particles",
+   "vo": "A video with zero templates, zero editors, and zero clicks. Made entirely by code.",
+   "wav": "build/vo_hook_b.wav",
+   "vo_start": 4.25,
+   "words": [
+    {
+     "word": "A",
+     "start": 4.3,
+     "end": 4.45
+    },
+    {
+     "word": "video",
+     "start": 4.45,
+     "end": 4.755
+    },
+    {
+     "word": "with",
+     "start": 4.755,
+     "end": 5.021
+    },
+    {
+     "word": "zero",
+     "start": 5.022,
+     "end": 5.288
+    },
+    {
+     "word": "templates,",
+     "start": 5.288,
+     "end": 5.788
+    },
+    {
+     "word": "zero",
+     "start": 5.788,
+     "end": 6.054
+    },
+    {
+     "word": "editors,",
+     "start": 6.054,
+     "end": 6.476
+    },
+    {
+     "word": "and",
+     "start": 6.476,
+     "end": 6.704
+    },
+    {
+     "word": "zero",
+     "start": 6.703,
+     "end": 6.969
+    },
+    {
+     "word": "clicks.",
+     "start": 6.97,
+     "end": 7.353
+    },
+    {
+     "word": "Made",
+     "start": 7.353,
+     "end": 7.619
+    },
+    {
+     "word": "entirely",
+     "start": 7.619,
+     "end": 8.041
+    },
+    {
+     "word": "by",
+     "start": 8.041,
+     "end": 8.23
+    },
+    {
+     "word": "code.",
+     "start": 8.23,
+     "end": 8.535
+    }
+   ],
+   "transition": "zoomBlurPush",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "myth",
+   "start": 8.54,
+   "duration": 5.35,
+   "kind": "kinetic",
+   "args": {
+    "punch": [
+     "template",
+     "blanks"
+    ],
+    "p": "contours"
+   },
+   "viz": "kinetic_type",
+   "vo": "The myth is that AI video means picking a template, and filling in the blanks.",
+   "wav": "build/vo_myth.wav",
+   "vo_start": 8.74,
+   "words": [
+    {
+     "word": "The",
+     "start": 8.79,
+     "end": 9.069
+    },
+    {
+     "word": "myth",
+     "start": 9.069,
+     "end": 9.396
+    },
+    {
+     "word": "is",
+     "start": 9.396,
+     "end": 9.628
+    },
+    {
+     "word": "that",
+     "start": 9.628,
+     "end": 9.955
+    },
+    {
+     "word": "AI",
+     "start": 9.955,
+     "end": 10.187
+    },
+    {
+     "word": "video",
+     "start": 10.187,
+     "end": 10.562
+    },
+    {
+     "word": "means",
+     "start": 10.562,
+     "end": 10.937
+    },
+    {
+     "word": "picking",
+     "start": 10.936,
+     "end": 11.406
+    },
+    {
+     "word": "a",
+     "start": 11.406,
+     "end": 11.59
+    },
+    {
+     "word": "template,",
+     "start": 11.59,
+     "end": 12.156
+    },
+    {
+     "word": "and",
+     "start": 12.156,
+     "end": 12.435
+    },
+    {
+     "word": "filling",
+     "start": 12.435,
+     "end": 12.905
+    },
+    {
+     "word": "in",
+     "start": 12.905,
+     "end": 13.137
+    },
+    {
+     "word": "the",
+     "start": 13.137,
+     "end": 13.416
+    },
+    {
+     "word": "blanks.",
+     "start": 13.416,
+     "end": 13.886
+    }
+   ],
+   "transition": "maskWipe",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "crack",
+   "start": 13.89,
+   "duration": 5.71,
+   "kind": "lineBreak",
+   "args": {
+    "label": "VIEWER RETENTION \u2014 TEMPLATE CHANNELS"
+   },
+   "viz": "data_viz",
+   "vo": "But template channels are drowning. Retention data says viewers leave in seconds.",
+   "wav": "build/vo_crack.wav",
+   "vo_start": 14.09,
+   "words": [
+    {
+     "word": "But",
+     "start": 14.14,
+     "end": 14.446
+    },
+    {
+     "word": "template",
+     "start": 14.446,
+     "end": 15.014
+    },
+    {
+     "word": "channels",
+     "start": 15.015,
+     "end": 15.583
+    },
+    {
+     "word": "are",
+     "start": 15.583,
+     "end": 15.889
+    },
+    {
+     "word": "drowning.",
+     "start": 15.889,
+     "end": 16.509
+    },
+    {
+     "word": "Retention",
+     "start": 16.51,
+     "end": 17.13
+    },
+    {
+     "word": "data",
+     "start": 17.13,
+     "end": 17.489
+    },
+    {
+     "word": "says",
+     "start": 17.489,
+     "end": 17.848
+    },
+    {
+     "word": "viewers",
+     "start": 17.848,
+     "end": 18.364
+    },
+    {
+     "word": "leave",
+     "start": 18.364,
+     "end": 18.775
+    },
+    {
+     "word": "in",
+     "start": 18.775,
+     "end": 19.029
+    },
+    {
+     "word": "seconds.",
+     "start": 19.029,
+     "end": 19.597
+    }
+   ],
+   "transition": "cubeRotate",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "flow",
+   "start": 19.6,
+   "duration": 5.46,
+   "kind": "flow5",
+   "args": {},
+   "viz": "diagram",
+   "vo": "So this engine works differently. Five stages, from raw script to final render.",
+   "wav": "build/vo_flow.wav",
+   "vo_start": 19.8,
+   "words": [
+    {
+     "word": "So",
+     "start": 19.85,
+     "end": 20.093
+    },
+    {
+     "word": "this",
+     "start": 20.093,
+     "end": 20.436
+    },
+    {
+     "word": "engine",
+     "start": 20.436,
+     "end": 20.879
+    },
+    {
+     "word": "works",
+     "start": 20.878,
+     "end": 21.271
+    },
+    {
+     "word": "differently.",
+     "start": 21.271,
+     "end": 22.014
+    },
+    {
+     "word": "Five",
+     "start": 22.014,
+     "end": 22.357
+    },
+    {
+     "word": "stages,",
+     "start": 22.356,
+     "end": 22.849
+    },
+    {
+     "word": "from",
+     "start": 22.849,
+     "end": 23.192
+    },
+    {
+     "word": "raw",
+     "start": 23.192,
+     "end": 23.485
+    },
+    {
+     "word": "script",
+     "start": 23.485,
+     "end": 23.928
+    },
+    {
+     "word": "to",
+     "start": 23.927,
+     "end": 24.17
+    },
+    {
+     "word": "final",
+     "start": 24.17,
+     "end": 24.563
+    },
+    {
+     "word": "render.",
+     "start": 24.563,
+     "end": 25.056
+    }
+   ],
+   "transition": "irisExpand",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "riser"
+    }
+   ],
+   "interrupt": true
+  },
+  {
+   "id": "stage1-a",
+   "start": 25.06,
+   "duration": 3.61,
+   "kind": "jsonCards",
+   "args": {
+    "cards": [
+     "hook",
+     "arc",
+     "beats",
+     "viz"
+    ]
+   },
+   "viz": "data_viz",
+   "vo": "Stage one, a director AI writes the storyboard. Every single line gets a visual.",
+   "wav": "build/vo_stage1_a.wav",
+   "vo_start": 25.26,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 25.31,
+     "end": 25.557
+    },
+    {
+     "word": "one,",
+     "start": 25.557,
+     "end": 25.773
+    },
+    {
+     "word": "a",
+     "start": 25.772,
+     "end": 25.893
+    },
+    {
+     "word": "director",
+     "start": 25.894,
+     "end": 26.235
+    },
+    {
+     "word": "AI",
+     "start": 26.235,
+     "end": 26.388
+    },
+    {
+     "word": "writes",
+     "start": 26.388,
+     "end": 26.666
+    },
+    {
+     "word": "the",
+     "start": 26.666,
+     "end": 26.85
+    },
+    {
+     "word": "storyboard.",
+     "start": 26.85,
+     "end": 27.286
+    },
+    {
+     "word": "Every",
+     "start": 27.286,
+     "end": 27.533
+    },
+    {
+     "word": "single",
+     "start": 27.533,
+     "end": 27.811
+    },
+    {
+     "word": "line",
+     "start": 27.811,
+     "end": 28.027
+    },
+    {
+     "word": "gets",
+     "start": 28.026,
+     "end": 28.242
+    },
+    {
+     "word": "a",
+     "start": 28.242,
+     "end": 28.363
+    },
+    {
+     "word": "visual.",
+     "start": 28.363,
+     "end": 28.673
+    }
+   ],
+   "transition": "glitchSlice",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "glitch"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "stage1-b",
+   "start": 28.67,
+   "duration": 4.15,
+   "kind": "jsonCards",
+   "args": {
+    "cards": [
+     "word_events",
+     "camera",
+     "sfx",
+     "thumbnail"
+    ]
+   },
+   "viz": "data_viz",
+   "vo": "Stage one, a director AI writes the storyboard. Every single line gets a visual.",
+   "wav": "build/vo_stage1_b.wav",
+   "vo_start": 28.87,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 28.92,
+     "end": 29.207
+    },
+    {
+     "word": "one,",
+     "start": 29.207,
+     "end": 29.457
+    },
+    {
+     "word": "a",
+     "start": 29.457,
+     "end": 29.598
+    },
+    {
+     "word": "director",
+     "start": 29.598,
+     "end": 29.994
+    },
+    {
+     "word": "AI",
+     "start": 29.994,
+     "end": 30.171
+    },
+    {
+     "word": "writes",
+     "start": 30.171,
+     "end": 30.494
+    },
+    {
+     "word": "the",
+     "start": 30.494,
+     "end": 30.708
+    },
+    {
+     "word": "storyboard.",
+     "start": 30.708,
+     "end": 31.214
+    },
+    {
+     "word": "Every",
+     "start": 31.213,
+     "end": 31.5
+    },
+    {
+     "word": "single",
+     "start": 31.5,
+     "end": 31.823
+    },
+    {
+     "word": "line",
+     "start": 31.823,
+     "end": 32.073
+    },
+    {
+     "word": "gets",
+     "start": 32.073,
+     "end": 32.323
+    },
+    {
+     "word": "a",
+     "start": 32.324,
+     "end": 32.465
+    },
+    {
+     "word": "visual.",
+     "start": 32.464,
+     "end": 32.824
+    }
+   ],
+   "transition": "typeSwap",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "stage2-a",
+   "start": 32.82,
+   "duration": 3.59,
+   "kind": "designSvg",
+   "args": {
+    "mode": "float"
+   },
+   "viz": "design_asset",
+   "vo": "Stage two, assets and voice. Design files drop in as living, animated layers.",
+   "wav": "build/vo_stage2_a.wav",
+   "vo_start": 33.02,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 33.07,
+     "end": 33.327
+    },
+    {
+     "word": "two,",
+     "start": 33.327,
+     "end": 33.551
+    },
+    {
+     "word": "assets",
+     "start": 33.551,
+     "end": 33.841
+    },
+    {
+     "word": "and",
+     "start": 33.841,
+     "end": 34.033
+    },
+    {
+     "word": "voice.",
+     "start": 34.033,
+     "end": 34.323
+    },
+    {
+     "word": "Design",
+     "start": 34.322,
+     "end": 34.612
+    },
+    {
+     "word": "files",
+     "start": 34.612,
+     "end": 34.869
+    },
+    {
+     "word": "drop",
+     "start": 34.869,
+     "end": 35.093
+    },
+    {
+     "word": "in",
+     "start": 35.093,
+     "end": 35.252
+    },
+    {
+     "word": "as",
+     "start": 35.252,
+     "end": 35.411
+    },
+    {
+     "word": "living,",
+     "start": 35.411,
+     "end": 35.733
+    },
+    {
+     "word": "animated",
+     "start": 35.733,
+     "end": 36.088
+    },
+    {
+     "word": "layers.",
+     "start": 36.089,
+     "end": 36.411
+    }
+   ],
+   "transition": "filmBurn",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "riser"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "stage2-b",
+   "start": 36.41,
+   "duration": 5.38,
+   "kind": "designSvg",
+   "args": {
+    "mode": "spotlight"
+   },
+   "viz": "design_asset",
+   "vo": "Stage two, assets and voice. Design files drop in as living, animated layers.",
+   "wav": "build/vo_stage2_b.wav",
+   "vo_start": 36.61,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 36.66,
+     "end": 37.055
+    },
+    {
+     "word": "two,",
+     "start": 37.055,
+     "end": 37.4
+    },
+    {
+     "word": "assets",
+     "start": 37.4,
+     "end": 37.845
+    },
+    {
+     "word": "and",
+     "start": 37.845,
+     "end": 38.139
+    },
+    {
+     "word": "voice.",
+     "start": 38.139,
+     "end": 38.584
+    },
+    {
+     "word": "Design",
+     "start": 38.584,
+     "end": 39.029
+    },
+    {
+     "word": "files",
+     "start": 39.03,
+     "end": 39.425
+    },
+    {
+     "word": "drop",
+     "start": 39.424,
+     "end": 39.769
+    },
+    {
+     "word": "in",
+     "start": 39.769,
+     "end": 40.013
+    },
+    {
+     "word": "as",
+     "start": 40.013,
+     "end": 40.257
+    },
+    {
+     "word": "living,",
+     "start": 40.257,
+     "end": 40.752
+    },
+    {
+     "word": "animated",
+     "start": 40.753,
+     "end": 41.299
+    },
+    {
+     "word": "layers.",
+     "start": 41.299,
+     "end": 41.794
+    }
+   ],
+   "transition": "liquidSlide",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "interrupt": true
+  },
+  {
+   "id": "stage3-a",
+   "start": 41.79,
+   "duration": 4.85,
+   "kind": "punchHeadline",
+   "args": {
+    "words": [
+     "3D \u00b7 PARTICLES \u00b7 CHARTS"
+    ],
+    "p": "codeRain"
+   },
+   "viz": "particles",
+   "vo": "Stage three, motion. Three D stages, particles, and charts, synced to every word.",
+   "wav": "build/vo_stage3_a.wav",
+   "vo_start": 41.99,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 42.04,
+     "end": 42.38
+    },
+    {
+     "word": "three,",
+     "start": 42.38,
+     "end": 42.764
+    },
+    {
+     "word": "motion.",
+     "start": 42.764,
+     "end": 43.191
+    },
+    {
+     "word": "Three",
+     "start": 43.191,
+     "end": 43.531
+    },
+    {
+     "word": "D",
+     "start": 43.531,
+     "end": 43.698
+    },
+    {
+     "word": "stages,",
+     "start": 43.698,
+     "end": 44.125
+    },
+    {
+     "word": "particles,",
+     "start": 44.125,
+     "end": 44.682
+    },
+    {
+     "word": "and",
+     "start": 44.681,
+     "end": 44.935
+    },
+    {
+     "word": "charts,",
+     "start": 44.935,
+     "end": 45.362
+    },
+    {
+     "word": "synced",
+     "start": 45.362,
+     "end": 45.746
+    },
+    {
+     "word": "to",
+     "start": 45.745,
+     "end": 45.955
+    },
+    {
+     "word": "every",
+     "start": 45.956,
+     "end": 46.296
+    },
+    {
+     "word": "word.",
+     "start": 46.296,
+     "end": 46.636
+    }
+   ],
+   "transition": "parallaxDolly",
+   "sfx": [],
+   "interrupt": false
+  },
+  {
+   "id": "stage3-b",
+   "start": 46.64,
+   "duration": 3.82,
+   "kind": "punchHeadline",
+   "args": {
+    "words": [
+     "SYNCED TO EVERY WORD"
+    ],
+    "p": "codeRain"
+   },
+   "viz": "particles",
+   "vo": "Stage three, motion. Three D stages, particles, and charts, synced to every word.",
+   "wav": "build/vo_stage3_b.wav",
+   "vo_start": 46.84,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 46.89,
+     "end": 47.154
+    },
+    {
+     "word": "three,",
+     "start": 47.154,
+     "end": 47.452
+    },
+    {
+     "word": "motion.",
+     "start": 47.452,
+     "end": 47.783
+    },
+    {
+     "word": "Three",
+     "start": 47.783,
+     "end": 48.047
+    },
+    {
+     "word": "D",
+     "start": 48.048,
+     "end": 48.178
+    },
+    {
+     "word": "stages,",
+     "start": 48.177,
+     "end": 48.508
+    },
+    {
+     "word": "particles,",
+     "start": 48.509,
+     "end": 48.941
+    },
+    {
+     "word": "and",
+     "start": 48.941,
+     "end": 49.138
+    },
+    {
+     "word": "charts,",
+     "start": 49.138,
+     "end": 49.469
+    },
+    {
+     "word": "synced",
+     "start": 49.469,
+     "end": 49.767
+    },
+    {
+     "word": "to",
+     "start": 49.767,
+     "end": 49.93
+    },
+    {
+     "word": "every",
+     "start": 49.93,
+     "end": 50.194
+    },
+    {
+     "word": "word.",
+     "start": 50.194,
+     "end": 50.458
+    }
+   ],
+   "transition": "cinematicFade",
+   "sfx": [],
+   "interrupt": false
+  },
+  {
+   "id": "stage4-a",
+   "start": 50.46,
+   "duration": 3.61,
+   "kind": "qaLoop",
+   "args": {
+    "mode": "a"
+   },
+   "viz": "diagram",
+   "vo": "Stage four, the engine screenshots itself, and rewrites anything it doesn't like.",
+   "wav": "build/vo_stage4_a.wav",
+   "vo_start": 50.66,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 50.71,
+     "end": 50.963
+    },
+    {
+     "word": "four,",
+     "start": 50.963,
+     "end": 51.216
+    },
+    {
+     "word": "the",
+     "start": 51.217,
+     "end": 51.406
+    },
+    {
+     "word": "engine",
+     "start": 51.406,
+     "end": 51.692
+    },
+    {
+     "word": "screenshots",
+     "start": 51.692,
+     "end": 52.139
+    },
+    {
+     "word": "itself,",
+     "start": 52.139,
+     "end": 52.457
+    },
+    {
+     "word": "and",
+     "start": 52.457,
+     "end": 52.646
+    },
+    {
+     "word": "rewrites",
+     "start": 52.645,
+     "end": 52.995
+    },
+    {
+     "word": "anything",
+     "start": 52.996,
+     "end": 53.346
+    },
+    {
+     "word": "it",
+     "start": 53.346,
+     "end": 53.503
+    },
+    {
+     "word": "doesn't",
+     "start": 53.503,
+     "end": 53.821
+    },
+    {
+     "word": "like.",
+     "start": 53.821,
+     "end": 54.074
+    }
+   ],
+   "transition": "depthDolly",
+   "sfx": [],
+   "interrupt": false
+  },
+  {
+   "id": "stage4-b",
+   "start": 54.07,
+   "duration": 3.6,
+   "kind": "qaLoop",
+   "args": {
+    "mode": "b"
+   },
+   "viz": "diagram",
+   "vo": "Stage four, the engine screenshots itself, and rewrites anything it doesn't like.",
+   "wav": "build/vo_stage4_b.wav",
+   "vo_start": 54.27,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 54.32,
+     "end": 54.572
+    },
+    {
+     "word": "four,",
+     "start": 54.572,
+     "end": 54.824
+    },
+    {
+     "word": "the",
+     "start": 54.824,
+     "end": 55.012
+    },
+    {
+     "word": "engine",
+     "start": 55.012,
+     "end": 55.296
+    },
+    {
+     "word": "screenshots",
+     "start": 55.296,
+     "end": 55.741
+    },
+    {
+     "word": "itself,",
+     "start": 55.741,
+     "end": 56.057
+    },
+    {
+     "word": "and",
+     "start": 56.057,
+     "end": 56.245
+    },
+    {
+     "word": "rewrites",
+     "start": 56.245,
+     "end": 56.593
+    },
+    {
+     "word": "anything",
+     "start": 56.593,
+     "end": 56.941
+    },
+    {
+     "word": "it",
+     "start": 56.942,
+     "end": 57.098
+    },
+    {
+     "word": "doesn't",
+     "start": 57.098,
+     "end": 57.414
+    },
+    {
+     "word": "like.",
+     "start": 57.414,
+     "end": 57.666
+    }
+   ],
+   "transition": "whipPan",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "interrupt": true
+  },
+  {
+   "id": "stage5-a",
+   "start": 57.67,
+   "duration": 3.88,
+   "kind": "countUp",
+   "args": {
+    "to": 5,
+    "label": "STAGES, HANDS-FREE"
+   },
+   "viz": "data_viz",
+   "vo": "Stage five, render, mix the audio, cut a thumbnail. Done, hands free.",
+   "wav": "build/vo_stage5_a.wav",
+   "vo_start": 57.87,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 57.92,
+     "end": 58.229
+    },
+    {
+     "word": "five,",
+     "start": 58.229,
+     "end": 58.538
+    },
+    {
+     "word": "render,",
+     "start": 58.538,
+     "end": 58.925
+    },
+    {
+     "word": "mix",
+     "start": 58.925,
+     "end": 59.155
+    },
+    {
+     "word": "the",
+     "start": 59.155,
+     "end": 59.385
+    },
+    {
+     "word": "audio,",
+     "start": 59.385,
+     "end": 59.733
+    },
+    {
+     "word": "cut",
+     "start": 59.733,
+     "end": 59.963
+    },
+    {
+     "word": "a",
+     "start": 59.964,
+     "end": 60.116
+    },
+    {
+     "word": "thumbnail.",
+     "start": 60.115,
+     "end": 60.62
+    },
+    {
+     "word": "Done,",
+     "start": 60.621,
+     "end": 60.93
+    },
+    {
+     "word": "hands",
+     "start": 60.929,
+     "end": 61.238
+    },
+    {
+     "word": "free.",
+     "start": 61.238,
+     "end": 61.547
+    }
+   ],
+   "transition": "zoomBlurPush",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "stage5-b",
+   "start": 61.55,
+   "duration": 4.04,
+   "kind": "renderBars",
+   "args": {},
+   "viz": "data_viz",
+   "vo": "Stage five, render, mix the audio, cut a thumbnail. Done, hands free.",
+   "wav": "build/vo_stage5_b.wav",
+   "vo_start": 61.75,
+   "words": [
+    {
+     "word": "Stage",
+     "start": 61.8,
+     "end": 62.123
+    },
+    {
+     "word": "five,",
+     "start": 62.123,
+     "end": 62.446
+    },
+    {
+     "word": "render,",
+     "start": 62.446,
+     "end": 62.851
+    },
+    {
+     "word": "mix",
+     "start": 62.851,
+     "end": 63.092
+    },
+    {
+     "word": "the",
+     "start": 63.092,
+     "end": 63.333
+    },
+    {
+     "word": "audio,",
+     "start": 63.333,
+     "end": 63.697
+    },
+    {
+     "word": "cut",
+     "start": 63.697,
+     "end": 63.938
+    },
+    {
+     "word": "a",
+     "start": 63.938,
+     "end": 64.097
+    },
+    {
+     "word": "thumbnail.",
+     "start": 64.097,
+     "end": 64.626
+    },
+    {
+     "word": "Done,",
+     "start": 64.625,
+     "end": 64.948
+    },
+    {
+     "word": "hands",
+     "start": 64.949,
+     "end": 65.272
+    },
+    {
+     "word": "free.",
+     "start": 65.272,
+     "end": 65.595
+    }
+   ],
+   "transition": "maskWipe",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "audit",
+   "start": 65.59,
+   "duration": 5.93,
+   "kind": "countUp",
+   "args": {
+    "to": 30,
+    "label": "GAPS CLOSED",
+    "sub": "every one enforced by code"
+   },
+   "viz": "data_viz",
+   "vo": "Thirty gaps were audited and closed. Every one of them is enforced by code.",
+   "wav": "build/vo_audit.wav",
+   "vo_start": 65.79,
+   "words": [
+    {
+     "word": "Thirty",
+     "start": 65.84,
+     "end": 66.333
+    },
+    {
+     "word": "gaps",
+     "start": 66.333,
+     "end": 66.715
+    },
+    {
+     "word": "were",
+     "start": 66.715,
+     "end": 67.097
+    },
+    {
+     "word": "audited",
+     "start": 67.097,
+     "end": 67.646
+    },
+    {
+     "word": "and",
+     "start": 67.645,
+     "end": 67.971
+    },
+    {
+     "word": "closed.",
+     "start": 67.971,
+     "end": 68.52
+    },
+    {
+     "word": "Every",
+     "start": 68.52,
+     "end": 68.957
+    },
+    {
+     "word": "one",
+     "start": 68.958,
+     "end": 69.284
+    },
+    {
+     "word": "of",
+     "start": 69.284,
+     "end": 69.554
+    },
+    {
+     "word": "them",
+     "start": 69.554,
+     "end": 69.936
+    },
+    {
+     "word": "is",
+     "start": 69.936,
+     "end": 70.206
+    },
+    {
+     "word": "enforced",
+     "start": 70.206,
+     "end": 70.81
+    },
+    {
+     "word": "by",
+     "start": 70.811,
+     "end": 71.081
+    },
+    {
+     "word": "code.",
+     "start": 71.081,
+     "end": 71.518
+    }
+   ],
+   "transition": "cubeRotate",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "energy",
+   "start": 71.52,
+   "duration": 6.46,
+   "kind": "kinetic",
+   "args": {
+    "punch": [
+     "50%",
+     "rule"
+    ],
+    "p": "embers"
+   },
+   "viz": "kinetic_type",
+   "vo": "Half of this video carries no text at all. That is not an accident, that is the rule.",
+   "wav": "build/vo_energy.wav",
+   "vo_start": 71.72,
+   "words": [
+    {
+     "word": "Half",
+     "start": 71.77,
+     "end": 72.127
+    },
+    {
+     "word": "of",
+     "start": 72.127,
+     "end": 72.38
+    },
+    {
+     "word": "this",
+     "start": 72.379,
+     "end": 72.736
+    },
+    {
+     "word": "video",
+     "start": 72.736,
+     "end": 73.145
+    },
+    {
+     "word": "carries",
+     "start": 73.145,
+     "end": 73.658
+    },
+    {
+     "word": "no",
+     "start": 73.657,
+     "end": 73.91
+    },
+    {
+     "word": "text",
+     "start": 73.91,
+     "end": 74.267
+    },
+    {
+     "word": "at",
+     "start": 74.267,
+     "end": 74.52
+    },
+    {
+     "word": "all.",
+     "start": 74.519,
+     "end": 74.876
+    },
+    {
+     "word": "That",
+     "start": 74.876,
+     "end": 75.233
+    },
+    {
+     "word": "is",
+     "start": 75.233,
+     "end": 75.486
+    },
+    {
+     "word": "not",
+     "start": 75.485,
+     "end": 75.79
+    },
+    {
+     "word": "an",
+     "start": 75.79,
+     "end": 76.043
+    },
+    {
+     "word": "accident,",
+     "start": 76.042,
+     "end": 76.659
+    },
+    {
+     "word": "that",
+     "start": 76.659,
+     "end": 77.016
+    },
+    {
+     "word": "is",
+     "start": 77.016,
+     "end": 77.269
+    },
+    {
+     "word": "the",
+     "start": 77.268,
+     "end": 77.573
+    },
+    {
+     "word": "rule.",
+     "start": 77.573,
+     "end": 77.982
+    }
+   ],
+   "transition": "irisExpand",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "riser"
+    }
+   ],
+   "interrupt": true
+  },
+  {
+   "id": "transitions",
+   "start": 77.98,
+   "duration": 5.31,
+   "kind": "tiles",
+   "args": {},
+   "viz": "mixed",
+   "vo": "Every single cut is a named transition. Nothing here is a raw jump cut.",
+   "wav": "build/vo_transitions.wav",
+   "vo_start": 78.18,
+   "words": [
+    {
+     "word": "Every",
+     "start": 78.23,
+     "end": 78.636
+    },
+    {
+     "word": "single",
+     "start": 78.636,
+     "end": 79.094
+    },
+    {
+     "word": "cut",
+     "start": 79.094,
+     "end": 79.397
+    },
+    {
+     "word": "is",
+     "start": 79.396,
+     "end": 79.647
+    },
+    {
+     "word": "a",
+     "start": 79.647,
+     "end": 79.846
+    },
+    {
+     "word": "named",
+     "start": 79.846,
+     "end": 80.252
+    },
+    {
+     "word": "transition.",
+     "start": 80.252,
+     "end": 80.968
+    },
+    {
+     "word": "Nothing",
+     "start": 80.968,
+     "end": 81.477
+    },
+    {
+     "word": "here",
+     "start": 81.477,
+     "end": 81.831
+    },
+    {
+     "word": "is",
+     "start": 81.832,
+     "end": 82.083
+    },
+    {
+     "word": "a",
+     "start": 82.083,
+     "end": 82.282
+    },
+    {
+     "word": "raw",
+     "start": 82.282,
+     "end": 82.585
+    },
+    {
+     "word": "jump",
+     "start": 82.585,
+     "end": 82.939
+    },
+    {
+     "word": "cut.",
+     "start": 82.939,
+     "end": 83.293
+    }
+   ],
+   "transition": "glitchSlice",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "glitch"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "sync",
+   "start": 83.29,
+   "duration": 5.53,
+   "kind": "kinetic",
+   "args": {
+    "punch": [
+     "master",
+     "clock"
+    ],
+    "p": "contours"
+   },
+   "viz": "kinetic_type",
+   "vo": "The words you are hearing are the master clock, for what you are seeing.",
+   "wav": "build/vo_sync.wav",
+   "vo_start": 83.49,
+   "words": [
+    {
+     "word": "The",
+     "start": 83.54,
+     "end": 83.853
+    },
+    {
+     "word": "words",
+     "start": 83.853,
+     "end": 84.272
+    },
+    {
+     "word": "you",
+     "start": 84.272,
+     "end": 84.585
+    },
+    {
+     "word": "are",
+     "start": 84.584,
+     "end": 84.897
+    },
+    {
+     "word": "hearing",
+     "start": 84.897,
+     "end": 85.423
+    },
+    {
+     "word": "are",
+     "start": 85.423,
+     "end": 85.736
+    },
+    {
+     "word": "the",
+     "start": 85.736,
+     "end": 86.049
+    },
+    {
+     "word": "master",
+     "start": 86.048,
+     "end": 86.521
+    },
+    {
+     "word": "clock,",
+     "start": 86.521,
+     "end": 86.994
+    },
+    {
+     "word": "for",
+     "start": 86.993,
+     "end": 87.306
+    },
+    {
+     "word": "what",
+     "start": 87.306,
+     "end": 87.672
+    },
+    {
+     "word": "you",
+     "start": 87.672,
+     "end": 87.985
+    },
+    {
+     "word": "are",
+     "start": 87.984,
+     "end": 88.297
+    },
+    {
+     "word": "seeing.",
+     "start": 88.297,
+     "end": 88.823
+    }
+   ],
+   "transition": "typeSwap",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "qa",
+   "start": 88.82,
+   "duration": 6.21,
+   "kind": "qaLoop",
+   "args": {
+    "mode": "a"
+   },
+   "viz": "diagram",
+   "vo": "The engine looks at its own video, and rejects its own lazy work.",
+   "wav": "build/vo_qa.wav",
+   "vo_start": 89.02,
+   "words": [
+    {
+     "word": "The",
+     "start": 89.07,
+     "end": 89.457
+    },
+    {
+     "word": "engine",
+     "start": 89.457,
+     "end": 90.042
+    },
+    {
+     "word": "looks",
+     "start": 90.042,
+     "end": 90.561
+    },
+    {
+     "word": "at",
+     "start": 90.561,
+     "end": 90.882
+    },
+    {
+     "word": "its",
+     "start": 90.882,
+     "end": 91.269
+    },
+    {
+     "word": "own",
+     "start": 91.269,
+     "end": 91.656
+    },
+    {
+     "word": "video,",
+     "start": 91.656,
+     "end": 92.241
+    },
+    {
+     "word": "and",
+     "start": 92.241,
+     "end": 92.628
+    },
+    {
+     "word": "rejects",
+     "start": 92.628,
+     "end": 93.279
+    },
+    {
+     "word": "its",
+     "start": 93.279,
+     "end": 93.666
+    },
+    {
+     "word": "own",
+     "start": 93.666,
+     "end": 94.053
+    },
+    {
+     "word": "lazy",
+     "start": 94.053,
+     "end": 94.506
+    },
+    {
+     "word": "work.",
+     "start": 94.506,
+     "end": 95.025
+    }
+   ],
+   "transition": "filmBurn",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "riser"
+    }
+   ],
+   "interrupt": true
+  },
+  {
+   "id": "stack-a",
+   "start": 95.03,
+   "duration": 4.01,
+   "kind": "barRace",
+   "args": {
+    "rows": [
+     [
+      "3D stages",
+      4
+     ],
+     [
+      "particle systems",
+      5
+     ],
+     [
+      "synth sounds",
+      7
+     ],
+     [
+      "transitions",
+      12
+     ],
+     [
+      "hard rules",
+      30
+     ]
+    ]
+   },
+   "viz": "data_viz",
+   "vo": "Watch it stack up. Four stages, five particle systems, seven synthesized sounds.",
+   "wav": "build/vo_stack_a.wav",
+   "vo_start": 95.23,
+   "words": [
+    {
+     "word": "Watch",
+     "start": 95.28,
+     "end": 95.566
+    },
+    {
+     "word": "it",
+     "start": 95.566,
+     "end": 95.743
+    },
+    {
+     "word": "stack",
+     "start": 95.743,
+     "end": 96.029
+    },
+    {
+     "word": "up.",
+     "start": 96.029,
+     "end": 96.242
+    },
+    {
+     "word": "Four",
+     "start": 96.242,
+     "end": 96.492
+    },
+    {
+     "word": "stages,",
+     "start": 96.492,
+     "end": 96.851
+    },
+    {
+     "word": "five",
+     "start": 96.851,
+     "end": 97.101
+    },
+    {
+     "word": "particle",
+     "start": 97.1,
+     "end": 97.495
+    },
+    {
+     "word": "systems,",
+     "start": 97.495,
+     "end": 97.89
+    },
+    {
+     "word": "seven",
+     "start": 97.891,
+     "end": 98.177
+    },
+    {
+     "word": "synthesized",
+     "start": 98.177,
+     "end": 98.681
+    },
+    {
+     "word": "sounds.",
+     "start": 98.681,
+     "end": 99.04
+    }
+   ],
+   "transition": "liquidSlide",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "stack-b",
+   "start": 99.04,
+   "duration": 4.06,
+   "kind": "barRace",
+   "args": {
+    "rows": [
+     [
+      "spring easings",
+      5
+     ],
+     [
+      "word sync",
+      100
+     ],
+     [
+      "QA gates",
+      10
+     ],
+     [
+      "GAPS CLOSED",
+      30
+     ]
+    ],
+    "final": true
+   },
+   "viz": "data_viz",
+   "vo": "Watch it stack up. Four stages, five particle systems, seven synthesized sounds.",
+   "wav": "build/vo_stack_b.wav",
+   "vo_start": 99.24,
+   "words": [
+    {
+     "word": "Watch",
+     "start": 99.29,
+     "end": 99.58
+    },
+    {
+     "word": "it",
+     "start": 99.58,
+     "end": 99.759
+    },
+    {
+     "word": "stack",
+     "start": 99.759,
+     "end": 100.049
+    },
+    {
+     "word": "up.",
+     "start": 100.049,
+     "end": 100.265
+    },
+    {
+     "word": "Four",
+     "start": 100.265,
+     "end": 100.518
+    },
+    {
+     "word": "stages,",
+     "start": 100.518,
+     "end": 100.882
+    },
+    {
+     "word": "five",
+     "start": 100.881,
+     "end": 101.134
+    },
+    {
+     "word": "particle",
+     "start": 101.134,
+     "end": 101.534
+    },
+    {
+     "word": "systems,",
+     "start": 101.535,
+     "end": 101.935
+    },
+    {
+     "word": "seven",
+     "start": 101.935,
+     "end": 102.225
+    },
+    {
+     "word": "synthesized",
+     "start": 102.225,
+     "end": 102.736
+    },
+    {
+     "word": "sounds.",
+     "start": 102.736,
+     "end": 103.1
+    }
+   ],
+   "transition": "parallaxDolly",
+   "sfx": [],
+   "interrupt": false
+  },
+  {
+   "id": "payoff",
+   "start": 103.1,
+   "duration": 6.16,
+   "kind": "timerRing",
+   "args": {
+    "label": "SECONDS",
+    "to": 120,
+    "chip": "0 human clicks"
+   },
+   "viz": "data_viz",
+   "vo": "Two minutes, thousands of lines of choreography, zero human clicks.",
+   "wav": "build/vo_payoff.wav",
+   "vo_start": 103.3,
+   "words": [
+    {
+     "word": "Two",
+     "start": 103.35,
+     "end": 103.75
+    },
+    {
+     "word": "minutes,",
+     "start": 103.75,
+     "end": 104.491
+    },
+    {
+     "word": "thousands",
+     "start": 104.491,
+     "end": 105.301
+    },
+    {
+     "word": "of",
+     "start": 105.301,
+     "end": 105.633
+    },
+    {
+     "word": "lines",
+     "start": 105.632,
+     "end": 106.168
+    },
+    {
+     "word": "of",
+     "start": 106.169,
+     "end": 106.501
+    },
+    {
+     "word": "choreography,",
+     "start": 106.5,
+     "end": 107.583
+    },
+    {
+     "word": "zero",
+     "start": 107.583,
+     "end": 108.051
+    },
+    {
+     "word": "human",
+     "start": 108.051,
+     "end": 108.587
+    },
+    {
+     "word": "clicks.",
+     "start": 108.588,
+     "end": 109.261
+    }
+   ],
+   "transition": "cinematicFade",
+   "sfx": [],
+   "interrupt": false
+  },
+  {
+   "id": "proof",
+   "start": 109.26,
+   "duration": 3.86,
+   "kind": "kinetic",
+   "args": {
+    "punch": [
+     "proof"
+    ],
+    "p": "starfield"
+   },
+   "viz": "particles",
+   "vo": "This frame, right now, is the proof.",
+   "wav": "build/vo_proof.wav",
+   "vo_start": 109.46,
+   "words": [
+    {
+     "word": "This",
+     "start": 109.51,
+     "end": 110.005
+    },
+    {
+     "word": "frame,",
+     "start": 110.005,
+     "end": 110.644
+    },
+    {
+     "word": "right",
+     "start": 110.644,
+     "end": 111.211
+    },
+    {
+     "word": "now,",
+     "start": 111.21,
+     "end": 111.705
+    },
+    {
+     "word": "is",
+     "start": 111.705,
+     "end": 112.055
+    },
+    {
+     "word": "the",
+     "start": 112.055,
+     "end": 112.478
+    },
+    {
+     "word": "proof.",
+     "start": 112.478,
+     "end": 113.117
+    }
+   ],
+   "transition": "depthDolly",
+   "sfx": [],
+   "interrupt": true
+  },
+  {
+   "id": "notpl",
+   "start": 113.12,
+   "duration": 5.24,
+   "kind": "kinetic",
+   "args": {
+    "punch": [
+     "No",
+     "templates"
+    ],
+    "p": "embers"
+   },
+   "viz": "kinetic_type",
+   "vo": "No templates were used. The next video won't use them either.",
+   "wav": "build/vo_notpl.wav",
+   "vo_start": 113.32,
+   "words": [
+    {
+     "word": "No",
+     "start": 113.37,
+     "end": 113.664
+    },
+    {
+     "word": "templates",
+     "start": 113.664,
+     "end": 114.382
+    },
+    {
+     "word": "were",
+     "start": 114.382,
+     "end": 114.797
+    },
+    {
+     "word": "used.",
+     "start": 114.797,
+     "end": 115.273
+    },
+    {
+     "word": "The",
+     "start": 115.273,
+     "end": 115.628
+    },
+    {
+     "word": "next",
+     "start": 115.627,
+     "end": 116.042
+    },
+    {
+     "word": "video",
+     "start": 116.042,
+     "end": 116.518
+    },
+    {
+     "word": "won't",
+     "start": 116.518,
+     "end": 116.994
+    },
+    {
+     "word": "use",
+     "start": 116.994,
+     "end": 117.349
+    },
+    {
+     "word": "them",
+     "start": 117.348,
+     "end": 117.763
+    },
+    {
+     "word": "either.",
+     "start": 117.763,
+     "end": 118.36
+    }
+   ],
+   "transition": "whipPan",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "cta",
+   "start": 118.36,
+   "duration": 2.53,
+   "kind": "punchHeadline",
+   "args": {
+    "words": [
+     "ONE PROMPT.",
+     "THE REST."
+    ],
+    "p": "embers"
+   },
+   "viz": "particles",
+   "vo": "Give it one prompt. It does the rest.",
+   "wav": "build/vo_cta.wav",
+   "vo_start": 118.56,
+   "words": [
+    {
+     "word": "Give",
+     "start": 118.61,
+     "end": 118.906
+    },
+    {
+     "word": "it",
+     "start": 118.906,
+     "end": 119.116
+    },
+    {
+     "word": "one",
+     "start": 119.116,
+     "end": 119.369
+    },
+    {
+     "word": "prompt.",
+     "start": 119.369,
+     "end": 119.795
+    },
+    {
+     "word": "It",
+     "start": 119.795,
+     "end": 120.005
+    },
+    {
+     "word": "does",
+     "start": 120.004,
+     "end": 120.3
+    },
+    {
+     "word": "the",
+     "start": 120.301,
+     "end": 120.554
+    },
+    {
+     "word": "rest.",
+     "start": 120.554,
+     "end": 120.893
+    }
+   ],
+   "transition": "zoomBlurPush",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "interrupt": false
+  },
+  {
+   "id": "endcard",
+   "start": 120.89,
+   "duration": 2.87,
+   "kind": "endcard",
+   "args": {
+    "p": "starfield"
+   },
+   "viz": "kinetic_type",
+   "vo": "Made by the engine, inside the box.",
+   "wav": "build/vo_endcard.wav",
+   "vo_start": 121.09,
+   "words": [
+    {
+     "word": "Made",
+     "start": 121.14,
+     "end": 121.506
+    },
+    {
+     "word": "by",
+     "start": 121.506,
+     "end": 121.765
+    },
+    {
+     "word": "the",
+     "start": 121.766,
+     "end": 122.079
+    },
+    {
+     "word": "engine,",
+     "start": 122.078,
+     "end": 122.604
+    },
+    {
+     "word": "inside",
+     "start": 122.605,
+     "end": 123.078
+    },
+    {
+     "word": "the",
+     "start": 123.078,
+     "end": 123.391
+    },
+    {
+     "word": "box.",
+     "start": 123.39,
+     "end": 123.756
+    }
+   ],
+   "transition": "maskWipe",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "interrupt": false
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <!-- design_frame.svg — a "dropped design file" mock exported as SVG.
+       Named groups = animatable layers via svg2scene (float/parallax/drawOn). -->
+  <g id="glow">
+    <ellipse cx="450" cy="430" rx="360" ry="300" fill="#4f8cff" opacity="0.10"/>
+  </g>
+  <g id="frame">
+    <rect x="110" y="150" width="680" height="560" rx="28" fill="#0b101c" stroke="#2a3752" stroke-width="3"/>
+    <rect x="110" y="150" width="680" height="72" rx="28" fill="#0f1626"/>
+    <rect x="110" y="196" width="680" height="26" fill="#0f1626"/>
+    <circle cx="152" cy="186" r="10" fill="#ff4f8c"/>
+    <circle cx="186" cy="186" r="10" fill="#ffb36b"/>
+    <circle cx="220" cy="186" r="10" fill="#2de0a5"/>
+  </g>
+  <g id="swatches">
+    <rect id="sw1" x="150" y="280" width="120" height="120" rx="14" fill="#4f8cff"/>
+    <rect id="sw2" x="290" y="280" width="120" height="120" rx="14" fill="#2de0a5"/>
+    <rect id="sw3" x="430" y="280" width="120" height="120" rx="14" fill="#ff4f8c"/>
+    <rect id="sw4" x="570" y="280" width="120" height="120" rx="14" fill="#ffb36b"/>
+  </g>
+  <g id="typeblock">
+    <rect x="150" y="450" width="420" height="26" rx="6" fill="#7a86a0"/>
+    <rect x="150" y="496" width="330" height="26" rx="6" fill="#7a86a0" opacity=".7"/>
+    <rect x="150" y="542" width="380" height="26" rx="6" fill="#7a86a0" opacity=".45"/>
+  </g>
+  <g id="arrow">
+    <path id="arrow-path" d="M640 560 C 700 560, 720 500, 740 440" fill="none" stroke="#2de0a5" stroke-width="8" stroke-linecap="round"/>
+    <path id="arrow-head" d="M740 440 l-26 14 m26 -14 l-8 30" fill="none" stroke="#2de0a5" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g id="token-labels">
+    <text x="150" y="620" font-family="monospace" font-size="30" fill="#4f8cff">primary: #4f8cff</text>
+    <text x="150" y="662" font-family="monospace" font-size="30" fill="#2de0a5">secondary: #2de0a5</text>
+    <text x="150" y="704" font-family="monospace" font-size="30" fill="#7a86a0">tokens → theme.json</text>
+  </g>
+</svg>

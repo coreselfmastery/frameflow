@@ -1,7 +1,7 @@
 {
   "name": "frameflow",
-  "version": "2.0.0",
-  "description": "FrameFlow \u2014 Fast-paced Linux AI motion-design video editor (41 builders, Three.js 3D, 22 transitions, 65 SFX smart mixer, agent pipeline)",
+  "version": "3.0.0",
+  "description": "FrameFlow \u2014 InstaBox-first Linux AI motion-design video studio: React+Three.js 3D scene components, 41+ builders, 22+ transitions, 65 SFX smart mixer, resumable agent pipeline, bundled video-studio-pro kit + 2 real demo videos",
   "type": "module",
   "bin": {
     "frameflow": "./bin/frameflow.mjs"
@@ -11,12 +11,17 @@
     "gui": "node bin/frameflow.mjs gui",
     "synth": "python3 engine/audio_synth.py",
     "smoke": "node bin/frameflow.mjs smoke",
-    "synth:v5": "python3 engine/audio_v5_pack.py"
+    "synth:v5": "python3 engine/audio_v5_pack.py",
+    "smoke:all": "node scripts/smoke_all.mjs"
   },
   "dependencies": {
     "@google/genai": "*",
+    "esbuild": "^0.24.0",
     "express": "^4.21.2",
     "gsap": "*",
-    "playwright-core": "*"
+    "playwright-core": "*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.147.0"
   }
 }

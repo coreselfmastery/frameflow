@@ -1,0 +1,730 @@
+{
+ "meta": {
+  "title": "How AI makes faceless videos without templates",
+  "niche": "tech",
+  "arc": "myth_truth",
+  "theme": "tech",
+  "voice": "jam",
+  "hook": "Bold Claim",
+  "total_duration": 123.8,
+  "aspect": "9:16",
+  "music": {
+   "track": "synth-pad",
+   "energy_curve": [
+    4,
+    3,
+    4,
+    4,
+    4,
+    5,
+    3
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "hook-a",
+   "start": 0.0,
+   "duration": 4.05,
+   "viz_type": "particles",
+   "energy": 4,
+   "hook": true,
+   "pattern_interrupt": false,
+   "transition": "zoomBlurPush",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "camera": "push_in",
+   "vo": "A video with zero templates, zero editors, and zero clicks. Made entirely by code.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "punchHeadline",
+     "target": "hook-a"
+    }
+   ],
+   "particle": "embers",
+   "notes": "punchHeadline {'words': ['NO TEMPLATES.', 'NO EDITORS.'], 'p': 'embers'}"
+  },
+  {
+   "id": "hook-b",
+   "start": 4.05,
+   "duration": 4.49,
+   "viz_type": "particles",
+   "energy": 4,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "zoomBlurPush",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "camera": "push_in",
+   "vo": "A video with zero templates, zero editors, and zero clicks. Made entirely by code.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "punchHeadline",
+     "target": "hook-b"
+    }
+   ],
+   "particle": "codeRain",
+   "notes": "punchHeadline {'words': ['NO CLICKS.', 'MADE BY CODE.'], 'p': 'codeRain', 'chip': '0 templates \u00b7 0 editors \u00b7 0 clicks'}"
+  },
+  {
+   "id": "myth",
+   "start": 8.54,
+   "duration": 5.35,
+   "viz_type": "kinetic_type",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "maskWipe",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "camera": "push_in",
+   "vo": "The myth is that AI video means picking a template, and filling in the blanks.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "kinetic",
+     "target": "myth"
+    }
+   ],
+   "particle": "contours",
+   "notes": "kinetic {'punch': ['template', 'blanks'], 'p': 'contours'}"
+  },
+  {
+   "id": "crack",
+   "start": 13.89,
+   "duration": 5.71,
+   "viz_type": "data_viz",
+   "energy": 4,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "cubeRotate",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "camera": "static",
+   "vo": "But template channels are drowning. Retention data says viewers leave in seconds.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "lineBreak",
+     "target": "crack"
+    }
+   ],
+   "particle": null,
+   "notes": "lineBreak {'label': 'VIEWER RETENTION \u2014 TEMPLATE CHANNELS'}"
+  },
+  {
+   "id": "flow",
+   "start": 19.6,
+   "duration": 5.46,
+   "viz_type": "diagram",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": true,
+   "transition": "irisExpand",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "riser"
+    }
+   ],
+   "camera": "static",
+   "vo": "So this engine works differently. Five stages, from raw script to final render.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "flow5",
+     "target": "flow"
+    }
+   ],
+   "particle": null,
+   "notes": "flow5 {}"
+  },
+  {
+   "id": "stage1-a",
+   "start": 25.06,
+   "duration": 3.61,
+   "viz_type": "data_viz",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "glitchSlice",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "glitch"
+    }
+   ],
+   "camera": "static",
+   "vo": "Stage one, a director AI writes the storyboard. Every single line gets a visual.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "jsonCards",
+     "target": "stage1-a"
+    }
+   ],
+   "particle": null,
+   "notes": "jsonCards {'cards': ['hook', 'arc', 'beats', 'viz']}"
+  },
+  {
+   "id": "stage1-b",
+   "start": 28.67,
+   "duration": 4.15,
+   "viz_type": "data_viz",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "typeSwap",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "camera": "static",
+   "vo": "Stage one, a director AI writes the storyboard. Every single line gets a visual.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "jsonCards",
+     "target": "stage1-b"
+    }
+   ],
+   "particle": null,
+   "notes": "jsonCards {'cards': ['word_events', 'camera', 'sfx', 'thumbnail']}"
+  },
+  {
+   "id": "stage2-a",
+   "start": 32.82,
+   "duration": 3.59,
+   "viz_type": "design_asset",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "filmBurn",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "riser"
+    }
+   ],
+   "camera": "static",
+   "vo": "Stage two, assets and voice. Design files drop in as living, animated layers.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "designSvg",
+     "target": "stage2-a"
+    }
+   ],
+   "particle": null,
+   "notes": "designSvg {'mode': 'float'}"
+  },
+  {
+   "id": "stage2-b",
+   "start": 36.41,
+   "duration": 5.38,
+   "viz_type": "design_asset",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": true,
+   "transition": "liquidSlide",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "camera": "static",
+   "vo": "Stage two, assets and voice. Design files drop in as living, animated layers.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "designSvg",
+     "target": "stage2-b"
+    }
+   ],
+   "particle": null,
+   "notes": "designSvg {'mode': 'spotlight'}"
+  },
+  {
+   "id": "stage3-a",
+   "start": 41.79,
+   "duration": 4.85,
+   "viz_type": "particles",
+   "energy": 4,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "parallaxDolly",
+   "sfx": [],
+   "camera": "static",
+   "vo": "Stage three, motion. Three D stages, particles, and charts, synced to every word.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "punchHeadline",
+     "target": "stage3-a"
+    }
+   ],
+   "particle": "codeRain",
+   "notes": "punchHeadline {'words': ['3D \u00b7 PARTICLES \u00b7 CHARTS'], 'p': 'codeRain'}"
+  },
+  {
+   "id": "stage3-b",
+   "start": 46.64,
+   "duration": 3.82,
+   "viz_type": "particles",
+   "energy": 4,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "cinematicFade",
+   "sfx": [],
+   "camera": "static",
+   "vo": "Stage three, motion. Three D stages, particles, and charts, synced to every word.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "punchHeadline",
+     "target": "stage3-b"
+    }
+   ],
+   "particle": "codeRain",
+   "notes": "punchHeadline {'words': ['SYNCED TO EVERY WORD'], 'p': 'codeRain'}"
+  },
+  {
+   "id": "stage4-a",
+   "start": 50.46,
+   "duration": 3.61,
+   "viz_type": "diagram",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "depthDolly",
+   "sfx": [],
+   "camera": "static",
+   "vo": "Stage four, the engine screenshots itself, and rewrites anything it doesn't like.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "qaLoop",
+     "target": "stage4-a"
+    }
+   ],
+   "particle": null,
+   "notes": "qaLoop {'mode': 'a'}"
+  },
+  {
+   "id": "stage4-b",
+   "start": 54.07,
+   "duration": 3.6,
+   "viz_type": "diagram",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": true,
+   "transition": "whipPan",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "camera": "static",
+   "vo": "Stage four, the engine screenshots itself, and rewrites anything it doesn't like.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "qaLoop",
+     "target": "stage4-b"
+    }
+   ],
+   "particle": null,
+   "notes": "qaLoop {'mode': 'b'}"
+  },
+  {
+   "id": "stage5-a",
+   "start": 57.67,
+   "duration": 3.88,
+   "viz_type": "data_viz",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "zoomBlurPush",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "camera": "static",
+   "vo": "Stage five, render, mix the audio, cut a thumbnail. Done, hands free.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "countUp",
+     "target": "stage5-a"
+    }
+   ],
+   "particle": null,
+   "notes": "countUp {'to': 5, 'label': 'STAGES, HANDS-FREE'}"
+  },
+  {
+   "id": "stage5-b",
+   "start": 61.55,
+   "duration": 4.04,
+   "viz_type": "data_viz",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "maskWipe",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "camera": "static",
+   "vo": "Stage five, render, mix the audio, cut a thumbnail. Done, hands free.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "renderBars",
+     "target": "stage5-b"
+    }
+   ],
+   "particle": null,
+   "notes": "renderBars {}"
+  },
+  {
+   "id": "audit",
+   "start": 65.59,
+   "duration": 5.93,
+   "viz_type": "data_viz",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "cubeRotate",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "camera": "static",
+   "vo": "Thirty gaps were audited and closed. Every one of them is enforced by code.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "countUp",
+     "target": "audit"
+    }
+   ],
+   "particle": null,
+   "notes": "countUp {'to': 30, 'label': 'GAPS CLOSED', 'sub': 'every one enforced by code'}"
+  },
+  {
+   "id": "energy",
+   "start": 71.52,
+   "duration": 6.46,
+   "viz_type": "kinetic_type",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": true,
+   "transition": "irisExpand",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "riser"
+    }
+   ],
+   "camera": "static",
+   "vo": "Half of this video carries no text at all. That is not an accident, that is the rule.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "kinetic",
+     "target": "energy"
+    }
+   ],
+   "particle": "embers",
+   "notes": "kinetic {'punch': ['50%', 'rule'], 'p': 'embers'}"
+  },
+  {
+   "id": "transitions",
+   "start": 77.98,
+   "duration": 5.31,
+   "viz_type": "mixed",
+   "energy": 4,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "glitchSlice",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "glitch"
+    }
+   ],
+   "camera": "static",
+   "vo": "Every single cut is a named transition. Nothing here is a raw jump cut.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "tiles",
+     "target": "transitions"
+    }
+   ],
+   "particle": null,
+   "notes": "tiles {}"
+  },
+  {
+   "id": "sync",
+   "start": 83.29,
+   "duration": 5.53,
+   "viz_type": "kinetic_type",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "typeSwap",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "camera": "static",
+   "vo": "The words you are hearing are the master clock, for what you are seeing.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "kinetic",
+     "target": "sync"
+    }
+   ],
+   "particle": "contours",
+   "notes": "kinetic {'punch': ['master', 'clock'], 'p': 'contours'}"
+  },
+  {
+   "id": "qa",
+   "start": 88.82,
+   "duration": 6.21,
+   "viz_type": "diagram",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": true,
+   "transition": "filmBurn",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "riser"
+    }
+   ],
+   "camera": "static",
+   "vo": "The engine looks at its own video, and rejects its own lazy work.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "qaLoop",
+     "target": "qa"
+    }
+   ],
+   "particle": null,
+   "notes": "qaLoop {'mode': 'a'}"
+  },
+  {
+   "id": "stack-a",
+   "start": 95.03,
+   "duration": 4.01,
+   "viz_type": "data_viz",
+   "energy": 4,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "liquidSlide",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "pop"
+    }
+   ],
+   "camera": "static",
+   "vo": "Watch it stack up. Four stages, five particle systems, seven synthesized sounds.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "barRace",
+     "target": "stack-a"
+    }
+   ],
+   "particle": null,
+   "notes": "barRace {'rows': [['3D stages', 4], ['particle systems', 5], ['synth sounds', 7], ['transitions', 12], ['hard rules', 30]]}"
+  },
+  {
+   "id": "stack-b",
+   "start": 99.04,
+   "duration": 4.06,
+   "viz_type": "data_viz",
+   "energy": 4,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "parallaxDolly",
+   "sfx": [],
+   "camera": "static",
+   "vo": "Watch it stack up. Four stages, five particle systems, seven synthesized sounds.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "barRace",
+     "target": "stack-b"
+    }
+   ],
+   "particle": null,
+   "notes": "barRace {'rows': [['spring easings', 5], ['word sync', 100], ['QA gates', 10], ['GAPS CLOSED', 30]], 'final': True}"
+  },
+  {
+   "id": "payoff",
+   "start": 103.1,
+   "duration": 6.16,
+   "viz_type": "data_viz",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "cinematicFade",
+   "sfx": [],
+   "camera": "static",
+   "vo": "Two minutes, thousands of lines of choreography, zero human clicks.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "timerRing",
+     "target": "payoff"
+    }
+   ],
+   "particle": null,
+   "notes": "timerRing {'label': 'SECONDS', 'to': 120, 'chip': '0 human clicks'}"
+  },
+  {
+   "id": "proof",
+   "start": 109.26,
+   "duration": 3.86,
+   "viz_type": "particles",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": true,
+   "transition": "depthDolly",
+   "sfx": [],
+   "camera": "static",
+   "vo": "This frame, right now, is the proof.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "kinetic",
+     "target": "proof"
+    }
+   ],
+   "particle": "starfield",
+   "notes": "kinetic {'punch': ['proof'], 'p': 'starfield'}"
+  },
+  {
+   "id": "notpl",
+   "start": 113.12,
+   "duration": 5.24,
+   "viz_type": "kinetic_type",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "whipPan",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "camera": "static",
+   "vo": "No templates were used. The next video won't use them either.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "kinetic",
+     "target": "notpl"
+    }
+   ],
+   "particle": "embers",
+   "notes": "kinetic {'punch': ['No', 'templates'], 'p': 'embers'}"
+  },
+  {
+   "id": "cta",
+   "start": 118.36,
+   "duration": 2.53,
+   "viz_type": "particles",
+   "energy": 4,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "zoomBlurPush",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "camera": "static",
+   "vo": "Give it one prompt. It does the rest.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "punchHeadline",
+     "target": "cta"
+    }
+   ],
+   "particle": "embers",
+   "notes": "punchHeadline {'words': ['ONE PROMPT.', 'THE REST.'], 'p': 'embers'}"
+  },
+  {
+   "id": "endcard",
+   "start": 120.89,
+   "duration": 2.87,
+   "viz_type": "kinetic_type",
+   "energy": 3,
+   "hook": false,
+   "pattern_interrupt": false,
+   "transition": "maskWipe",
+   "sfx": [
+    {
+     "at": 0.12,
+     "name": "whoosh"
+    }
+   ],
+   "camera": "static",
+   "vo": "Made by the engine, inside the box.",
+   "word_events": [
+    {
+     "word": 2,
+     "action": "endcard",
+     "target": "endcard"
+    }
+   ],
+   "particle": "starfield",
+   "notes": "endcard {'p': 'starfield'}"
+  }
+ ],
+ "thumbnail": {
+  "pattern": "three_word_hook",
+  "text": "AI BUILT THIS",
+  "source_frame": 75
+ }
+}
