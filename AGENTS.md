@@ -5,11 +5,27 @@ FrameFlow. Follow this document literally and you can go from a blank project to
 finished 1080x1920 reel with 3D, kinetic captions, and a beat-synced soundtrack —
 fully offline, no cloud services required beyond optional TTS/stock helpers.
 
-## InstaBox-first mandate
+## InstaBox-ONLY execution mandate (v3.2 — THE #1 RULE)
 
-FrameFlow is built **InstaBox-first**: the intended runtime is an InstaBox sandbox VM
-(Firecracker Linux, persistent `/data`, outbound internet, an agent at the keyboard,
-nobody at the screen). Everything in this repo assumes that shape of machine:
+FrameFlow is built **InstaBox-first and InstaBox-ONLY**: the intended runtime is
+an InstaBox sandbox VM (Firecracker Linux, persistent `/data`, outbound
+internet, an agent at the keyboard, nobody at the screen).
+
+**An agent's own sandbox must NEVER render videos.** Every production run —
+`frameflow render`, `engine/batch_produce.mjs`, the agent pipeline — happens
+INSIDE the InstaBox VM, driven through the exec API wrapper. This is enforced
+in code by `engine/vm_guard.mjs`: outside the VM (detected via
+`/data/frameflow` or `~/MACHINE.md` signatures) the pipeline **hard-fails**
+with the exact wrapper command to use. Override exists for engine development
+only (`--local-ok` / `FRAMEFLOW_ALLOW_LOCAL=1`) and stamps the run as dev.
+
+```bash
+# The one command any agent needs (repo-side wrapper template):
+./scripts/ibx.example.sh 'cd /data/frameflow && node bin/frameflow.mjs render <project>'
+# Long batches run detached, then poll (exec calls cap at 600s):
+./scripts/ibx.example.sh 'cd /data/frameflow && nohup node engine/batch_produce.mjs --all --prune-build > /data/batch.log 2>&1 &'
+./scripts/ibx.example.sh 'tail -30 /data/batch.log'
+```
 
 1. **Fresh box?** Clone this repo, run `./install.sh`, then reproduce the two demos
    FIRST — `demo/2min_vertical/README_DEMO.md` and `projects/creative_demo/`
@@ -21,7 +37,7 @@ nobody at the screen). Everything in this repo assumes that shape of machine:
 3. **The machine brief** (`~/MACHINE.md` inside an InstaBox) describes VM specifics
    (ID, size, tools, persistent disk). Persistent work belongs under `/data`;
    long steps run via `nohup … &` + log polling (exec calls cap at 600s).
-4. **The QA loop (§9) is mandatory before delivery** — the demos shipped only after
+4. **The QA loop (§10) is mandatory before delivery** — the demos shipped only after
    the critique pass caught and fixed real defects.
 
 ```
@@ -59,6 +75,8 @@ repo/
 │   ├── scene_components.mjs 12 composable 3D stages + 11 camera rigs (declarative)
 │   ├── lib3d.mjs            shared 3D stage helpers (mount, camera rigs, resize)
 │   ├── agent_pipeline.mjs   resumable multi-agent pipeline (director→QA)
+│   ├── vm_guard.mjs          v3.2 SANDBOX GUARD — blocks production outside
+│   │                        the InstaBox VM (the agent-own-sandbox bug fix)
 │   ├── qc.mjs / qc_stats.py keyframe extraction + QC report tooling
 │   ├── themes.mjs           theme presets + style catalogs (bg/caption/3D/BGM)
 │   ├── scene.css            motion design system CSS
@@ -160,8 +178,9 @@ VLM (reject office-lobby stock masquerading as datacenters etc.).
 
 ```bash
 # all-in-one driver (audit → Kokoro VO → scenes → QC → render → mix → assemble):
+# RUN THIS INSIDE THE INSTABOX VM — vm_guard blocks agent-local production:
 node bin/frameflow.mjs render <project> [--force]
-# capability audit alone (exit code 2 = blocking failures):
+# capability audit alone (exit code 2 = blocking failures) — safe anywhere:
 node bin/frameflow.mjs audit <project>
 # or the full agent pipeline (director → … → QA with VLM frame review):
 node bin/frameflow.mjs agent <project>

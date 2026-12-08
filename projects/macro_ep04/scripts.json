@@ -1,0 +1,500 @@
+{
+  "episodeTitle": "IORB — The Interest Rate That Steers Everything",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "macro_ep04",
+  "channel": {
+    "name": "@MacroMechanics",
+    "themePreset": "noir_gold",
+    "captionStyle": "karaokeFill",
+    "bgmStyle": "bgm_cinematic_dark",
+    "voice": "bm_george",
+    "ttsSpeed": 1.06
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "HOOK",
+      "text": "The Fed pays banks to do nothing. The rate that runs the world.",
+      "builder": "hook_glitch",
+      "trans": "flashCut",
+      "params": {
+        "word": "IORB",
+        "kicker": "INTEREST ON RESERVE BALANCES",
+        "sub": "MACROMECHANICS · EP.04",
+        "three": {
+          "preset": "tunnel",
+          "speed": 2.8
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "HOOK",
+      "text": "Banks park reserves at the Fed and earn interest. Every day.",
+      "builder": "custom",
+      "trans": "glitchCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"kk\" style=\"opacity:0\">THE DEAL OF THE CENTURY</div><div class=\"anton\" id=\"w1\" style=\"font-size:148px;color:var(--text);opacity:0\">PAY BANKS</div><div class=\"anton\" id=\"w2\" style=\"font-size:148px;color:var(--accent);opacity:0\">TO PARK CASH</div></div>'); FF.stage3d({ components: [ { name: 'depth_tunnel', params: { rings: 12, speed: 2.4 } }, { name: 'particle_storm', params: { count: 480, spread: 11 } } ], camera: { move: 'flythrough', from: 8.2, to: -1.4 } }); const tl = FF.timeline(); tl.fromTo('#kk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05); tl.fromTo('#w1', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.18); tl.fromTo('#w2', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.42); FF.camImpact(tl, 0.18, 1.2); FF.mark(0.18, 'impact'); FF.mark(0.42, 'whoosh_fast'); FF.finish();"
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "HOOK",
+      "text": "It is the floor under every dollar rate on Earth.",
+      "builder": "feed_scroll",
+      "trans": "warpSpeed",
+      "params": {
+        "stopWord": "THE FLOOR",
+        "subline": "RESERVES → IORB → EVERY OVERNIGHT RATE",
+        "three": {
+          "preset": "datastream",
+          "speed": 2.4
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "MEET",
+      "text": "MacroMechanics. The floor system, decoded.",
+      "builder": "section",
+      "trans": "clockWipe",
+      "params": {
+        "num": 1,
+        "totalChapters": 3,
+        "kicker": "MACROMECHANICS · EP.04",
+        "title": "IORB: THE MASTER RATE",
+        "sub": "THE FLOOR UNDER EVERY DOLLAR",
+        "three": {
+          "preset": "city"
+        }
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "MEET",
+      "text": "Banks earn IORB on reserves. Risk free, overnight, guaranteed.",
+      "builder": "three_scene",
+      "trans": "shutterFan",
+      "params": {
+        "kicker": "THE MECHANIC",
+        "title": "PAY TO PARK",
+        "sub": "RESERVES EARN IORB · EVERY DAY",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "MEET",
+      "text": "Three point four trillion in reserves, earning the administered rate.",
+      "builder": "cascade",
+      "trans": "diagSlice",
+      "params": {
+        "rows": [
+          {
+            "label": "RESERVES",
+            "sub": "PARKED AT THE FED",
+            "to": "$3.4 TRILLION",
+            "color": "#E8B84B"
+          },
+          {
+            "label": "IORB",
+            "sub": "SET BY THE FOMC",
+            "to": "THE ADMINISTERED RATE",
+            "color": "#F5D67B"
+          },
+          {
+            "label": "MARKET RATES",
+            "sub": "SOFR · EFFR · MMF YIELDS",
+            "to": "FOLLOW THE FLOOR",
+            "color": "#D9A441"
+          }
+        ],
+        "three": {
+          "preset": "cubes"
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "chapter": "MEET",
+      "text": "One administered rate anchors the whole short end of the curve.",
+      "builder": "bigtext",
+      "trans": "liquidSwipe",
+      "params": {
+        "kicker": "THE ANCHOR",
+        "lines": [
+          "ONE",
+          "RATE"
+        ],
+        "sub": "ANCHORING EVERY OVERNIGHT RATE",
+        "components": [
+          {
+            "name": "holo_panels",
+            "params": {
+              "panels": 5
+            }
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            44,
+            76
+          ]
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "MECH",
+      "text": "Peak tightening. Five point four zero percent, paid nightly.",
+      "builder": "statcount",
+      "trans": "pixelDissolve",
+      "params": {
+        "kicker": "PEAK IORB · JULY 2023",
+        "from": 0,
+        "to": 5.4,
+        "suffix": "%",
+        "label": "THE CEILING OF THE TIGHTENING",
+        "sub": "HIGHEST SINCE THE SYSTEM WAS BORN",
+        "components": [
+          {
+            "name": "globe_zoom",
+            "params": {
+              "arcs": 3
+            }
+          }
+        ],
+        "camera": {
+          "move": "overshoot",
+          "distance": 6.4
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "MECH",
+      "text": "At the peak, roughly half a billion dollars a day.",
+      "builder": "custom",
+      "trans": "dotMatrix",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"cn\" style=\"padding:24px 30px;opacity:0;border-top:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">AT THE PEAK RATE</div><div class=\"anton\" style=\"font-size:52px;color:var(--text);margin-top:8px\">≈ $500 MILLION A DAY</div></div></div>'); FF.stage3d({ components: [ { name: 'coin_cascade', params: { count: 30 } }, { name: 'spotlight_cone', params: {} } ], camera: { move: 'arc_sweep', from: -0.6, to: 0.6 } }); const tl = FF.timeline(); tl.fromTo('#cn', { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.5); FF.mark(0.5, 'coin'); FF.mark(0.9, 'cash_register'); FF.finish();"
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "MECH",
+      "text": "The Fed's annual interest bill passed a hundred billion dollars.",
+      "builder": "statcount",
+      "trans": "tileFlip",
+      "params": {
+        "kicker": "THE FED'S OWN P&L",
+        "from": 0,
+        "to": 100,
+        "prefix": "$",
+        "suffix": "B+/YR",
+        "label": "INTEREST ON RESERVES + RRP",
+        "sub": "A RECORD EXPENSE LINE",
+        "components": [
+          {
+            "name": "dark_grid_stage",
+            "params": {
+              "gridSize": 26
+            }
+          }
+        ],
+        "camera": {
+          "move": "arc_sweep",
+          "from": -0.5,
+          "to": 0.5
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "chapter": "MECH",
+      "text": "The mechanic in three moves. Park, pay, and the rest follows.",
+      "builder": "step",
+      "trans": "magnify",
+      "params": {
+        "num": 3,
+        "title": "THE FLOOR MECHANIC",
+        "sub": "HOW IORB RUNS MONEY",
+        "rows": [
+          "BANKS PARK RESERVES AT THE FED",
+          "IORB PAYS, EVERY SINGLE DAY",
+          "EVERY OVERNIGHT RATE HUGS THE FLOOR"
+        ],
+        "three": {
+          "preset": "circuit"
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "MECH",
+      "text": "Every overnight rate hugs the floor. Deviations mean stress.",
+      "builder": "barchart",
+      "trans": "prismSplit",
+      "params": {
+        "kicker": "RATES HUG THE FLOOR",
+        "bars": [
+          {
+            "label": "IORB",
+            "value": 92,
+            "color": "#E8B84B",
+            "h": 0.92
+          },
+          {
+            "label": "EFFR",
+            "value": 96,
+            "color": "#F5D67B",
+            "h": 0.96
+          },
+          {
+            "label": "SOFR",
+            "value": 99,
+            "color": "#D9A441",
+            "h": 0.99
+          }
+        ],
+        "three": {
+          "preset": "terrain"
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "MECH",
+      "text": "When rates pop above the floor, that is stress. Watch the spread.",
+      "builder": "three_scene",
+      "trans": "smokeOut",
+      "params": {
+        "kicker": "THE SIGNAL",
+        "title": "WATCH THE FLOOR",
+        "sub": "SPREADS ABOVE IORB = STRESS",
+        "three": {
+          "preset": "swarm"
+        }
+      }
+    },
+    {
+      "id": "b14",
+      "chapter": "MECH",
+      "text": "The old corridor system is gone. The floor is forever.",
+      "builder": "redacted",
+      "trans": "dataCorrupt",
+      "params": {
+        "kicker": "CLASSIFIED · FOMC",
+        "lines": [
+          {
+            "text": "CORRIDOR SYSTEM: RETIRED 2008",
+            "highlight": "RETIRED",
+            "redact": true
+          },
+          {
+            "text": "FLOOR SYSTEM: PERMANENT FIXTURE",
+            "highlight": "PERMANENT",
+            "redact": true
+          },
+          {
+            "text": "IORB IS THE STEERING WHEEL NOW",
+            "highlight": "STEERING",
+            "redact": true
+          }
+        ],
+        "sub": "A QUIET REGIME CHANGE",
+        "components": [
+          {
+            "name": "evidence_board",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "handheld"
+        }
+      }
+    },
+    {
+      "id": "b15",
+      "chapter": "MECH",
+      "text": "The base. Three point four trillion, still parked, still paid.",
+      "builder": "statcount",
+      "trans": "curtainSplit",
+      "params": {
+        "kicker": "THE BASE MONEY",
+        "from": 0,
+        "to": 3.4,
+        "prefix": "$",
+        "suffix": "T",
+        "label": "RESERVES EARNING IORB",
+        "sub": "THE SYSTEM'S FOUNDATION",
+        "three": {
+          "preset": "helix"
+        }
+      }
+    },
+    {
+      "id": "b16",
+      "chapter": "IMPACT",
+      "text": "Before 2008, scarce reserves. After, abundance, administered by IORB.",
+      "builder": "compare",
+      "trans": "spinWipe",
+      "params": {
+        "cols": [
+          {
+            "title": "BEFORE 2008",
+            "body": "Corridor system. Scarce reserves. Fed funds nudged by drains.",
+            "color": "#8C93A8",
+            "icon": "◆"
+          },
+          {
+            "title": "AFTER 2008",
+            "body": "Floor system. Abundant reserves. IORB administers the whole short end.",
+            "color": "#E8B84B",
+            "icon": "▲"
+          }
+        ],
+        "components": [
+          {
+            "name": "floating_shards",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            46,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "id": "b17",
+      "chapter": "IMPACT",
+      "text": "From crisis improvisation to the most important number in finance.",
+      "builder": "timeline",
+      "trans": "blindsZip",
+      "params": {
+        "nodes": [
+          {
+            "date": "OCT 2008",
+            "title": "IOER BORN",
+            "sub": "CRISIS FIX",
+            "color": "#E8B84B"
+          },
+          {
+            "date": "2015",
+            "title": "FIRST LIFTOFF",
+            "sub": "THE TEST",
+            "color": "#F5D67B"
+          },
+          {
+            "date": "2019",
+            "title": "FLOOR PROVEN",
+            "sub": "SPIKE, STILL HELD",
+            "color": "#D9A441"
+          },
+          {
+            "date": "2023",
+            "title": "5.40% PEAK",
+            "sub": "THE CEILING",
+            "color": "#8C93A8"
+          }
+        ],
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b18",
+      "chapter": "IMPACT",
+      "text": "IORB is not a detail. It is the floor price of money itself.",
+      "builder": "shatter_text",
+      "trans": "zoomThrough",
+      "params": {
+        "word": "FLOOR",
+        "kicker": "THE MASTER VARIABLE",
+        "sub": "PRICE OF MONEY",
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b19",
+      "chapter": "IMPACT",
+      "text": "One line item steers trillions. Respect the floor.",
+      "builder": "custom",
+      "trans": "whipLeft",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"wl\" style=\"padding:22px 28px;opacity:0;border-left:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">THE FLOOR GAUGE</div><div class=\"anton\" style=\"font-size:44px;color:var(--text);margin-top:6px\">IORB = PRICE OF MONEY</div></div></div>'); FF.stage3d({ components: [ { name: 'radar_sweep', params: {} }, { name: 'holo_panels', params: { panels: 4 } } ], camera: { move: 'arc_sweep', from: -0.5, to: 0.5 } }); const tl = FF.timeline(); tl.fromTo('#wl', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.55); FF.mark(0.55, 'laser_scan'); FF.mark(1.1, 'impact'); FF.finish();"
+      }
+    },
+    {
+      "id": "b20",
+      "chapter": "CTA",
+      "text": "Three numbers. That is the whole episode.",
+      "builder": "stat_barrage",
+      "trans": "irisDiamond",
+      "params": {
+        "kicker": "MEMORIZE THESE",
+        "stats": [
+          {
+            "v": 3.4,
+            "suf": "T",
+            "lab": "RESERVES EARNING IORB"
+          },
+          {
+            "v": 5.4,
+            "suf": "%",
+            "lab": "PEAK RATE · JULY 2023"
+          },
+          {
+            "v": 2008,
+            "suf": "",
+            "lab": "THE FLOOR BORN"
+          }
+        ],
+        "three": {
+          "preset": "ring"
+        }
+      }
+    },
+    {
+      "id": "b21",
+      "chapter": "CTA",
+      "text": "Follow MacroMechanics. The mechanics behind the money.",
+      "builder": "reelcta",
+      "trans": "flashCut",
+      "params": {
+        "pill": "NEW EPISODES",
+        "title": "THE MECHANICS BEHIND THE MONEY",
+        "rows": [
+          "FED PLUMBING DECODED",
+          "MACRO DATA WITHOUT THE NOISE"
+        ],
+        "cta": "FOLLOW @MACROMECHANICS",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b22",
+      "chapter": "CTA",
+      "text": "New brief every Tuesday.",
+      "builder": "custom",
+      "trans": "flashCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"ek\" style=\"opacity:0\">MACROMECHANICS · EP.04 COMPLETE</div><div class=\"anton\" id=\"et\" style=\"font-size:118px;color:var(--text);opacity:0\">NEW BRIEF</div><div class=\"anton\" id=\"et2\" style=\"font-size:118px;color:var(--accent);opacity:0\">EVERY TUESDAY</div></div>'); FF.stage3d({ components: [ { name: 'orbit_rings', params: {} } ], camera: { move: 'dolly_in' } }); const tl = FF.timeline(); tl.fromTo('#ek', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.08); tl.fromTo('#et', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.2); tl.fromTo('#et2', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.44); FF.camImpact(tl, 0.2, 1.1); FF.mark(0.2, 'impact'); FF.mark(0.44, 'chime_reveal'); FF.finish();"
+      }
+    }
+  ]
+}

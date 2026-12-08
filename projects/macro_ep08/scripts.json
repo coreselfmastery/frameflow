@@ -1,0 +1,506 @@
+{
+  "episodeTitle": "VaR Shock — When Volatility Becomes the Trade",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "macro_ep08",
+  "channel": {
+    "name": "@MacroMechanics",
+    "themePreset": "noir_gold",
+    "captionStyle": "karaokeFill",
+    "bgmStyle": "bgm_cinematic_dark",
+    "voice": "bm_george",
+    "ttsSpeed": 1.06
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "HOOK",
+      "text": "March 2020. Volatility went vertical. VIX twelve to eighty two.",
+      "builder": "hook_glitch",
+      "trans": "flashCut",
+      "params": {
+        "word": "VIX 82",
+        "kicker": "VALUE AT RISK",
+        "sub": "MACROMECHANICS · EP.08",
+        "three": {
+          "preset": "tunnel",
+          "speed": 3.4
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "HOOK",
+      "text": "Volatility is not noise. It is the input every model feeds on.",
+      "builder": "custom",
+      "trans": "glitchCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"kk\" style=\"opacity:0\">THE HIDDEN VARIABLE</div><div class=\"anton\" id=\"w1\" style=\"font-size:148px;color:var(--text);opacity:0\">VOLATILITY</div><div class=\"anton\" id=\"w2\" style=\"font-size:148px;color:var(--accent);opacity:0\">IS THE TRADE</div></div>'); FF.stage3d({ components: [ { name: 'depth_tunnel', params: { rings: 12, speed: 3.0 } }, { name: 'particle_storm', params: { count: 600, spread: 12 } } ], camera: { move: 'flythrough', from: 8.2, to: -1.4 } }); const tl = FF.timeline(); tl.fromTo('#kk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05); tl.fromTo('#w1', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.18); tl.fromTo('#w2', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.42); FF.camImpact(tl, 0.18, 1.2); FF.mark(0.18, 'impact'); FF.mark(0.42, 'whoosh_fast'); FF.finish();"
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "HOOK",
+      "text": "When vol explodes, every risk limit on every desk breaks at once.",
+      "builder": "feed_scroll",
+      "trans": "warpSpeed",
+      "params": {
+        "stopWord": "VaR BREACH",
+        "subline": "VOL UP → VaR UP → BOOKS SHRINK",
+        "three": {
+          "preset": "datastream",
+          "speed": 2.6
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "MEET",
+      "text": "MacroMechanics. The shock, decoded.",
+      "builder": "section",
+      "trans": "clockWipe",
+      "params": {
+        "num": 1,
+        "totalChapters": 3,
+        "kicker": "MACROMECHANICS · EP.08",
+        "title": "VaR SHOCK",
+        "sub": "WHEN VOLATILITY BECOMES THE TRADE",
+        "three": {
+          "preset": "city"
+        }
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "MEET",
+      "text": "Value at Risk. One number caps every trading book.",
+      "builder": "three_scene",
+      "trans": "shutterFan",
+      "params": {
+        "kicker": "THE METRIC",
+        "title": "VALUE AT RISK",
+        "sub": "ONE NUMBER · EVERY DESK",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "MEET",
+      "text": "VaR multiplies position size by volatility, times a stress factor.",
+      "builder": "cascade",
+      "trans": "diagSlice",
+      "params": {
+        "rows": [
+          {
+            "label": "POSITION SIZE",
+            "sub": "THE BOOK",
+            "to": "HOW BIG",
+            "color": "#E8B84B"
+          },
+          {
+            "label": "VOLATILITY",
+            "sub": "THE INPUT",
+            "to": "HOW WILD",
+            "color": "#F5D67B"
+          },
+          {
+            "label": "VaR LIMIT",
+            "sub": "SIZE × VOL",
+            "to": "THE CAP",
+            "color": "#D9A441"
+          }
+        ],
+        "three": {
+          "preset": "cubes"
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "chapter": "MEET",
+      "text": "Volatility doubles and your capital requirement doubles. Same book.",
+      "builder": "bigtext",
+      "trans": "liquidSwipe",
+      "params": {
+        "kicker": "THE MECHANIC",
+        "lines": [
+          "VOL",
+          "UP"
+        ],
+        "sub": "CAPITAL UP · SAME BOOK",
+        "components": [
+          {
+            "name": "holo_panels",
+            "params": {
+              "panels": 5
+            }
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            44,
+            76
+          ]
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "MECH",
+      "text": "The VIX closed at eighty two. It started the year near twelve.",
+      "builder": "statcount",
+      "trans": "pixelDissolve",
+      "params": {
+        "kicker": "VIX CLOSE · MARCH 16, 2020",
+        "from": 0,
+        "to": 82,
+        "label": "FROM ~12 IN JANUARY",
+        "sub": "THE FASTEST VOL SPIKE EVER",
+        "components": [
+          {
+            "name": "globe_zoom",
+            "params": {
+              "arcs": 3
+            }
+          }
+        ],
+        "camera": {
+          "move": "overshoot",
+          "distance": 6.4
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "MECH",
+      "text": "Every desk hit its limit the same week. All at once.",
+      "builder": "custom",
+      "trans": "dotMatrix",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"cn\" style=\"padding:24px 30px;opacity:0;border-top:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">ONE WEEK · ALL DESKS</div><div class=\"anton\" style=\"font-size:52px;color:var(--text);margin-top:8px\">EVERY LIMIT BROKE AT ONCE</div></div></div>'); FF.stage3d({ components: [ { name: 'coin_cascade', params: { count: 30 } }, { name: 'spotlight_cone', params: {} } ], camera: { move: 'arc_sweep', from: -0.6, to: 0.6 } }); const tl = FF.timeline(); tl.fromTo('#cn', { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.5); FF.mark(0.5, 'coin'); FF.mark(0.9, 'alarm_pulse'); FF.finish();"
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "MECH",
+      "text": "Capital charge doubles, you sell. Into the worst market.",
+      "builder": "statcount",
+      "trans": "tileFlip",
+      "params": {
+        "kicker": "CAPITAL CHARGE AS VOL DOUBLES",
+        "from": 0,
+        "to": 2,
+        "suffix": "x",
+        "label": "SAME BOOK, DOUBLE THE CHARGE",
+        "sub": "THE ONLY EXIT IS SELLING",
+        "components": [
+          {
+            "name": "dark_grid_stage",
+            "params": {
+              "gridSize": 26
+            }
+          }
+        ],
+        "camera": {
+          "move": "arc_sweep",
+          "from": -0.5,
+          "to": 0.5
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "chapter": "MECH",
+      "text": "The playbook writes itself. Shrink the book, widen the spread.",
+      "builder": "terminal_type",
+      "trans": "magnify",
+      "params": {
+        "title": "DESK RISK CONSOLE · MAR 2020",
+        "lines": [
+          {
+            "t": "VaR LIMIT: BREACHED",
+            "c": "err"
+          },
+          {
+            "t": "CAPITAL CHARGE: 2.1x",
+            "c": "err"
+          },
+          {
+            "t": "ACTION: CUT POSITIONS 30%",
+            "c": "dim"
+          },
+          {
+            "t": "MARKET LIQUIDITY: WIDENING",
+            "c": "err"
+          }
+        ],
+        "chips": [
+          {
+            "t": "ALL DESKS SYNCED",
+            "ok": true
+          },
+          {
+            "t": "SELLOFF FEEDS VOL",
+            "ok": true
+          }
+        ],
+        "three": {
+          "preset": "circuit"
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "MECH",
+      "text": "Vol did not rise. It repriced. Six times in three weeks.",
+      "builder": "barchart",
+      "trans": "prismSplit",
+      "params": {
+        "kicker": "VIX · JANUARY vs MARCH",
+        "bars": [
+          {
+            "label": "MAR 16",
+            "value": 82,
+            "color": "#E8B84B",
+            "h": 1.0
+          },
+          {
+            "label": "JANUARY",
+            "value": 12,
+            "color": "#8C93A8",
+            "h": 0.15
+          }
+        ],
+        "three": {
+          "preset": "terrain"
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "MECH",
+      "text": "Selling raises vol, vol raises VaR, VaR forces more selling.",
+      "builder": "three_scene",
+      "trans": "smokeOut",
+      "params": {
+        "kicker": "THE SPIRAL",
+        "title": "DE-RISKING LOOP",
+        "sub": "SELL → VOL UP → VaR UP → SELL",
+        "three": {
+          "preset": "swarm"
+        }
+      }
+    },
+    {
+      "id": "b14",
+      "chapter": "MECH",
+      "text": "2007's quant quake. The same models, the same trades, the same week.",
+      "builder": "redacted",
+      "trans": "dataCorrupt",
+      "params": {
+        "kicker": "CLASSIFIED · AUG 2007",
+        "lines": [
+          {
+            "text": "THE QUANT QUAKE",
+            "highlight": "QUAKE",
+            "redact": true
+          },
+          {
+            "text": "MODELS ALL SAID SELL TOGETHER",
+            "highlight": "TOGETHER",
+            "redact": true
+          },
+          {
+            "text": "THREE DAYS OF UNEXPLAINABLE LOSSES",
+            "highlight": "UNEXPLAINABLE",
+            "redact": true
+          }
+        ],
+        "sub": "SAME MACHINE, OLDER DATA",
+        "components": [
+          {
+            "name": "evidence_board",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "handheld"
+        }
+      }
+    },
+    {
+      "id": "b15",
+      "chapter": "MECH",
+      "text": "Three days of unexplainable losses. Everyone deleveraged together.",
+      "builder": "statcount",
+      "trans": "curtainSplit",
+      "params": {
+        "kicker": "AUG 2007 · THE QUANT QUAKE",
+        "from": 0,
+        "to": 3,
+        "suffix": " DAYS",
+        "label": "OF UNEXPLAINABLE LOSSES",
+        "sub": "FACTOR MODELS UNWOUND IN LOCKSTEP",
+        "three": {
+          "preset": "helix"
+        }
+      }
+    },
+    {
+      "id": "b16",
+      "chapter": "IMPACT",
+      "text": "The paradox. The stabilizers become the sellers.",
+      "builder": "compare",
+      "trans": "spinWipe",
+      "params": {
+        "cols": [
+          {
+            "title": "NORMAL",
+            "body": "Vol steady. VaR stable. Dealers make markets and hold inventory.",
+            "color": "#E8B84B",
+            "icon": "◆"
+          },
+          {
+            "title": "SHOCK",
+            "body": "Vol explodes. Limits break. Dealers become forced sellers.",
+            "color": "#8C93A8",
+            "icon": "▼"
+          }
+        ],
+        "components": [
+          {
+            "name": "floating_shards",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            46,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "id": "b17",
+      "chapter": "IMPACT",
+      "text": "2007, 2018, 2020. The same machine, each time faster.",
+      "builder": "timeline",
+      "trans": "blindsZip",
+      "params": {
+        "nodes": [
+          {
+            "date": "AUG 2007",
+            "title": "QUANT QUAKE",
+            "sub": "EQUITY FACTORS",
+            "color": "#E8B84B"
+          },
+          {
+            "date": "FEB 2018",
+            "title": "VOLMAGEDDON",
+            "sub": "SHORT VOL",
+            "color": "#F5D67B"
+          },
+          {
+            "date": "MAR 2020",
+            "title": "VIX 82",
+            "sub": "EVERYTHING AT ONCE",
+            "color": "#D9A441"
+          }
+        ],
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b18",
+      "chapter": "IMPACT",
+      "text": "Volatility is not just risk. It is the feedback loop that eats liquidity.",
+      "builder": "shatter_text",
+      "trans": "zoomThrough",
+      "params": {
+        "word": "FEEDBACK",
+        "kicker": "THE LOOP",
+        "sub": "VOL EATS LIQUIDITY",
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b19",
+      "chapter": "IMPACT",
+      "text": "Watch VIX against dealer balance sheets. That is the collision course.",
+      "builder": "custom",
+      "trans": "whipLeft",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"wl\" style=\"padding:22px 28px;opacity:0;border-left:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">WATCH THE COLLISION</div><div class=\"anton\" style=\"font-size:44px;color:var(--text);margin-top:6px\">VIX vs DEALER INVENTORIES</div></div></div>'); FF.stage3d({ components: [ { name: 'radar_sweep', params: {} }, { name: 'holo_panels', params: { panels: 4 } } ], camera: { move: 'arc_sweep', from: -0.5, to: 0.5 } }); const tl = FF.timeline(); tl.fromTo('#wl', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.55); FF.mark(0.55, 'laser_scan'); FF.mark(1.1, 'impact'); FF.finish();"
+      }
+    },
+    {
+      "id": "b20",
+      "chapter": "CTA",
+      "text": "Three numbers. That is the whole episode.",
+      "builder": "stat_barrage",
+      "trans": "irisDiamond",
+      "params": {
+        "kicker": "MEMORIZE THESE",
+        "stats": [
+          {
+            "v": 82,
+            "suf": "",
+            "lab": "VIX CLOSE · MAR 2020"
+          },
+          {
+            "v": 2,
+            "suf": "x",
+            "lab": "CAPITAL ON VOL DOUBLE"
+          },
+          {
+            "v": 3,
+            "suf": "DAYS",
+            "lab": "THE 2007 QUANT QUAKE"
+          }
+        ],
+        "three": {
+          "preset": "ring"
+        }
+      }
+    },
+    {
+      "id": "b21",
+      "chapter": "CTA",
+      "text": "Follow MacroMechanics. The mechanics behind the money.",
+      "builder": "reelcta",
+      "trans": "flashCut",
+      "params": {
+        "pill": "NEW EPISODES",
+        "title": "THE MECHANICS BEHIND THE MONEY",
+        "rows": [
+          "FED PLUMBING DECODED",
+          "MACRO DATA WITHOUT THE NOISE"
+        ],
+        "cta": "FOLLOW @MACROMECHANICS",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b22",
+      "chapter": "CTA",
+      "text": "New brief every Tuesday.",
+      "builder": "custom",
+      "trans": "flashCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"ek\" style=\"opacity:0\">MACROMECHANICS · EP.08 COMPLETE</div><div class=\"anton\" id=\"et\" style=\"font-size:118px;color:var(--text);opacity:0\">NEW BRIEF</div><div class=\"anton\" id=\"et2\" style=\"font-size:118px;color:var(--accent);opacity:0\">EVERY TUESDAY</div></div>'); FF.stage3d({ components: [ { name: 'orbit_rings', params: {} } ], camera: { move: 'dolly_in' } }); const tl = FF.timeline(); tl.fromTo('#ek', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.08); tl.fromTo('#et', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.2); tl.fromTo('#et2', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.44); FF.camImpact(tl, 0.2, 1.1); FF.mark(0.2, 'impact'); FF.mark(0.44, 'chime_reveal'); FF.finish();"
+      }
+    }
+  ]
+}

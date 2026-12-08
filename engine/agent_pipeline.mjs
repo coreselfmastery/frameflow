@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url';
 import { fetchStockForProject } from './fetch_stock.mjs';
 import { generateVoiceovers } from './gen_vo.mjs';
 import { auditScripts } from './capability_audit.mjs';
+import { sandboxGuard } from './vm_guard.mjs';
 import { buildProjectScenes } from './build_scenes.mjs';
 import { renderProject } from './render_scenes.mjs';
 import { assembleProject } from './assemble.mjs';
@@ -235,10 +236,11 @@ async function qaAgent(projectDir, state, log, opts = {}) {
 export async function runAgentPipeline(projectDirRel, opts = {}) {
   const projectDir = path.resolve(projectDirRel);
   const log = opts.log || console.log;
+  log('=== FrameFlow AGENT PIPELINE ===');
+  sandboxGuard('agent pipeline (agent_pipeline.runAgentPipeline)', { allowLocal: opts.localOk, log });
   const state = new PipelineState(projectDir);
   const brief = opts.brief;
 
-  log('=== FrameFlow AGENT PIPELINE ===');
   const scriptsPath = path.join(projectDir, 'scripts.json');
   const hasScripts = fs.existsSync(scriptsPath);
   const mode = opts.qaOnly ? 'qa-only' : (hasScripts && !brief ? 'resume' : 'full');

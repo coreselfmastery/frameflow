@@ -1,0 +1,515 @@
+{
+  "episodeTitle": "March 2020 — The Dash for Cash, Frame by Frame",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "macro_ep10",
+  "channel": {
+    "name": "@MacroMechanics",
+    "themePreset": "noir_gold",
+    "captionStyle": "karaokeFill",
+    "bgmStyle": "bgm_cinematic_dark",
+    "voice": "bm_george",
+    "ttsSpeed": 1.0
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "HOOK",
+      "text": "March 2020. Four circuit breakers in eight days.",
+      "builder": "hook_glitch",
+      "trans": "flashCut",
+      "params": {
+        "word": "4 HALTS",
+        "kicker": "THE DASH FOR CASH",
+        "sub": "MACROMECHANICS · EP.10",
+        "three": {
+          "preset": "tunnel",
+          "speed": 3.4
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "HOOK",
+      "text": "Everything was sold. Even Treasuries. Even gold.",
+      "builder": "custom",
+      "trans": "glitchCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"kk\" style=\"opacity:0\">MARCH 2020</div><div class=\"anton\" id=\"w1\" style=\"font-size:148px;color:var(--text);opacity:0\">SELL EVERYTHING.</div><div class=\"anton\" id=\"w2\" style=\"font-size:148px;color:var(--accent);opacity:0\">EVEN TREASURIES.</div></div>'); FF.stage3d({ components: [ { name: 'depth_tunnel', params: { rings: 14, speed: 3.2 } }, { name: 'particle_storm', params: { count: 620, spread: 13 } } ], camera: { move: 'flythrough', from: 8.2, to: -1.4 } }); const tl = FF.timeline(); tl.fromTo('#kk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05); tl.fromTo('#w1', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.18); tl.fromTo('#w2', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.42); FF.camImpact(tl, 0.18, 1.2); FF.mark(0.18, 'impact'); FF.mark(0.42, 'whoosh_fast'); FF.finish();"
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "HOOK",
+      "text": "It was not a selling panic. It was a dash for cash. A plumbing failure.",
+      "builder": "feed_scroll",
+      "trans": "warpSpeed",
+      "params": {
+        "stopWord": "DASH FOR CASH",
+        "subline": "LIQUIDITY CRISIS · NOT A SELLING STORY",
+        "three": {
+          "preset": "datastream",
+          "speed": 2.8
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "MEET",
+      "text": "MacroMechanics. The dash, decoded.",
+      "builder": "section",
+      "trans": "clockWipe",
+      "params": {
+        "num": 1,
+        "totalChapters": 3,
+        "kicker": "MACROMECHANICS · EP.10",
+        "title": "THE DASH FOR CASH",
+        "sub": "MARCH 2020 · FRAME BY FRAME",
+        "three": {
+          "preset": "city"
+        }
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "MEET",
+      "text": "Volatility exploded. Margin calls went out everywhere.",
+      "builder": "three_scene",
+      "trans": "shutterFan",
+      "params": {
+        "kicker": "STEP 01 · THE TRIGGER",
+        "title": "MARGIN CALLS",
+        "sub": "VOLATILITY ERUPTS EVERYWHERE",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "MEET",
+      "text": "Meet the margin call. Sell everything. Even the safe assets.",
+      "builder": "cascade",
+      "trans": "diagSlice",
+      "params": {
+        "rows": [
+          {
+            "label": "MARGIN CALL",
+            "sub": "FROM EVERY BROKER",
+            "to": "SELL ASSETS",
+            "color": "#E8B84B"
+          },
+          {
+            "label": "EVEN TREASURIES",
+            "sub": "THE SAFE ASSET",
+            "to": "SOLD FOR CASH",
+            "color": "#F5D67B"
+          },
+          {
+            "label": "DEALERS FLOODED",
+            "sub": "SELLERS EVERYWHERE",
+            "to": "BALANCE SHEETS FULL",
+            "color": "#D9A441"
+          }
+        ],
+        "three": {
+          "preset": "cubes"
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "chapter": "MEET",
+      "text": "In a true dash for cash, the last safe asset is a dollar bill.",
+      "builder": "bigtext",
+      "trans": "liquidSwipe",
+      "params": {
+        "kicker": "THE ENDGAME",
+        "lines": [
+          "CASH",
+          "ONLY"
+        ],
+        "sub": "THE LAST SAFE ASSET WAS A DOLLAR",
+        "components": [
+          {
+            "name": "holo_panels",
+            "params": {
+              "panels": 5
+            }
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            44,
+            76
+          ]
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "MECH",
+      "text": "The ten year jumped seventy basis points in nine days.",
+      "builder": "statcount",
+      "trans": "pixelDissolve",
+      "params": {
+        "kicker": "10Y YIELD · MAR 9 - 18, 2020",
+        "from": 0,
+        "to": 70,
+        "prefix": "+",
+        "suffix": " BP",
+        "label": "0.3% → ~1.0%: BONDS SOLD OFF",
+        "sub": "TREASURIES SOLD IN A PANIC",
+        "components": [
+          {
+            "name": "globe_zoom",
+            "params": {
+              "arcs": 3
+            }
+          }
+        ],
+        "camera": {
+          "move": "overshoot",
+          "distance": 6.4
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "MECH",
+      "text": "Treasury spreads blew to decades wide. The floor was gone.",
+      "builder": "custom",
+      "trans": "dotMatrix",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"cn\" style=\"padding:24px 30px;opacity:0;border-top:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">THE FLOOR VANISHED</div><div class=\"anton\" style=\"font-size:52px;color:var(--text);margin-top:8px\">BID-ASK: RECORD WIDE</div></div></div>'); FF.stage3d({ components: [ { name: 'coin_cascade', params: { count: 32 } }, { name: 'spotlight_cone', params: {} } ], camera: { move: 'arc_sweep', from: -0.6, to: 0.6 } }); const tl = FF.timeline(); tl.fromTo('#cn', { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.5); FF.mark(0.5, 'coin'); FF.mark(0.9, 'alarm_pulse'); FF.finish();"
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "MECH",
+      "text": "Day one of the response. A one and a half trillion repo backstop.",
+      "builder": "statcount",
+      "trans": "tileFlip",
+      "params": {
+        "kicker": "FED RESPONSE · MAR 12",
+        "from": 0,
+        "to": 1.5,
+        "prefix": "$",
+        "suffix": "T",
+        "label": "REPO BACKSTOP ANNOUNCED",
+        "sub": "THE FIRST FLOODGATE",
+        "components": [
+          {
+            "name": "dark_grid_stage",
+            "params": {
+              "gridSize": 26
+            }
+          }
+        ],
+        "camera": {
+          "move": "arc_sweep",
+          "from": -0.5,
+          "to": 0.5
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "chapter": "MECH",
+      "text": "Then the floodgates. Zero rates, then unlimited QE.",
+      "builder": "terminal_type",
+      "trans": "magnify",
+      "params": {
+        "title": "FED RESPONSE LOG · MARCH 2020",
+        "lines": [
+          {
+            "t": "MAR 12: $1.5T REPO BACKSTOP",
+            "c": "ok"
+          },
+          {
+            "t": "MAR 15: RATES TO ZERO + $700B QE",
+            "c": "ok"
+          },
+          {
+            "t": "MAR 23: QE UNLIMITED + BONDS",
+            "c": "ok"
+          },
+          {
+            "t": "SYSTEM: STABILIZING",
+            "c": "dim"
+          }
+        ],
+        "chips": [
+          {
+            "t": "9 FACILITIES LAUNCHED",
+            "ok": true
+          },
+          {
+            "t": "SPEED: UNPRECEDENTED",
+            "ok": true
+          }
+        ],
+        "three": {
+          "preset": "circuit"
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "MECH",
+      "text": "Four halts in eight days. 2008 never did that.",
+      "builder": "barchart",
+      "trans": "prismSplit",
+      "params": {
+        "kicker": "CIRCUIT BREAKERS TRIPPED",
+        "bars": [
+          {
+            "label": "2020",
+            "value": 4,
+            "color": "#E8B84B",
+            "h": 1.0
+          },
+          {
+            "label": "2008",
+            "value": 0,
+            "color": "#8C93A8",
+            "h": 0.05
+          }
+        ],
+        "three": {
+          "preset": "terrain"
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "MECH",
+      "text": "A liquidity crisis dressed as a credit crisis.",
+      "builder": "three_scene",
+      "trans": "smokeOut",
+      "params": {
+        "kicker": "THE INSIGHT",
+        "title": "LIQUIDITY, NOT SOLVENCY",
+        "sub": "A PLUMBING FAILURE · NOT A CREDIT EVENT",
+        "three": {
+          "preset": "swarm"
+        }
+      }
+    },
+    {
+      "id": "b14",
+      "chapter": "MECH",
+      "text": "Post-crisis rules made dealers safer, and smaller.",
+      "builder": "redacted",
+      "trans": "dataCorrupt",
+      "params": {
+        "kicker": "CLASSIFIED · WHY IT JAMMED",
+        "lines": [
+          {
+            "text": "DEALERS: BALANCE-SHEET CONSTRAINED",
+            "highlight": "CONSTRAINED",
+            "redact": true
+          },
+          {
+            "text": "BASEL III LOADS + VaR SPIKES",
+            "highlight": "VaR",
+            "redact": true
+          },
+          {
+            "text": "THE INTERMEDIARIES WERE FULL",
+            "highlight": "FULL",
+            "redact": true
+          }
+        ],
+        "sub": "SAFER MEANT SMALLER",
+        "components": [
+          {
+            "name": "evidence_board",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "handheld"
+        }
+      }
+    },
+    {
+      "id": "b15",
+      "chapter": "MECH",
+      "text": "Nine facilities in three weeks. The Fed became the market.",
+      "builder": "statcount",
+      "trans": "curtainSplit",
+      "params": {
+        "kicker": "THE ALPHABET SOUP · MAR 2020",
+        "from": 0,
+        "to": 9,
+        "suffix": " FACILITIES",
+        "label": "CPFF · PDCF · MMLF · SMCCF ...",
+        "sub": "IN THREE WEEKS",
+        "three": {
+          "preset": "helix"
+        }
+      }
+    },
+    {
+      "id": "b16",
+      "chapter": "IMPACT",
+      "text": "The old playbook died. The Fed became buyer of everything.",
+      "builder": "compare",
+      "trans": "spinWipe",
+      "params": {
+        "cols": [
+          {
+            "title": "WHAT DIED",
+            "body": "Price discovery. Dealer capacity. The pre-2008 playbook.",
+            "color": "#8C93A8",
+            "icon": "▼"
+          },
+          {
+            "title": "WHAT WAS BORN",
+            "body": "Unlimited backstops. Corporate bond buying. The Fed as market of last resort.",
+            "color": "#E8B84B",
+            "icon": "▲"
+          }
+        ],
+        "components": [
+          {
+            "name": "floating_shards",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            46,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "id": "b17",
+      "chapter": "IMPACT",
+      "text": "From first halt to unlimited backstop. Ten days.",
+      "builder": "timeline",
+      "trans": "blindsZip",
+      "params": {
+        "nodes": [
+          {
+            "date": "MAR 9",
+            "title": "FIRST HALT",
+            "sub": "THE START",
+            "color": "#E8B84B"
+          },
+          {
+            "date": "MAR 12",
+            "title": "$1.5T REPO",
+            "sub": "FLOODGATE 1",
+            "color": "#F5D67B"
+          },
+          {
+            "date": "MAR 23",
+            "title": "UNLIMITED",
+            "sub": "FLOODGATE 2",
+            "color": "#D9A441"
+          },
+          {
+            "date": "APRIL",
+            "title": "STABILIZED",
+            "sub": "THE FLOOR HELD",
+            "color": "#8C93A8"
+          }
+        ],
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b18",
+      "chapter": "IMPACT",
+      "text": "Cash is never an asset. Until it is the only one left.",
+      "builder": "shatter_text",
+      "trans": "zoomThrough",
+      "params": {
+        "word": "CASH",
+        "kicker": "THE PARADOX",
+        "sub": "THE ASSET OF LAST RESORT",
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b19",
+      "chapter": "IMPACT",
+      "text": "Watch the spreads and dealer balance sheets.",
+      "builder": "custom",
+      "trans": "whipLeft",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"wl\" style=\"padding:22px 28px;opacity:0;border-left:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">WATCH THE PLUMBING</div><div class=\"anton\" style=\"font-size:44px;color:var(--text);margin-top:6px\">SPREADS + DEALER CAPACITY</div></div></div>'); FF.stage3d({ components: [ { name: 'radar_sweep', params: {} }, { name: 'holo_panels', params: { panels: 4 } } ], camera: { move: 'arc_sweep', from: -0.5, to: 0.5 } }); const tl = FF.timeline(); tl.fromTo('#wl', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.55); FF.mark(0.55, 'laser_scan'); FF.mark(1.1, 'impact'); FF.finish();"
+      }
+    },
+    {
+      "id": "b20",
+      "chapter": "CTA",
+      "text": "Three numbers. That is the whole episode.",
+      "builder": "stat_barrage",
+      "trans": "irisDiamond",
+      "params": {
+        "kicker": "MEMORIZE THESE",
+        "stats": [
+          {
+            "v": 4,
+            "suf": "",
+            "lab": "CIRCUIT BREAKER HALTS"
+          },
+          {
+            "v": 70,
+            "suf": "BP",
+            "lab": "10Y YIELD · 9 DAYS"
+          },
+          {
+            "v": 1.5,
+            "suf": "T",
+            "lab": "REPO BACKSTOP · DAY ONE"
+          }
+        ],
+        "three": {
+          "preset": "ring"
+        }
+      }
+    },
+    {
+      "id": "b21",
+      "chapter": "CTA",
+      "text": "Follow MacroMechanics. The mechanics behind the money.",
+      "builder": "reelcta",
+      "trans": "flashCut",
+      "params": {
+        "pill": "NEW EPISODES",
+        "title": "THE MECHANICS BEHIND THE MONEY",
+        "rows": [
+          "FED PLUMBING DECODED",
+          "MACRO DATA WITHOUT THE NOISE"
+        ],
+        "cta": "FOLLOW @MACROMECHANICS",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b22",
+      "chapter": "CTA",
+      "text": "New brief every Tuesday.",
+      "builder": "custom",
+      "trans": "flashCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"ek\" style=\"opacity:0\">MACROMECHANICS · EP.10 COMPLETE</div><div class=\"anton\" id=\"et\" style=\"font-size:118px;color:var(--text);opacity:0\">NEW BRIEF</div><div class=\"anton\" id=\"et2\" style=\"font-size:118px;color:var(--accent);opacity:0\">EVERY TUESDAY</div></div>'); FF.stage3d({ components: [ { name: 'orbit_rings', params: {} } ], camera: { move: 'dolly_in' } }); const tl = FF.timeline(); tl.fromTo('#ek', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.08); tl.fromTo('#et', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.2); tl.fromTo('#et2', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.44); FF.camImpact(tl, 0.2, 1.1); FF.mark(0.2, 'impact'); FF.mark(0.44, 'chime_reveal'); FF.finish();"
+      }
+    }
+  ]
+}

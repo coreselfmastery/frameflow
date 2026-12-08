@@ -1,0 +1,502 @@
+{
+  "episodeTitle": "The Basis Trade — The Leveraged Monster Under the Treasury Market",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "macro_ep07",
+  "channel": {
+    "name": "@MacroMechanics",
+    "themePreset": "noir_gold",
+    "captionStyle": "karaokeFill",
+    "bgmStyle": "bgm_cinematic_dark",
+    "voice": "bm_george",
+    "ttsSpeed": 1.0
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "HOOK",
+      "text": "A trillion dollar monster lives under the Treasury market.",
+      "builder": "hook_glitch",
+      "trans": "flashCut",
+      "params": {
+        "word": "$1T BET",
+        "kicker": "THE BASIS TRADE",
+        "sub": "MACROMECHANICS · EP.07",
+        "three": {
+          "preset": "tunnel",
+          "speed": 2.8
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "HOOK",
+      "text": "Hedge funds are short a trillion in Treasury futures. Deliberately.",
+      "builder": "custom",
+      "trans": "glitchCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"kk\" style=\"opacity:0\">THE TWO LEGS</div><div class=\"anton\" id=\"w1\" style=\"font-size:148px;color:var(--text);opacity:0\">BUY THE CASH.</div><div class=\"anton\" id=\"w2\" style=\"font-size:148px;color:var(--accent);opacity:0\">SHORT THE FUTURE.</div></div>'); FF.stage3d({ components: [ { name: 'depth_tunnel', params: { rings: 13, speed: 2.8 } }, { name: 'particle_storm', params: { count: 520, spread: 12 } } ], camera: { move: 'flythrough', from: 8.2, to: -1.4 } }); const tl = FF.timeline(); tl.fromTo('#kk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05); tl.fromTo('#w1', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.18); tl.fromTo('#w2', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.42); FF.camImpact(tl, 0.18, 1.2); FF.mark(0.18, 'impact'); FF.mark(0.42, 'whoosh_fast'); FF.finish();"
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "HOOK",
+      "text": "It is called the basis trade. It is the market's hidden fulcrum.",
+      "builder": "feed_scroll",
+      "trans": "warpSpeed",
+      "params": {
+        "stopWord": "THE BASIS",
+        "subline": "CASH LONG · FUTURES SHORT · COUPON CARRY",
+        "three": {
+          "preset": "datastream",
+          "speed": 2.4
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "MEET",
+      "text": "MacroMechanics. The monster, decoded.",
+      "builder": "section",
+      "trans": "clockWipe",
+      "params": {
+        "num": 1,
+        "totalChapters": 3,
+        "kicker": "MACROMECHANICS · EP.07",
+        "title": "THE BASIS TRADE",
+        "sub": "THE LEVERAGED MONSTER UNDER TREASURIES",
+        "three": {
+          "preset": "city"
+        }
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "MEET",
+      "text": "Step one. Buy the Treasury bond, borrow the cash in repo.",
+      "builder": "three_scene",
+      "trans": "shutterFan",
+      "params": {
+        "kicker": "STEP 01 · THE CASH LEG",
+        "title": "BUY THE BOND",
+        "sub": "BORROW THE CASH IN REPO",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "MEET",
+      "text": "Buy the bond, short the future, harvest the basis.",
+      "builder": "cascade",
+      "trans": "diagSlice",
+      "params": {
+        "rows": [
+          {
+            "label": "CASH BOND",
+            "sub": "BOUGHT IN REPO",
+            "to": "LONG",
+            "color": "#E8B84B"
+          },
+          {
+            "label": "FUTURES",
+            "sub": "SOLD SHORT",
+            "to": "SHORT",
+            "color": "#F5D67B"
+          },
+          {
+            "label": "BASIS",
+            "sub": "FUTURES OVER CASH",
+            "to": "POCKETED",
+            "color": "#D9A441"
+          }
+        ],
+        "three": {
+          "preset": "cubes"
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "chapter": "MEET",
+      "text": "Futures price above cash is the bait. The arbitrage never sleeps.",
+      "builder": "bigtext",
+      "trans": "liquidSwipe",
+      "params": {
+        "kicker": "THE BAIT",
+        "lines": [
+          "THE",
+          "SPREAD"
+        ],
+        "sub": "FUTURES OVER CASH · EVERY SINGLE DAY",
+        "components": [
+          {
+            "name": "holo_panels",
+            "params": {
+              "panels": 5
+            }
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            44,
+            76
+          ]
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "MECH",
+      "text": "Net short futures hit a trillion dollars at the peak.",
+      "builder": "statcount",
+      "trans": "pixelDissolve",
+      "params": {
+        "kicker": "HEDGE FUND NET SHORT · 2024 PEAK",
+        "from": 0,
+        "to": 1000,
+        "prefix": "$",
+        "suffix": "B",
+        "label": "IN TREASURY FUTURES",
+        "sub": "OFR / CFTC ESTIMATES",
+        "components": [
+          {
+            "name": "globe_zoom",
+            "params": {
+              "arcs": 3
+            }
+          }
+        ],
+        "camera": {
+          "move": "overshoot",
+          "distance": 6.4
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "MECH",
+      "text": "Leverage runs fifty to one hundred times. On Treasuries.",
+      "builder": "custom",
+      "trans": "dotMatrix",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"cn\" style=\"padding:24px 30px;opacity:0;border-top:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">THE ENGINE</div><div class=\"anton\" style=\"font-size:52px;color:var(--text);margin-top:8px\">LEVERAGE × 50 - 100</div></div></div>'); FF.stage3d({ components: [ { name: 'coin_cascade', params: { count: 34 } }, { name: 'spotlight_cone', params: {} } ], camera: { move: 'arc_sweep', from: -0.6, to: 0.6 } }); const tl = FF.timeline(); tl.fromTo('#cn', { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.5); FF.mark(0.5, 'coin'); FF.mark(0.9, 'tension_sting'); FF.finish();"
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "MECH",
+      "text": "One hundred times leverage. The norm, not the exception.",
+      "builder": "statcount",
+      "trans": "tileFlip",
+      "params": {
+        "kicker": "ACCOUNTING LEVERAGE · TOP END",
+        "from": 0,
+        "to": 100,
+        "suffix": "x",
+        "label": "CAPITAL vs POSITION",
+        "sub": "MIS-MARGIN, NOT MADNESS",
+        "components": [
+          {
+            "name": "dark_grid_stage",
+            "params": {
+              "gridSize": 26
+            }
+          }
+        ],
+        "camera": {
+          "move": "arc_sweep",
+          "from": -0.5,
+          "to": 0.5
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "chapter": "MECH",
+      "text": "The prize is a couple of basis points. Size makes it pay.",
+      "builder": "meter",
+      "trans": "magnify",
+      "params": {
+        "kicker": "THE EDGE",
+        "value": 2,
+        "label": "THE RAW RETURN PER BOND",
+        "suffix": "BP",
+        "components": [
+          {
+            "name": "dark_grid_stage",
+            "params": {
+              "gridSize": 22
+            }
+          }
+        ],
+        "camera": {
+          "move": "handheld"
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "MECH",
+      "text": "Carry. Coupon earned, repo paid, a sliver of profit.",
+      "builder": "barchart",
+      "trans": "prismSplit",
+      "params": {
+        "kicker": "THE CARRY MATH",
+        "bars": [
+          {
+            "label": "COUPON",
+            "value": 90,
+            "color": "#E8B84B",
+            "h": 0.9
+          },
+          {
+            "label": "REPO COST",
+            "value": 40,
+            "color": "#8C93A8",
+            "h": 0.4
+          },
+          {
+            "label": "NET BASIS",
+            "value": 12,
+            "color": "#D9A441",
+            "h": 0.12
+          }
+        ],
+        "three": {
+          "preset": "terrain"
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "MECH",
+      "text": "Thousands of desks running the same trade, the same direction.",
+      "builder": "three_scene",
+      "trans": "smokeOut",
+      "params": {
+        "kicker": "THE RISK",
+        "title": "EVERYONE ALIGNED",
+        "sub": "THOUSANDS OF DESKS · ONE TRADE",
+        "three": {
+          "preset": "swarm"
+        }
+      }
+    },
+    {
+      "id": "b14",
+      "chapter": "MECH",
+      "text": "March 2020. The basis blew out and Treasuries were sold into freefall.",
+      "builder": "redacted",
+      "trans": "dataCorrupt",
+      "params": {
+        "kicker": "CLASSIFIED · MAR 2020",
+        "lines": [
+          {
+            "text": "BASIS BLEW OUT WIDE",
+            "highlight": "BLEW OUT",
+            "redact": true
+          },
+          {
+            "text": "DEALERS COULD NOT ABSORB",
+            "highlight": "ABSORB",
+            "redact": true
+          },
+          {
+            "text": "FIRE SALE IN CASH TREASURIES",
+            "highlight": "FIRE SALE",
+            "redact": true
+          }
+        ],
+        "sub": "THE MONSTER TURNED",
+        "components": [
+          {
+            "name": "evidence_board",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "handheld"
+        }
+      }
+    },
+    {
+      "id": "b15",
+      "chapter": "MECH",
+      "text": "Margins raise haircuts, haircuts force unwinds. The spiral.",
+      "builder": "physics_drop",
+      "trans": "curtainSplit",
+      "params": {
+        "items": [
+          "MARGIN CALL",
+          "HAIRCUT UP",
+          "FORCED UNWIND"
+        ],
+        "three": {
+          "preset": "cubes"
+        }
+      }
+    },
+    {
+      "id": "b16",
+      "chapter": "IMPACT",
+      "text": "Calm, a carry trade. Stress, a liquidation engine pointed at Treasuries.",
+      "builder": "compare",
+      "trans": "spinWipe",
+      "params": {
+        "cols": [
+          {
+            "title": "CALM",
+            "body": "A quiet carry trade. Dealers intermediate. Spreads stay tight.",
+            "color": "#E8B84B",
+            "icon": "◆"
+          },
+          {
+            "title": "STRESS",
+            "body": "A liquidation engine. HFs dump cash bonds into falling markets.",
+            "color": "#8C93A8",
+            "icon": "▼"
+          }
+        ],
+        "components": [
+          {
+            "name": "floating_shards",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            46,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "id": "b17",
+      "chapter": "IMPACT",
+      "text": "From niche arbitrage to trillion dollar systemic risk.",
+      "builder": "timeline",
+      "trans": "blindsZip",
+      "params": {
+        "nodes": [
+          {
+            "date": "2018",
+            "title": "THE TRADE GROWS",
+            "sub": "NICHE ARB",
+            "color": "#E8B84B"
+          },
+          {
+            "date": "MAR 2020",
+            "title": "FIRST BLOWOUT",
+            "sub": "UNWIND",
+            "color": "#F5D67B"
+          },
+          {
+            "date": "2024",
+            "title": "$1T PEAK",
+            "sub": "MAX SIZE",
+            "color": "#D9A441"
+          },
+          {
+            "date": "MAR 2025",
+            "title": "STRESS AGAIN",
+            "sub": "REPO VOL",
+            "color": "#8C93A8"
+          }
+        ],
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b18",
+      "chapter": "IMPACT",
+      "text": "Leverage turns a spread into a systemic event.",
+      "builder": "shatter_text",
+      "trans": "zoomThrough",
+      "params": {
+        "word": "LEVERAGE",
+        "kicker": "THE MULTIPLIER",
+        "sub": "SIZE × EVERYONE AT ONCE",
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b19",
+      "chapter": "IMPACT",
+      "text": "Watch futures positioning and repo vol. Both flash first.",
+      "builder": "custom",
+      "trans": "whipLeft",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"wl\" style=\"padding:22px 28px;opacity:0;border-left:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">WATCH TWO GAUGES</div><div class=\"anton\" style=\"font-size:44px;color:var(--text);margin-top:6px\">FUTURES NET SHORT + REPO VOL</div></div></div>'); FF.stage3d({ components: [ { name: 'radar_sweep', params: {} }, { name: 'holo_panels', params: { panels: 4 } } ], camera: { move: 'arc_sweep', from: -0.5, to: 0.5 } }); const tl = FF.timeline(); tl.fromTo('#wl', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.55); FF.mark(0.55, 'laser_scan'); FF.mark(1.1, 'impact'); FF.finish();"
+      }
+    },
+    {
+      "id": "b20",
+      "chapter": "CTA",
+      "text": "Three numbers. That is the whole episode.",
+      "builder": "stat_barrage",
+      "trans": "irisDiamond",
+      "params": {
+        "kicker": "MEMORIZE THESE",
+        "stats": [
+          {
+            "v": 1,
+            "suf": "T",
+            "lab": "NET SHORT FUTURES"
+          },
+          {
+            "v": 100,
+            "suf": "x",
+            "lab": "LEVERAGE TOP END"
+          },
+          {
+            "v": 2,
+            "suf": "BP",
+            "lab": "THE RAW EDGE"
+          }
+        ],
+        "three": {
+          "preset": "ring"
+        }
+      }
+    },
+    {
+      "id": "b21",
+      "chapter": "CTA",
+      "text": "Follow MacroMechanics. The mechanics behind the money.",
+      "builder": "reelcta",
+      "trans": "flashCut",
+      "params": {
+        "pill": "NEW EPISODES",
+        "title": "THE MECHANICS BEHIND THE MONEY",
+        "rows": [
+          "FED PLUMBING DECODED",
+          "MACRO DATA WITHOUT THE NOISE"
+        ],
+        "cta": "FOLLOW @MACROMECHANICS",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b22",
+      "chapter": "CTA",
+      "text": "New brief every Tuesday.",
+      "builder": "custom",
+      "trans": "flashCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"ek\" style=\"opacity:0\">MACROMECHANICS · EP.07 COMPLETE</div><div class=\"anton\" id=\"et\" style=\"font-size:118px;color:var(--text);opacity:0\">NEW BRIEF</div><div class=\"anton\" id=\"et2\" style=\"font-size:118px;color:var(--accent);opacity:0\">EVERY TUESDAY</div></div>'); FF.stage3d({ components: [ { name: 'orbit_rings', params: {} } ], camera: { move: 'dolly_in' } }); const tl = FF.timeline(); tl.fromTo('#ek', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.08); tl.fromTo('#et', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.2); tl.fromTo('#et2', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.44); FF.camImpact(tl, 0.2, 1.1); FF.mark(0.2, 'impact'); FF.mark(0.44, 'chime_reveal'); FF.finish();"
+      }
+    }
+  ]
+}

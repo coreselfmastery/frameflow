@@ -1,0 +1,504 @@
+{
+  "episodeTitle": "LTCM — How a Hedge Fund Almost Broke the System in Five Weeks",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "macro_ep09",
+  "channel": {
+    "name": "@MacroMechanics",
+    "themePreset": "noir_gold",
+    "captionStyle": "karaokeFill",
+    "bgmStyle": "bgm_cinematic_dark",
+    "voice": "bm_george",
+    "ttsSpeed": 1.0
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "HOOK",
+      "text": "A fund with a trillion and a quarter in derivatives. Then Russia defaulted.",
+      "builder": "hook_glitch",
+      "trans": "flashCut",
+      "params": {
+        "word": "$1.25T",
+        "kicker": "LONG-TERM CAPITAL MGMT · 1998",
+        "sub": "MACROMECHANICS · EP.09",
+        "three": {
+          "preset": "tunnel",
+          "speed": 3.0
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "HOOK",
+      "text": "Five billion in capital. One and a quarter trillion in bets.",
+      "builder": "custom",
+      "trans": "glitchCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"kk\" style=\"opacity:0\">THE ASYMMETRY</div><div class=\"anton\" id=\"w1\" style=\"font-size:148px;color:var(--text);opacity:0\">$5B CAPITAL</div><div class=\"anton\" id=\"w2\" style=\"font-size:148px;color:var(--accent);opacity:0\">$1.25T BETS</div></div>'); FF.stage3d({ components: [ { name: 'depth_tunnel', params: { rings: 12, speed: 2.8 } }, { name: 'particle_storm', params: { count: 520, spread: 12 } } ], camera: { move: 'flythrough', from: 8.2, to: -1.4 } }); const tl = FF.timeline(); tl.fromTo('#kk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05); tl.fromTo('#w1', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.18); tl.fromTo('#w2', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.42); FF.camImpact(tl, 0.18, 1.2); FF.mark(0.18, 'impact'); FF.mark(0.42, 'whoosh_fast'); FF.finish();"
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "HOOK",
+      "text": "The smartest fund on Earth. Gone in five weeks of margin calls.",
+      "builder": "feed_scroll",
+      "trans": "warpSpeed",
+      "params": {
+        "stopWord": "MARGIN CALL",
+        "subline": "SPREADS → LEVERAGE → MARGIN CALLS",
+        "three": {
+          "preset": "datastream",
+          "speed": 2.0
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "MEET",
+      "text": "MacroMechanics. The spiral, decoded.",
+      "builder": "section",
+      "trans": "clockWipe",
+      "params": {
+        "num": 1,
+        "totalChapters": 3,
+        "kicker": "MACROMECHANICS · EP.09",
+        "title": "LTCM: THE MARGIN SPIRAL",
+        "sub": "HOW A HEDGE FUND ALMOST BROKE THE SYSTEM",
+        "three": {
+          "preset": "city"
+        }
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "MEET",
+      "text": "Nobel laureates on the board. The finest quant pedigree.",
+      "builder": "three_scene",
+      "trans": "shutterFan",
+      "params": {
+        "kicker": "THE DREAM TEAM",
+        "title": "NOBEL BRAINS",
+        "sub": "OPTION PRICING LEGENDS ON THE PAYROLL",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "MEET",
+      "text": "The strategy. Tiny mispricings, world historic leverage.",
+      "builder": "cascade",
+      "trans": "diagSlice",
+      "params": {
+        "rows": [
+          {
+            "label": "STRATEGY",
+            "sub": "CONVERGENCE TRADES",
+            "to": "HUNT SPREADS",
+            "color": "#E8B84B"
+          },
+          {
+            "label": "LEVERAGE",
+            "sub": "~25x ON BOOK",
+            "to": "AMPLIFY EVERYTHING",
+            "color": "#F5D67B"
+          },
+          {
+            "label": "EXPOSURE",
+            "sub": "$1.25T NOTIONAL",
+            "to": "EVERY MARKET AT ONCE",
+            "color": "#D9A441"
+          }
+        ],
+        "three": {
+          "preset": "cubes"
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "chapter": "MEET",
+      "text": "Twenty five times balance sheet leverage. Multiples in derivatives.",
+      "builder": "bigtext",
+      "trans": "liquidSwipe",
+      "params": {
+        "kicker": "THE ENGINE",
+        "lines": [
+          "LEVERAGE",
+          "25x"
+        ],
+        "sub": "ON BALANCE SHEET · FAR MORE IN DERIVATIVES",
+        "components": [
+          {
+            "name": "holo_panels",
+            "params": {
+              "panels": 5
+            }
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            44,
+            76
+          ]
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "MECH",
+      "text": "Notional derivatives. One point two five trillion.",
+      "builder": "statcount",
+      "trans": "pixelDissolve",
+      "params": {
+        "kicker": "NOTIONAL DERIVATIVES · 1998",
+        "from": 0,
+        "to": 1.25,
+        "prefix": "$",
+        "suffix": "T",
+        "label": "SWAPS · FUTURES · OPTIONS",
+        "sub": "BIS-ESTIMATED EXPOSURE",
+        "components": [
+          {
+            "name": "globe_zoom",
+            "params": {
+              "arcs": 3
+            }
+          }
+        ],
+        "camera": {
+          "move": "overshoot",
+          "distance": 6.4
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "MECH",
+      "text": "August 1998. Russia defaults. The trade of the century breaks.",
+      "builder": "custom",
+      "trans": "dotMatrix",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"cn\" style=\"padding:24px 30px;opacity:0;border-top:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">AUG 17, 1998</div><div class=\"anton\" style=\"font-size:52px;color:var(--text);margin-top:8px\">RUSSIA DEFAULTS</div></div></div>'); FF.stage3d({ components: [ { name: 'coin_cascade', params: { count: 38 } }, { name: 'spotlight_cone', params: {} } ], camera: { move: 'arc_sweep', from: -0.6, to: 0.6 } }); const tl = FF.timeline(); tl.fromTo('#cn', { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.5); FF.mark(0.5, 'coin'); FF.mark(0.9, 'dread'); FF.finish();"
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "MECH",
+      "text": "Five weeks. Four point four billion of capital evaporated.",
+      "builder": "statcount",
+      "trans": "tileFlip",
+      "params": {
+        "kicker": "CAPITAL LOST · AUG - SEP 1998",
+        "from": 0,
+        "to": 4.4,
+        "prefix": "$",
+        "suffix": "B",
+        "label": "FROM $4.8B AT NEW YEAR",
+        "sub": "≈ 90% OF THE FUND",
+        "components": [
+          {
+            "name": "dark_grid_stage",
+            "params": {
+              "gridSize": 26
+            }
+          }
+        ],
+        "camera": {
+          "move": "arc_sweep",
+          "from": -0.5,
+          "to": 0.5
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "chapter": "MECH",
+      "text": "Margin calls, forced sales, more margin calls. Five weeks.",
+      "builder": "meter",
+      "trans": "magnify",
+      "params": {
+        "kicker": "THE SPIRAL",
+        "value": 5,
+        "label": "FROM GENIUS TO GONE",
+        "suffix": " WKS",
+        "components": [
+          {
+            "name": "dark_grid_stage",
+            "params": {
+              "gridSize": 22
+            }
+          }
+        ],
+        "camera": {
+          "move": "handheld"
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "MECH",
+      "text": "Ninety percent of the fund. Gone by late September.",
+      "builder": "barchart",
+      "trans": "prismSplit",
+      "params": {
+        "kicker": "CAPITAL REMAINING",
+        "bars": [
+          {
+            "label": "JAN 1998",
+            "value": 100,
+            "color": "#E8B84B",
+            "h": 1.0
+          },
+          {
+            "label": "AFTER RUSSIA",
+            "value": 20,
+            "color": "#F5D67B",
+            "h": 0.2
+          },
+          {
+            "label": "LATE SEPT",
+            "value": 8,
+            "color": "#8C93A8",
+            "h": 0.08
+          }
+        ],
+        "three": {
+          "preset": "terrain"
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "MECH",
+      "text": "Every bank held the same trades. The selling hit them all.",
+      "builder": "three_scene",
+      "trans": "smokeOut",
+      "params": {
+        "kicker": "THE CONTAGION",
+        "title": "EVERYONE HELD",
+        "sub": "SAME TRADES · SAME COUNTERPARTIES",
+        "three": {
+          "preset": "swarm"
+        }
+      }
+    },
+    {
+      "id": "b14",
+      "chapter": "MECH",
+      "text": "The Fed called the room. Fourteen banks put in three point six billion.",
+      "builder": "redacted",
+      "trans": "dataCorrupt",
+      "params": {
+        "kicker": "CLASSIFIED · NY FED · SEP 1998",
+        "lines": [
+          {
+            "text": "14 BANKS · $3.6B INJECTED",
+            "highlight": "14 BANKS",
+            "redact": true
+          },
+          {
+            "text": "90% OF THE FUND TAKEN",
+            "highlight": "90%",
+            "redact": true
+          },
+          {
+            "text": "UNWOUND IN AN ORDERLY ROOM",
+            "highlight": "ORDERLY",
+            "redact": true
+          }
+        ],
+        "sub": "THE SHOTGUN WEDDING",
+        "components": [
+          {
+            "name": "evidence_board",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "handheld"
+        }
+      }
+    },
+    {
+      "id": "b15",
+      "chapter": "MECH",
+      "text": "Not a taxpayer bailout. A Wall Street rescue, Fed supervised.",
+      "builder": "statcount",
+      "trans": "curtainSplit",
+      "params": {
+        "kicker": "THE PRIVATE RESCUE",
+        "from": 0,
+        "to": 14,
+        "suffix": " BANKS",
+        "label": "IN THE CONSENSUS GROUP",
+        "sub": "SUPERVISED BY THE NY FED",
+        "three": {
+          "preset": "helix"
+        }
+      }
+    },
+    {
+      "id": "b16",
+      "chapter": "IMPACT",
+      "text": "Let it cascade, or fourteen banks eat it together.",
+      "builder": "compare",
+      "trans": "spinWipe",
+      "params": {
+        "cols": [
+          {
+            "title": "WITH THE RESCUE",
+            "body": "Controlled unwind. Losses absorbed by the room. System held.",
+            "color": "#E8B84B",
+            "icon": "◆"
+          },
+          {
+            "title": "WITHOUT IT",
+            "body": "Cascade through counterparties. Everyone's positions liquidated at once.",
+            "color": "#8C93A8",
+            "icon": "▼"
+          }
+        ],
+        "components": [
+          {
+            "name": "floating_shards",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            46,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "id": "b17",
+      "chapter": "IMPACT",
+      "text": "Founded 1994. Dead by 2000. The lesson outlived it.",
+      "builder": "timeline",
+      "trans": "blindsZip",
+      "params": {
+        "nodes": [
+          {
+            "date": "1994",
+            "title": "FOUNDED",
+            "sub": "THE DREAM",
+            "color": "#E8B84B"
+          },
+          {
+            "date": "AUG 1998",
+            "title": "RUSSIA",
+            "sub": "THE BREAK",
+            "color": "#F5D67B"
+          },
+          {
+            "date": "SEP 1998",
+            "title": "THE CALL",
+            "sub": "14 BANKS",
+            "color": "#D9A441"
+          },
+          {
+            "date": "2000",
+            "title": "DISSOLVED",
+            "sub": "THE END",
+            "color": "#8C93A8"
+          }
+        ],
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b18",
+      "chapter": "IMPACT",
+      "text": "Genius without a margin cushion is just leverage with a story.",
+      "builder": "shatter_text",
+      "trans": "zoomThrough",
+      "params": {
+        "word": "GENIUS",
+        "kicker": "THE EPIGRAPH",
+        "sub": "MARGIN CALLS IGNORE PEDIGREES",
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b19",
+      "chapter": "IMPACT",
+      "text": "Watch where leverage and counterparty chains concentrate.",
+      "builder": "custom",
+      "trans": "whipLeft",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"wl\" style=\"padding:22px 28px;opacity:0;border-left:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">THE REAL LESSON</div><div class=\"anton\" style=\"font-size:44px;color:var(--text);margin-top:6px\">COUNTERPARTY CONCENTRATION</div></div></div>'); FF.stage3d({ components: [ { name: 'radar_sweep', params: {} }, { name: 'holo_panels', params: { panels: 4 } } ], camera: { move: 'arc_sweep', from: -0.5, to: 0.5 } }); const tl = FF.timeline(); tl.fromTo('#wl', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.55); FF.mark(0.55, 'laser_scan'); FF.mark(1.1, 'impact'); FF.finish();"
+      }
+    },
+    {
+      "id": "b20",
+      "chapter": "CTA",
+      "text": "Three numbers. That is the whole episode.",
+      "builder": "stat_barrage",
+      "trans": "irisDiamond",
+      "params": {
+        "kicker": "MEMORIZE THESE",
+        "stats": [
+          {
+            "v": 1.25,
+            "suf": "T",
+            "lab": "NOTIONAL DERIVATIVES"
+          },
+          {
+            "v": 14,
+            "suf": "",
+            "lab": "BANKS IN THE RESCUE"
+          },
+          {
+            "v": 5,
+            "suf": "WKS",
+            "lab": "FROM GENIUS TO GONE"
+          }
+        ],
+        "three": {
+          "preset": "ring"
+        }
+      }
+    },
+    {
+      "id": "b21",
+      "chapter": "CTA",
+      "text": "Follow MacroMechanics. The mechanics behind the money.",
+      "builder": "reelcta",
+      "trans": "flashCut",
+      "params": {
+        "pill": "NEW EPISODES",
+        "title": "THE MECHANICS BEHIND THE MONEY",
+        "rows": [
+          "FED PLUMBING DECODED",
+          "MACRO DATA WITHOUT THE NOISE"
+        ],
+        "cta": "FOLLOW @MACROMECHANICS",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b22",
+      "chapter": "CTA",
+      "text": "New brief every Tuesday.",
+      "builder": "custom",
+      "trans": "flashCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"ek\" style=\"opacity:0\">MACROMECHANICS · EP.09 COMPLETE</div><div class=\"anton\" id=\"et\" style=\"font-size:118px;color:var(--text);opacity:0\">NEW BRIEF</div><div class=\"anton\" id=\"et2\" style=\"font-size:118px;color:var(--accent);opacity:0\">EVERY TUESDAY</div></div>'); FF.stage3d({ components: [ { name: 'orbit_rings', params: {} } ], camera: { move: 'dolly_in' } }); const tl = FF.timeline(); tl.fromTo('#ek', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.08); tl.fromTo('#et', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.2); tl.fromTo('#et2', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.44); FF.camImpact(tl, 0.2, 1.1); FF.mark(0.2, 'impact'); FF.mark(0.44, 'chime_reveal'); FF.finish();"
+      }
+    }
+  ]
+}

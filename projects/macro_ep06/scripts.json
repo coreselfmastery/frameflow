@@ -1,0 +1,533 @@
+{
+  "episodeTitle": "The Yield Curve — Reading the Fear in the Price of Time",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "macro_ep06",
+  "channel": {
+    "name": "@MacroMechanics",
+    "themePreset": "noir_gold",
+    "captionStyle": "karaokeFill",
+    "bgmStyle": "bgm_cinematic_dark",
+    "voice": "bm_george",
+    "ttsSpeed": 1.06
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "HOOK",
+      "text": "The indicator that called every recession. It inverted.",
+      "builder": "hook_glitch",
+      "trans": "flashCut",
+      "params": {
+        "word": "INVERTED",
+        "kicker": "THE YIELD CURVE",
+        "sub": "MACROMECHANICS · EP.06",
+        "three": {
+          "preset": "tunnel",
+          "speed": 2.6
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "HOOK",
+      "text": "Every US recession since 1968. One false alarm.",
+      "builder": "custom",
+      "trans": "glitchCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"kk\" style=\"opacity:0\">THE TRACK RECORD</div><div class=\"anton\" id=\"w1\" style=\"font-size:148px;color:var(--text);opacity:0\">EVERY RECESSION.</div><div class=\"anton\" id=\"w2\" style=\"font-size:148px;color:var(--accent);opacity:0\">ONE FALSE ALARM.</div></div>'); FF.stage3d({ components: [ { name: 'depth_tunnel', params: { rings: 11, speed: 2.4 } }, { name: 'particle_storm', params: { count: 500, spread: 11 } } ], camera: { move: 'flythrough', from: 8.2, to: -1.4 } }); const tl = FF.timeline(); tl.fromTo('#kk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05); tl.fromTo('#w1', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.18); tl.fromTo('#w2', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.42); FF.camImpact(tl, 0.18, 1.2); FF.mark(0.18, 'impact'); FF.mark(0.42, 'whoosh_fast'); FF.finish();"
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "HOOK",
+      "text": "The three month versus ten year spread is the siren.",
+      "builder": "feed_scroll",
+      "trans": "warpSpeed",
+      "params": {
+        "stopWord": "3M vs 10Y",
+        "subline": "SHORT ABOVE LONG → THE RECESSION SIREN",
+        "three": {
+          "preset": "datastream",
+          "speed": 1.8
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "MEET",
+      "text": "MacroMechanics. The curve, decoded.",
+      "builder": "section",
+      "trans": "clockWipe",
+      "params": {
+        "num": 1,
+        "totalChapters": 3,
+        "kicker": "MACROMECHANICS · EP.06",
+        "title": "THE YIELD CURVE",
+        "sub": "READING THE FEAR IN THE PRICE OF TIME",
+        "three": {
+          "preset": "city"
+        }
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "MEET",
+      "text": "Long yields price growth. Short yields follow the Fed.",
+      "builder": "three_scene",
+      "trans": "shutterFan",
+      "params": {
+        "kicker": "THE MECHANIC",
+        "title": "LONG vs SHORT",
+        "sub": "GROWTH EXPECTATIONS vs POLICY",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "MEET",
+      "text": "When the Fed's rate sits above growth, the curve flips.",
+      "builder": "cascade",
+      "trans": "diagSlice",
+      "params": {
+        "rows": [
+          {
+            "label": "10Y YIELD",
+            "sub": "GROWTH + INFLATION",
+            "to": "THE FUTURE",
+            "color": "#E8B84B"
+          },
+          {
+            "label": "3M YIELD",
+            "sub": "FED POLICY RATE",
+            "to": "THE PRESENT",
+            "color": "#F5D67B"
+          },
+          {
+            "label": "INVERSION",
+            "sub": "POLICY ABOVE GROWTH",
+            "to": "THE SIREN",
+            "color": "#D9A441"
+          }
+        ],
+        "three": {
+          "preset": "cubes"
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "chapter": "MEET",
+      "text": "The curve is the price of time, from overnight to a decade.",
+      "builder": "bigtext",
+      "trans": "liquidSwipe",
+      "params": {
+        "kicker": "WHAT IT ACTUALLY IS",
+        "lines": [
+          "PRICE",
+          "OF TIME"
+        ],
+        "sub": "EVERY HORIZON, PRICED EVERY DAY",
+        "components": [
+          {
+            "name": "holo_panels",
+            "params": {
+              "panels": 5
+            }
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            44,
+            76
+          ]
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "MECH",
+      "text": "The 2022 inversion ran a record two full years.",
+      "builder": "statcount",
+      "trans": "pixelDissolve",
+      "params": {
+        "kicker": "2022 - 2024",
+        "from": 0,
+        "to": 24,
+        "suffix": " MONTHS",
+        "label": "THE LONGEST INVERSION ON RECORD",
+        "sub": "JULY 2022 → SEPTEMBER 2024",
+        "components": [
+          {
+            "name": "globe_zoom",
+            "params": {
+              "arcs": 3
+            }
+          }
+        ],
+        "camera": {
+          "move": "overshoot",
+          "distance": 6.4
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "MECH",
+      "text": "For two years, ten years paid less than three months. Upside down.",
+      "builder": "custom",
+      "trans": "dotMatrix",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"cn\" style=\"padding:24px 30px;opacity:0;border-top:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">THE FLIP</div><div class=\"anton\" style=\"font-size:52px;color:var(--text);margin-top:8px\">10Y BELOW 3M</div></div></div>'); FF.stage3d({ components: [ { name: 'coin_cascade', params: { count: 28 } }, { name: 'spotlight_cone', params: {} } ], camera: { move: 'arc_sweep', from: -0.6, to: 0.6 } }); const tl = FF.timeline(); tl.fromTo('#cn', { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.5); FF.mark(0.5, 'coin'); FF.mark(0.9, 'tension_sting'); FF.finish();"
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "MECH",
+      "text": "Inverted means the line slopes down. Short pays more.",
+      "builder": "curvechart",
+      "trans": "tileFlip",
+      "params": {
+        "kicker": "THE INVERTED CURVE",
+        "points": [
+          [
+            0,
+            4.6
+          ],
+          [
+            1,
+            4.4
+          ],
+          [
+            2,
+            4.25
+          ],
+          [
+            3,
+            4.1
+          ],
+          [
+            4,
+            3.95
+          ],
+          [
+            5,
+            3.8
+          ],
+          [
+            6,
+            3.7
+          ],
+          [
+            7,
+            3.6
+          ],
+          [
+            8,
+            3.55
+          ],
+          [
+            9,
+            3.5
+          ],
+          [
+            10,
+            3.45
+          ]
+        ],
+        "three": {
+          "preset": "core"
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "chapter": "MECH",
+      "text": "One false alarm since 1968. That was 1966.",
+      "builder": "statcount",
+      "trans": "magnify",
+      "params": {
+        "kicker": "FALSE ALARMS SINCE 1968",
+        "from": 0,
+        "to": 1,
+        "suffix": " MISS",
+        "label": "1966: THE ONLY FALSE SIGNAL",
+        "sub": "EVERY OTHER SIGNAL DELIVERED",
+        "three": {
+          "preset": "circuit"
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "MECH",
+      "text": "The 2023 inversion was the deepest since the early eighties.",
+      "builder": "barchart",
+      "trans": "prismSplit",
+      "params": {
+        "kicker": "INVERSION DEPTH · RELATIVE",
+        "bars": [
+          {
+            "label": "1981",
+            "value": 100,
+            "color": "#8C93A8",
+            "h": 1.0
+          },
+          {
+            "label": "2023",
+            "value": 90,
+            "color": "#E8B84B",
+            "h": 0.9
+          },
+          {
+            "label": "2007",
+            "value": 45,
+            "color": "#F5D67B",
+            "h": 0.45
+          },
+          {
+            "label": "2000",
+            "value": 30,
+            "color": "#D9A441",
+            "h": 0.3
+          }
+        ],
+        "three": {
+          "preset": "terrain"
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "MECH",
+      "text": "Why it works. Tight money breaks credit. The curve measures the bite.",
+      "builder": "three_scene",
+      "trans": "smokeOut",
+      "params": {
+        "kicker": "WHY IT WORKS",
+        "title": "TIGHT MONEY BITES",
+        "sub": "POLICY ABOVE GROWTH BREAKS CREDIT",
+        "three": {
+          "preset": "swarm"
+        }
+      }
+    },
+    {
+      "id": "b14",
+      "chapter": "MECH",
+      "text": "Banks borrow short, lend long. Inversion kills the margin.",
+      "builder": "redacted",
+      "trans": "dataCorrupt",
+      "params": {
+        "kicker": "CLASSIFIED · BANK P&L",
+        "lines": [
+          {
+            "text": "BORROW SHORT, LEND LONG",
+            "highlight": "SHORT",
+            "redact": true
+          },
+          {
+            "text": "INVERSION KILLS THE SPREAD",
+            "highlight": "SPREAD",
+            "redact": true
+          },
+          {
+            "text": "LENDING SLOWS, THEN RECESSION",
+            "highlight": "SLOWS",
+            "redact": true
+          }
+        ],
+        "sub": "THE TRANSMISSION CHANNEL",
+        "components": [
+          {
+            "name": "evidence_board",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "handheld"
+        }
+      }
+    },
+    {
+      "id": "b15",
+      "chapter": "MECH",
+      "text": "At the deepest, the spread was one hundred points under water.",
+      "builder": "statcount",
+      "trans": "curtainSplit",
+      "params": {
+        "kicker": "3M-10Y AT THE BOTTOM · 2023",
+        "from": 0,
+        "to": 100,
+        "suffix": " BP",
+        "label": "UNDERWATER AT THE DEEPEST",
+        "sub": "DEEPEST SINCE 1981",
+        "three": {
+          "preset": "helix"
+        }
+      }
+    },
+    {
+      "id": "b16",
+      "chapter": "IMPACT",
+      "text": "In September 2024 it un-inverted. Now the countdown clock runs.",
+      "builder": "compare",
+      "trans": "spinWipe",
+      "params": {
+        "cols": [
+          {
+            "title": "INVERTED",
+            "body": "Policy above growth. Tight money. The recession watch is on.",
+            "color": "#8C93A8",
+            "icon": "▼"
+          },
+          {
+            "title": "RE-STEEPENED",
+            "body": "Sep 2024: the curve flipped back. The lag clock starts ticking.",
+            "color": "#E8B84B",
+            "icon": "▲"
+          }
+        ],
+        "components": [
+          {
+            "name": "floating_shards",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            46,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "id": "b17",
+      "chapter": "IMPACT",
+      "text": "Two years inverted, then re-steepened. The lag is the test.",
+      "builder": "timeline",
+      "trans": "blindsZip",
+      "params": {
+        "nodes": [
+          {
+            "date": "JUL 2022",
+            "title": "FIRST INVERSION",
+            "sub": "THE SIREN",
+            "color": "#E8B84B"
+          },
+          {
+            "date": "2023",
+            "title": "DEEPEST",
+            "sub": "100BP UNDER",
+            "color": "#F5D67B"
+          },
+          {
+            "date": "SEP 2024",
+            "title": "UN-INVERTED",
+            "sub": "FLIPPED BACK",
+            "color": "#D9A441"
+          },
+          {
+            "date": "THE LAG",
+            "title": "WAITING",
+            "sub": "THE VERDICT PENDING",
+            "color": "#8C93A8"
+          }
+        ],
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b18",
+      "chapter": "IMPACT",
+      "text": "The signal, then the wait. Lags are the cruel part of macro.",
+      "builder": "shatter_text",
+      "trans": "zoomThrough",
+      "params": {
+        "word": "LAG",
+        "kicker": "THE CRUEL PART",
+        "sub": "SIGNAL ≠ RECESSION DATE",
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b19",
+      "chapter": "IMPACT",
+      "text": "Track the spread, then bank lending. That is the transmission.",
+      "builder": "custom",
+      "trans": "whipLeft",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"wl\" style=\"padding:22px 28px;opacity:0;border-left:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">WATCH THE SPREAD</div><div class=\"anton\" style=\"font-size:44px;color:var(--text);margin-top:6px\">3M10Y + BANK LENDING</div></div></div>'); FF.stage3d({ components: [ { name: 'radar_sweep', params: {} }, { name: 'holo_panels', params: { panels: 4 } } ], camera: { move: 'arc_sweep', from: -0.5, to: 0.5 } }); const tl = FF.timeline(); tl.fromTo('#wl', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.55); FF.mark(0.55, 'laser_scan'); FF.mark(1.1, 'impact'); FF.finish();"
+      }
+    },
+    {
+      "id": "b20",
+      "chapter": "CTA",
+      "text": "Three numbers. That is the whole episode.",
+      "builder": "stat_barrage",
+      "trans": "irisDiamond",
+      "params": {
+        "kicker": "MEMORIZE THESE",
+        "stats": [
+          {
+            "v": 24,
+            "suf": "MO",
+            "lab": "RECORD INVERSION STREAK"
+          },
+          {
+            "v": 1,
+            "suf": "",
+            "lab": "FALSE ALARM SINCE 1968"
+          },
+          {
+            "v": 100,
+            "suf": "BP",
+            "lab": "DEEPEST UNDERWATER"
+          }
+        ],
+        "three": {
+          "preset": "ring"
+        }
+      }
+    },
+    {
+      "id": "b21",
+      "chapter": "CTA",
+      "text": "Follow MacroMechanics. The mechanics behind the money.",
+      "builder": "reelcta",
+      "trans": "flashCut",
+      "params": {
+        "pill": "NEW EPISODES",
+        "title": "THE MECHANICS BEHIND THE MONEY",
+        "rows": [
+          "FED PLUMBING DECODED",
+          "MACRO DATA WITHOUT THE NOISE"
+        ],
+        "cta": "FOLLOW @MACROMECHANICS",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b22",
+      "chapter": "CTA",
+      "text": "New brief every Tuesday.",
+      "builder": "custom",
+      "trans": "flashCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"ek\" style=\"opacity:0\">MACROMECHANICS · EP.06 COMPLETE</div><div class=\"anton\" id=\"et\" style=\"font-size:118px;color:var(--text);opacity:0\">NEW BRIEF</div><div class=\"anton\" id=\"et2\" style=\"font-size:118px;color:var(--accent);opacity:0\">EVERY TUESDAY</div></div>'); FF.stage3d({ components: [ { name: 'orbit_rings', params: {} } ], camera: { move: 'dolly_in' } }); const tl = FF.timeline(); tl.fromTo('#ek', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.08); tl.fromTo('#et', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.2); tl.fromTo('#et2', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.44); FF.camImpact(tl, 0.2, 1.1); FF.mark(0.2, 'impact'); FF.mark(0.44, 'chime_reveal'); FF.finish();"
+      }
+    }
+  ]
+}

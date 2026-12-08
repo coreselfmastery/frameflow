@@ -1,0 +1,521 @@
+{
+  "episodeTitle": "September 2019 — The Night the Repo Market Broke",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "macro_ep05",
+  "channel": {
+    "name": "@MacroMechanics",
+    "themePreset": "noir_gold",
+    "captionStyle": "karaokeFill",
+    "bgmStyle": "bgm_cinematic_dark",
+    "voice": "bm_george",
+    "ttsSpeed": 1.06
+  },
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "HOOK",
+      "text": "One September night, cash cost ten percent. The plumbing broke.",
+      "builder": "hook_glitch",
+      "trans": "flashCut",
+      "params": {
+        "word": "10%",
+        "kicker": "REPO MARKET · SEP 17, 2019",
+        "sub": "MACROMECHANICS · EP.05",
+        "three": {
+          "preset": "tunnel",
+          "speed": 3.2
+        }
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "HOOK",
+      "text": "Overnight cash spiked to ten percent. The target was two.",
+      "builder": "custom",
+      "trans": "glitchCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"kk\" style=\"opacity:0\">THE IMPOSSIBLE PRINT</div><div class=\"anton\" id=\"w1\" style=\"font-size:148px;color:var(--text);opacity:0\">CASH: 10%</div><div class=\"anton\" id=\"w2\" style=\"font-size:148px;color:var(--accent);opacity:0\">TARGET: 2%</div></div>'); FF.stage3d({ components: [ { name: 'depth_tunnel', params: { rings: 14, speed: 3.2 } }, { name: 'particle_storm', params: { count: 560, spread: 12 } } ], camera: { move: 'flythrough', from: 8.2, to: -1.4 } }); const tl = FF.timeline(); tl.fromTo('#kk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05); tl.fromTo('#w1', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.18); tl.fromTo('#w2', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.42); FF.camImpact(tl, 0.18, 1.2); FF.mark(0.18, 'impact'); FF.mark(0.42, 'whoosh_fast'); FF.finish();"
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "HOOK",
+      "text": "Repo is the market's heartbeat. That night it skipped hard.",
+      "builder": "feed_scroll",
+      "trans": "warpSpeed",
+      "params": {
+        "stopWord": "REPO SPIKE",
+        "subline": "CASH GONE → RATES SPIKE → FED RESPONDS",
+        "three": {
+          "preset": "datastream",
+          "speed": 2.2
+        }
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "MEET",
+      "text": "MacroMechanics. The spike, decoded.",
+      "builder": "section",
+      "trans": "clockWipe",
+      "params": {
+        "num": 1,
+        "totalChapters": 3,
+        "kicker": "MACROMECHANICS · EP.05",
+        "title": "THE NIGHT REPO BROKE",
+        "sub": "SEPTEMBER 17, 2019 · ANATOMY OF A SPIKE",
+        "three": {
+          "preset": "city"
+        }
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "MEET",
+      "text": "September seventeenth. Corporate taxes drained billions from banks.",
+      "builder": "three_scene",
+      "trans": "shutterFan",
+      "params": {
+        "kicker": "STEP 01 · THE DRAIN",
+        "title": "TAX DAY",
+        "sub": "CASH LEFT THE SYSTEM",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "MEET",
+      "text": "Taxes and Treasury settlement pulled cash out the same day.",
+      "builder": "cascade",
+      "trans": "diagSlice",
+      "params": {
+        "rows": [
+          {
+            "label": "TAX DATE",
+            "sub": "CORPORATE PAYMENTS",
+            "to": "CASH OUT",
+            "color": "#E8B84B"
+          },
+          {
+            "label": "TSY SETTLEMENT",
+            "sub": "NEW PAPER LANDED",
+            "to": "MORE CASH OUT",
+            "color": "#F5D67B"
+          },
+          {
+            "label": "RESERVES",
+            "sub": "THE CUSHION",
+            "to": "TOO THIN",
+            "color": "#D9A441"
+          }
+        ],
+        "three": {
+          "preset": "cubes"
+        }
+      }
+    },
+    {
+      "id": "b07",
+      "chapter": "MEET",
+      "text": "Two years of QT had drained the cushion to the bone.",
+      "builder": "bigtext",
+      "trans": "liquidSwipe",
+      "params": {
+        "kicker": "THE SETUP",
+        "lines": [
+          "CUSHION",
+          "TOO THIN"
+        ],
+        "sub": "QT HAD DRAINED RESERVES FOR TWO YEARS",
+        "components": [
+          {
+            "name": "holo_panels",
+            "params": {
+              "panels": 5
+            }
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            44,
+            76
+          ]
+        }
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "MECH",
+      "text": "Reserves were one point four trillion, half their recent peak.",
+      "builder": "statcount",
+      "trans": "pixelDissolve",
+      "params": {
+        "kicker": "RESERVES · AUG 2019",
+        "from": 0,
+        "to": 1.4,
+        "prefix": "$",
+        "suffix": "T",
+        "label": "FROM ~$2.7T TWO YEARS EARLIER",
+        "sub": "THE CUSHION GONE THIN",
+        "components": [
+          {
+            "name": "globe_zoom",
+            "params": {
+              "arcs": 3
+            }
+          }
+        ],
+        "camera": {
+          "move": "overshoot",
+          "distance": 6.4
+        }
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "MECH",
+      "text": "Banks needed cash and would not lend it. The rate went vertical.",
+      "builder": "custom",
+      "trans": "dotMatrix",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"cn\" style=\"padding:24px 30px;opacity:0;border-top:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">THE CRUNCH</div><div class=\"anton\" style=\"font-size:52px;color:var(--text);margin-top:8px\">CASH DEMAND > SUPPLY</div></div></div>'); FF.stage3d({ components: [ { name: 'coin_cascade', params: { count: 36 } }, { name: 'spotlight_cone', params: {} } ], camera: { move: 'arc_sweep', from: -0.6, to: 0.6 } }); const tl = FF.timeline(); tl.fromTo('#cn', { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.5); FF.mark(0.5, 'coin'); FF.mark(0.9, 'alarm_pulse'); FF.finish();"
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "MECH",
+      "text": "SOFR printed five twenty five. The target was two and a quarter.",
+      "builder": "statcount",
+      "trans": "tileFlip",
+      "params": {
+        "kicker": "SOFR · SEP 17, 2019",
+        "from": 0,
+        "to": 5.25,
+        "suffix": "%",
+        "label": "TARGET RANGE: 2.00 - 2.25%",
+        "sub": "A CONTROL FAILURE",
+        "components": [
+          {
+            "name": "dark_grid_stage",
+            "params": {
+              "gridSize": 26
+            }
+          }
+        ],
+        "camera": {
+          "move": "arc_sweep",
+          "from": -0.5,
+          "to": 0.5
+        }
+      }
+    },
+    {
+      "id": "b11",
+      "chapter": "MECH",
+      "text": "The Fed's own rate broke above its target. Never happens.",
+      "builder": "terminal_type",
+      "trans": "magnify",
+      "params": {
+        "title": "REPO DESK · SEP 17 2019",
+        "lines": [
+          {
+            "t": "SOFR: 5.25% (TARGET 2.00-2.25%)",
+            "c": "err"
+          },
+          {
+            "t": "EFFR: 2.30% — ABOVE THE CEILING",
+            "c": "err"
+          },
+          {
+            "t": "INTRADAY REPO PRINTS: ~10%",
+            "c": "err"
+          },
+          {
+            "t": "FED OPS: ENGAGING",
+            "c": "ok"
+          }
+        ],
+        "chips": [
+          {
+            "t": "OVERNIGHT REPO OPS: ON",
+            "ok": true
+          },
+          {
+            "t": "$60B/MO BILL BUYING: QUEUED",
+            "ok": true
+          }
+        ],
+        "three": {
+          "preset": "circuit"
+        }
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "MECH",
+      "text": "The spike towered over the target. A control failure.",
+      "builder": "barchart",
+      "trans": "prismSplit",
+      "params": {
+        "kicker": "THE SPIKE VS THE TARGET",
+        "bars": [
+          {
+            "label": "SOFR",
+            "value": 525,
+            "color": "#E8B84B",
+            "h": 1.0
+          },
+          {
+            "label": "EFFR",
+            "value": 230,
+            "color": "#F5D67B",
+            "h": 0.44
+          },
+          {
+            "label": "TARGET TOP",
+            "value": 225,
+            "color": "#8C93A8",
+            "h": 0.43
+          }
+        ],
+        "three": {
+          "preset": "terrain"
+        }
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "MECH",
+      "text": "This was not panic. It was plumbing. Reserves had gotten scarce.",
+      "builder": "three_scene",
+      "trans": "smokeOut",
+      "params": {
+        "kicker": "THE FINGERPRINT",
+        "title": "SCARCITY",
+        "sub": "NOT PANIC — A PLUMBING PROBLEM",
+        "three": {
+          "preset": "swarm"
+        }
+      }
+    },
+    {
+      "id": "b14",
+      "chapter": "MECH",
+      "text": "The Fed opened repos, then bought bills to rebuild reserves.",
+      "builder": "redacted",
+      "trans": "dataCorrupt",
+      "params": {
+        "kicker": "CLASSIFIED · NY FED DESK",
+        "lines": [
+          {
+            "text": "OVERNIGHT REPO OPS: DAY ONE",
+            "highlight": "DAY ONE",
+            "redact": true
+          },
+          {
+            "text": "TERM REPO FOLLOWED WEEKLY",
+            "highlight": "TERM",
+            "redact": true
+          },
+          {
+            "text": "BILL BUYING BEGINS OCT 2019",
+            "highlight": "BILLS",
+            "redact": true
+          }
+        ],
+        "sub": "THE RESPONSE PLAYBOOK",
+        "components": [
+          {
+            "name": "evidence_board",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "handheld"
+        }
+      }
+    },
+    {
+      "id": "b15",
+      "chapter": "MECH",
+      "text": "Sixty billion a month in bill purchases rebuilt the cushion.",
+      "builder": "statcount",
+      "trans": "curtainSplit",
+      "params": {
+        "kicker": "THE REBUILD",
+        "from": 0,
+        "to": 60,
+        "prefix": "$",
+        "suffix": "B/MO",
+        "label": "T-BILL PURCHASES FROM OCT 2019",
+        "sub": "RESERVES RESTORED",
+        "three": {
+          "preset": "helix"
+        }
+      }
+    },
+    {
+      "id": "b16",
+      "chapter": "IMPACT",
+      "text": "September 2019 was the rehearsal. March 2020 was the show.",
+      "builder": "compare",
+      "trans": "spinWipe",
+      "params": {
+        "cols": [
+          {
+            "title": "SEP 2019",
+            "body": "A scarcity spike. Fixed with ops and bills in weeks.",
+            "color": "#E8B84B",
+            "icon": "◆"
+          },
+          {
+            "title": "MAR 2020",
+            "body": "A global dash for cash. Only unlimited backstops held.",
+            "color": "#8C93A8",
+            "icon": "▲"
+          }
+        ],
+        "components": [
+          {
+            "name": "floating_shards",
+            "params": {}
+          }
+        ],
+        "camera": {
+          "move": "vertigo",
+          "fov": [
+            46,
+            66
+          ]
+        }
+      }
+    },
+    {
+      "id": "b17",
+      "chapter": "IMPACT",
+      "text": "QT began, reserves drained, the spike arrived, then the pandemic.",
+      "builder": "timeline",
+      "trans": "blindsZip",
+      "params": {
+        "nodes": [
+          {
+            "date": "OCT 2017",
+            "title": "QT BEGINS",
+            "sub": "THE DRAIN",
+            "color": "#E8B84B"
+          },
+          {
+            "date": "2018",
+            "title": "RESERVES SHRINK",
+            "sub": "SLOWLY",
+            "color": "#F5D67B"
+          },
+          {
+            "date": "SEP 2019",
+            "title": "THE SPIKE",
+            "sub": "SCARCITY BITES",
+            "color": "#D9A441"
+          },
+          {
+            "date": "MAR 2020",
+            "title": "THE FLOOD",
+            "sub": "THE OPPOSITE",
+            "color": "#8C93A8"
+          }
+        ],
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b18",
+      "chapter": "IMPACT",
+      "text": "Every crisis mechanic you know was rehearsed that September.",
+      "builder": "shatter_text",
+      "trans": "zoomThrough",
+      "params": {
+        "word": "REHEARSAL",
+        "kicker": "THE LESSON",
+        "sub": "FOR WHAT CAME NEXT",
+        "three": {
+          "preset": "wormhole"
+        }
+      }
+    },
+    {
+      "id": "b19",
+      "chapter": "IMPACT",
+      "text": "Watch reserves. Scarcity is where the next accident starts.",
+      "builder": "custom",
+      "trans": "whipLeft",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"wl\" style=\"padding:22px 28px;opacity:0;border-left:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">WATCH RESERVES</div><div class=\"anton\" style=\"font-size:44px;color:var(--text);margin-top:6px\">SCARCITY STARTS ACCIDENTS</div></div></div>'); FF.stage3d({ components: [ { name: 'radar_sweep', params: {} }, { name: 'holo_panels', params: { panels: 4 } } ], camera: { move: 'arc_sweep', from: -0.5, to: 0.5 } }); const tl = FF.timeline(); tl.fromTo('#wl', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.55); FF.mark(0.55, 'laser_scan'); FF.mark(1.1, 'impact'); FF.finish();"
+      }
+    },
+    {
+      "id": "b20",
+      "chapter": "CTA",
+      "text": "Three numbers. That is the whole episode.",
+      "builder": "stat_barrage",
+      "trans": "irisDiamond",
+      "params": {
+        "kicker": "MEMORIZE THESE",
+        "stats": [
+          {
+            "v": 10,
+            "suf": "%",
+            "lab": "INTRADAY REPO PEAK"
+          },
+          {
+            "v": 5.25,
+            "suf": "%",
+            "lab": "SOFR PRINT"
+          },
+          {
+            "v": 1.4,
+            "suf": "T",
+            "lab": "RESERVES LEFT"
+          }
+        ],
+        "three": {
+          "preset": "ring"
+        }
+      }
+    },
+    {
+      "id": "b21",
+      "chapter": "CTA",
+      "text": "Follow MacroMechanics. The mechanics behind the money.",
+      "builder": "reelcta",
+      "trans": "flashCut",
+      "params": {
+        "pill": "NEW EPISODES",
+        "title": "THE MECHANICS BEHIND THE MONEY",
+        "rows": [
+          "FED PLUMBING DECODED",
+          "MACRO DATA WITHOUT THE NOISE"
+        ],
+        "cta": "FOLLOW @MACROMECHANICS",
+        "three": {
+          "preset": "orbitals"
+        }
+      }
+    },
+    {
+      "id": "b22",
+      "chapter": "CTA",
+      "text": "New brief every Tuesday.",
+      "builder": "custom",
+      "trans": "flashCut",
+      "params": {
+        "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"ek\" style=\"opacity:0\">MACROMECHANICS · EP.05 COMPLETE</div><div class=\"anton\" id=\"et\" style=\"font-size:118px;color:var(--text);opacity:0\">NEW BRIEF</div><div class=\"anton\" id=\"et2\" style=\"font-size:118px;color:var(--accent);opacity:0\">EVERY TUESDAY</div></div>'); FF.stage3d({ components: [ { name: 'orbit_rings', params: {} } ], camera: { move: 'dolly_in' } }); const tl = FF.timeline(); tl.fromTo('#ek', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.08); tl.fromTo('#et', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.2); tl.fromTo('#et2', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.44); FF.camImpact(tl, 0.2, 1.1); FF.mark(0.2, 'impact'); FF.mark(0.44, 'chime_reveal'); FF.finish();"
+      }
+    }
+  ]
+}

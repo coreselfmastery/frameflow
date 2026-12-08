@@ -59,6 +59,7 @@ if (cmd === 'gui') {
     pexelsKey: cfg.pexelsApiKey || process.env.PEXELS_API_KEY,
     forceRender: args.includes('--force'),
     skipQc: args.includes('--skip-qc'),
+    localOk: args.includes('--local-ok'),
     auditFail: args.includes('--audit-fail warn') ? 'warn' : 'fail',
   });
 } else if (cmd === 'qc') {
@@ -92,6 +93,8 @@ Usage:
   frameflow gui [--no-open]             Launch local web studio GUI (port 3847)
   frameflow audit <project>             Capability audit gate (3D coverage, variety, sound)
   frameflow render <project> [--force]  Render a project via CLI (--skip-qc skips QA pass)
+                                         RENDERS ONLY INSIDE THE INSTABOX VM — blocked
+                                         in an agent's own sandbox (--local-ok to dev-override)
   frameflow qc <project>                Visual QA pass: keyframe captures + report
   frameflow config --pexels-key <KEY>   Save Pexels key locally (~/.frameflow/config.json)
   frameflow smoke                       Verify Linux dependencies & audio pack

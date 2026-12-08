@@ -10,9 +10,15 @@ import { assembleProject } from './assemble.mjs';
 import { makeThumbnail } from './make_brand.mjs';
 import { qcProject } from './qc.mjs';
 import { auditScripts } from './capability_audit.mjs';
+import { sandboxGuard } from './vm_guard.mjs';
 
 export async function runProjectPipeline(projectDir, opts = {}) {
   const log = opts.log || console.log;
+
+  log('==> SANDBOX GUARD — production must run inside the InstaBox VM...');
+  const host = sandboxGuard('render pipeline (new_episode.runProjectPipeline)',
+    { allowLocal: opts.localOk, log });
+
   const scripts = JSON.parse(fs.readFileSync(path.join(projectDir, 'scripts.json'), 'utf8'));
 
   log('==> 0/7 Capability audit — full-engine gate (3D coverage, variety, sound, structure)...');
@@ -57,7 +63,7 @@ export async function runProjectPipeline(projectDir, opts = {}) {
   log('==> 6/6 Mixing 48kHz BGM + 40-SFX soundtrack & assembling MP4...');
   const report = await assembleProject(projectDir, { target: opts.target || 'all', force: opts.forceRender, log });
   const thumb = await makeThumbnail(projectDir).catch(() => null);
-  const summary = { finishedAt: new Date().toISOString(), videos: report, thumbnail: thumb, qc: qcSummary };
+  const summary = { finishedAt: new Date().toISOString(), host, videos: report, thumbnail: thumb, qc: qcSummary };
   fs.writeFileSync(path.join(projectDir, 'output', 'run_report.json'), JSON.stringify(summary, null, 2));
   log('DONE! Outputs ready in ' + path.join(projectDir, 'output'));
   return summary;
