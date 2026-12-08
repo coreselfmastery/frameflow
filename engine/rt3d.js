@@ -935,6 +935,7 @@ window.FF3D = (function () {
       else document.body.appendChild(canvas);
 
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      window.__gl3dStatus = { ok: true, engine: 'ff3d' };
       renderer.setPixelRatio(1);
       renderer.setSize(W, H, false);
       const bg = toInt(cssVar('--bg0', '#040812'), 0x040812);
@@ -970,6 +971,7 @@ window.FF3D = (function () {
       return { seek };
     } catch (e) {
       try { const c = document.getElementById('gl3d'); if (c) c.remove(); } catch (_) {}
+      window.__gl3dStatus = { ok: false, error: 'FF3D mount failed: ' + ((e && e.message) || e) };
       console.warn('FF3D mount failed:', e);
       return null;
     }

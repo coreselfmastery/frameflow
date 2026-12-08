@@ -28,7 +28,7 @@ nobody at the screen). Everything in this repo assumes that shape of machine:
 repo/
 ├── AGENTS.md              THIS file — the agent pipeline recipe
 ├── SKILLS.md              shot recipe book & creative direction contract
-├── bin/frameflow.mjs      CLI (gui / render / smoke / qc / agent)
+├── bin/frameflow.mjs      CLI (gui / render / smoke / qc / audit / agent)
 ├── demo/
 │   ├── 2min_vertical/     2-min vertical demo — full stage-by-stage build
 │   │                      (gen_vo → build_storyboard → record → mix) + README_DEMO.md
@@ -39,11 +39,17 @@ repo/
 │                          shader glow, kinetic type, custom-scene examples
 ├── engine/
 │   ├── build_scenes.mjs     scripts.json -> per-scene HTML (esbuild React bundle)
+│   │                        v3.1: dual-runtime dispatch — classic chain for the
+│   │                        41-builder catalog + React for code/components scenes
 │   ├── render_scenes.mjs    Playwright/Chromium frame seeker (deterministic)
+│   │                        v3.1: WebGL probe + per-scene __gl3dStatus hard gate
 │   ├── assemble.mjs         x264 per-segment encode + concat + audio mux
 │   ├── mix_audio.py         numpy soundtrack mixer (SFX + smart BGM)
 │   ├── audio_synth.py       procedural SFX (49) + BGM (7) generator
 │   ├── audio_v5_pack.py     v5 expansion: +16 SFX + 3 BGM (65 SFX + 10 BGM total)
+│   ├── tts_kokoro.py        v3.1: LOCAL Kokoro TTS batch generator (the narrator)
+│   ├── capability_audit.mjs v3.1: full-capability gate (3D coverage, variety,
+│   │                        captions, sound, structure) — blocks flat storyboards
 │   ├── rt.js                in-scene motion runtime (27 builders, GSAP)
 │   ├── rtx.js               extension builders (14) + canvas FX layer (FFX)
 │   ├── rtxt.js              extension transitions (11) + caption styles (5)
@@ -59,8 +65,9 @@ repo/
 │   └── vendor/              three.min.js · anime.min.js · matter.min.js · gsap.min.js
 ├── projects/<name>/
 │   ├── scripts.json         THE storyboard (source of truth)
+│   ├── brand/               channel brand kit (logo, wordmark, banner, spec)
 │   ├── creative_demo/       space-science demo project (make_demo.py + run_demo.mjs)
-│   ├── assets/audio/vo/     voiceover wavs + vo_manifest.json
+│   ├── assets/audio/vo/     Kokoro voiceover wavs + vo_manifest.json
 │   ├── assets/images/       stock photos + stock_index.json
 │   ├── build/<videoKey>/    frames/, segments/, marks.json, mix.wav
 │   ├── scenes/              compiled scene HTML (regenerated each build)
@@ -75,14 +82,19 @@ cd frameflow
 npm install
 python3 engine/audio_synth.py          # 49 SFX + 7 BGM + BPM sidecars (~2 min)
 python3 engine/audio_v5_pack.py        # +16 SFX + 3 BGM => 65 SFX + 10 BGM total
+# LOCAL Kokoro TTS (mandatory — the one and only narrator):
+pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+pip install kokoro soundfile && python3 -m spacy download en_core_web_sm
+# (weights ~330MB download from HuggingFace on first synthesis, cached after)
 # Chromium: install via Playwright cache or system chromium; then:
 export CHROMIUM_PATH=~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome
-node bin/frameflow.mjs smoke           # verify deps
+node bin/frameflow.mjs smoke           # verify deps (incl. Kokoro + 65 SFX + 10 BGM)
 node scripts/smoke_all.mjs instabox_reel   # full-engine scene smoke (22/22 clean)
 ```
 
 WebGL note: scenes with a `three` layer need software WebGL. The renderer already
-passes `--enable-unsafe-swiftshader` (works headless with `--disable-gpu`).
+passes `--enable-unsafe-swiftshader` (works headless with `--disable-gpu`). The
+render now HARD-FAILS if WebGL is dead instead of silently shipping 3D-less videos.
 
 ## 1. Create the storyboard — `projects/<name>/scripts.json`
 
@@ -119,25 +131,23 @@ Duration rule: `scene.dur = vo_dur + pad` (vo wav must exist, else word-count
 estimate). Beats with **empty text** are visual-only: duration = `pad`.
 Long beats (>4.2s AND multiple sentences) auto-split into sub-beats.
 
-## 2. Voiceover pipeline (pre-seed, no Gemini needed)
+## 2. Voiceover pipeline — LOCAL Kokoro TTS (the one and only narrator)
 
-1. Write all beat texts first (final copy), then TTS each beat:
-   `z-ai tts -i "<text>" -o projects/<p>/assets/audio/vo/b01.wav --voice jam --speed 1.12 --format wav`
-   Sleep 9-15s between calls (429 rate limit); retry with backoff.
-2. Post-process EVERY clip (this is what makes a 60s reel actually fit 60s):
+1. Write all beat texts first (final copy), then ONE command does the whole VO stage:
+   ```bash
+   python3 engine/tts_kokoro.py projects/<name>            # whole project
+   python3 engine/tts_kokoro.py projA projB --force         # multi-project, model loads once
+   python3 engine/tts_kokoro.py --test "line" --voice bm_george
    ```
-   ffmpeg -i in.wav -af "
-     silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,
-     areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.10,areverse,
-     silenceremove=stop_periods=-1:stop_duration=0.30:stop_threshold=-42dB:stop_silence=0.16,
-     atempo=<TEMPO>,loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 out.wav
-   ```
-   - The internal `silenceremove` compresses TTS pauses >0.30s down to 0.16s
-     (saves 10-15% runtime and kills list-pause drag).
-   - Choose `<TEMPO>` so that `sum(vo_dur) + 0.16*(n-1) + pads ≈ target-1.5s`.
-     Compute from ffprobe durations; iterate once. (InstaBox v2: raw 69.9s ->
-     trims 65.5s -> net tempo ~1.01x -> 51.4s VO -> 57.5s video.)
-3. Write `assets/audio/vo_manifest.json`: `{"b01": {"file": "b01.wav", "dur": 3.28}, …}`.
+   Voice via `channel.voice` in scripts.json (default `bm_george`), speed via
+   `channel.ttsSpeed`. The engine calls this automatically (`gen_vo.mjs`) — there is
+   NO cloud TTS path anymore: no Gemini, no z-ai, no espeak. Any agent on any box
+   gets identical studio narration, fully offline (Kokoro-82M on torch CPU).
+   Finance-grade voices: `bm_george` (Bloomberg-documentary authority), `bf_emma`
+   (analyst briefing), `af_heart` (premium brand), `af_bella` (bright explainer).
+2. Each clip is post-processed automatically (silence compression > 0.30s → 0.16s,
+   head/tail trim, loudnorm -16 LUFS) — the 60s reel actually fits 60s. Optional
+   `--tempo <x>` for atempo squeeze. `vo_manifest.json` is written for you.
 
 ## 3. Stock imagery (optional)
 
@@ -149,12 +159,19 @@ VLM (reject office-lobby stock masquerading as datacenters etc.).
 ## 4. Render + assemble
 
 ```bash
-# all-in-one driver (skips VO/stock stages since they're pre-seeded):
-CHROMIUM_PATH=$HOME/.cache/ms-playwright/chromium-*/chrome-linux64/chrome \
-  node /path/to/run_render.mjs
-# or via CLI (will also try stock/VO stages; they no-op when pre-seeded):
+# all-in-one driver (audit → Kokoro VO → scenes → QC → render → mix → assemble):
 node bin/frameflow.mjs render <project> [--force]
+# capability audit alone (exit code 2 = blocking failures):
+node bin/frameflow.mjs audit <project>
+# or the full agent pipeline (director → … → QA with VLM frame review):
+node bin/frameflow.mjs agent <project>
 ```
+
+Runtime dispatch (v3.1): beats with `params.code` or `params.components` run on the
+React runtime (declarative 3D stages); every other builder runs the CLASSIC runtime
+(rt.js + rtx.js + rtxt.js — the full 41-builder catalog, FF3D 3D layer, 22
+transitions). The classic `applyTransition` also serves React scenes, so every cut
+gets real transitions.
 
 Caching: `build/<video>/frames/<scene>/.done` marks a scene complete. Delete a
 scene's folder (and `lastframes/<scene>.jpg`) to re-render just that scene.
@@ -173,7 +190,7 @@ Output: `projects/<p>/output/<videoKey>.mp4` + `thumbnail.png`.
 | `reel_beat` | `kicker`,`stat`,`title`,`sub`,`color`,`size`,`img` | fast generic beat, optional photo card |
 | `statcount` | `kicker`,`from`,`to`,`prefix`,`suffix`,`label`,`sub`,`size`,`color` | odometer counter |
 | `bullets_pop` | `kicker`,`title`,`items:[…]` (≤4) | numbered cards pop in sequence |
-| `barchart` | `kicker`,`bars:[{label,value,color,h}]` | bars grow staggered |
+| `barchart` | `kicker`,`bars:[{label,value,color,h}]` | bars grow staggered; `h` is a 0-1 FRACTION of the bar box (0.5 = half; >1 explodes over the frame) |
 | `stock` | `tag`,`badge` + `stockQuery` | full-bleed photo, slow zoom, tag+badge |
 | `split_screen` | `kicker`,`title`,`sub`,`badge` + `stockQuery` | photo card + info card |
 | `redacted` | `kicker`,`lines:[{text,highlight,redact}]`,`sub` | classified-redaction reveal |
@@ -268,7 +285,26 @@ Extension 11 (rtxt.js): `pixelDissolve` `liquidSwipe` `warpSpeed` `prismSplit`
   section energy automation (hook +8%, body -15%, CTA +14%); ducks BGM to 26% under
   VO; accent sub-booms on the first and final cuts; normalizes to -0.1dBFS.
 
-## 9. QA loop (mandatory before delivery)
+## 9. Capability audit (the full-capability gate — mandatory)
+
+Before any render, the storyboard must clear `engine/capability_audit.mjs`
+(`frameflow audit <project>` — the pipeline runs it as step 0 and REFUSES to
+render a failing storyboard):
+
+- **3D coverage ≥ 40% of beats** (hard floor) — every beat should carry a `three`
+  preset, `components` stage, or custom 3D code; target 55%+ for flagship feel
+- **Bespoke ≥ 40%** — custom `code`, declarative `components` or `camera` rigs
+- **Builder variety ≥ 8** distinct builders, never > 2 of the same in a row
+- **Transition variety ≥ 6** distinct (or `auto`)
+- Kinetic captions ON + captionStyle set · BGM from the 10-track bank · 65-SFX pack built
+- HOOK in the first 3 beats · CTA/outro present · 12+ beats · ~40-80s runtime
+- Channel brand + a local Kokoro voice in `channel.voice`
+
+Score is printed per run; blocking failures must be fixed in scripts.json.
+This is the guard against the two failure modes agents keep hitting: flat
+2D-only reels and same-y templated reels.
+
+## 10. QA loop (mandatory before delivery)
 
 1. Extract 2 frames per scene (40% + 80% of each segment) with ffmpeg.
 2. VLM-audit in batches of ~14 frames: "ONLY report defects: text cutoff/overlap,
@@ -277,7 +313,23 @@ Extension 11 (rtxt.js): `pixelDissolve` `liquidSwipe` `warpSpeed` `prismSplit`
    clean. Verify audio: `peak ≤ 0.9`, no near-silent seconds, VO audible over BGM.
 4. Sanity: `ffprobe` duration/size; scene count == beat count (+auto-splits).
 
-## 10. Case study — the InstaBox reel (v2, this repo)
+## 11. Case study — the MacroMechanics flagship (v3.1, this repo)
+
+`projects/macro_mechanics/` — the finance flagship, built after the v3.1 fixes:
+
+- **Niche:** institutional macro-finance explainers (@MacroMechanics, noir_gold,
+  Kokoro `bm_george`, bgm_cinematic_dark, karaokeFill captions)
+- **Audit 100/100** — 100% of beats carry 3D (FF3D presets + component stages +
+  custom code), 10/22 bespoke, 16 distinct builders, 20 distinct transitions
+- 22 beats / ~76s: HOOK (glitch $9T → custom depth-tunnel flythrough → feed_scroll
+  slams) → MEET (section → orbitals → reserve cascade ledger → holo panels →
+  statcount w/ globe) → MECH (coin cascade → RRP meter → data chart → barchart →
+  swarm → redacted dossier → QT statcount) → IMPACT (compare → timeline → shatter
+  TIDE → radar dashboard) → CTA (stat barrage → reelcta → custom endcard)
+- Dual runtime exercised: 10 React scenes (code/components) + 12 classic scenes —
+  both get real transitions via the restored classic engine
+
+## 12. Case study — the InstaBox reel (v2)
 
 `projects/instabox_reel/scripts.json` — 22 beats / 57.5s / 22 cuts:
 HOOK (feed_scroll stop-slam → 3D tunnel → text punch → terminal fail → 3D swarm) →
@@ -288,7 +340,7 @@ chips) → SPEED (3D tunnel x3.4 → 45→9s counter → desktop split) → POWE
 VO: `jam` @1.12, silence-compressed, net ~1.0x tempo, 51.4s.
 BGM: `bgm_neon_drive` 124bpm phase-aligned; captionStyle `wordChip`.
 
-## 11. Gotchas
+## 13. Gotchas
 
 - Never edit `scenes/` — regenerated from scripts.json on every build.
 - `pad` replaces (not adds) the default 0.16s only when text exists; for empty-text
@@ -297,6 +349,8 @@ BGM: `bgm_neon_drive` 124bpm phase-aligned; captionStyle `wordChip`.
 - Keep individual VO clips ≤ 4s post-processing or beats auto-split.
 - The `stock`/`split_screen`/`three_scene`/`feed_scroll` builders hide the HUD chip
   by design (cleaner frames over photos/3D).
+- Custom-scene DOM cards must stay ≥ 560px above the bottom — the reel caption
+  zone owns bottom ~310-490px (z 45). Same for React view bottoms.
 
 ---
 

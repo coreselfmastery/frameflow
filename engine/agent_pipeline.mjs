@@ -9,6 +9,7 @@ import { execFileSync, spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { fetchStockForProject } from './fetch_stock.mjs';
 import { generateVoiceovers } from './gen_vo.mjs';
+import { auditScripts } from './capability_audit.mjs';
 import { buildProjectScenes } from './build_scenes.mjs';
 import { renderProject } from './render_scenes.mjs';
 import { assembleProject } from './assemble.mjs';
@@ -121,6 +122,15 @@ async function directorAgent(projectDir, brief, state, log) {
   scripts.kineticCaptions = scripts.kineticCaptions !== false;
   fs.writeFileSync(path.join(projectDir, 'scripts.json'), JSON.stringify(scripts, null, 2));
   state.stage('director', 'ok', `${scripts.beats.length} beats`);
+  // v3.1: full-capability gate — the director's storyboard must clear it before anything renders
+  const audit = auditScripts(scripts);
+  if (!audit.pass) {
+    log('  [audit] Director storyboard FAILED the capability audit:');
+    for (const g of audit.guidance) log('    - ' + g);
+    log('  [audit] hand-fix scripts.json (3D coverage, builder/trans variety, captions, BGM, HOOK/CTA), then resume');
+  } else {
+    log(`  [audit] PASS — score ${audit.score}/100 (3D ${Math.round(audit.stats.ratio3d * 100)}%)`);
+  }
   return scripts;
 }
 

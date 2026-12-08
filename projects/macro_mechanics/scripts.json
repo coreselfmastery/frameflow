@@ -1,0 +1,149 @@
+{
+  "episodeTitle": "The $9T Machine — How the Fed's Balance Sheet Moves Your Portfolio",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "macro_ep01",
+  "channel": {
+    "name": "@MacroMechanics",
+    "themePreset": "noir_gold",
+    "captionStyle": "karaokeFill",
+    "bgmStyle": "bgm_cinematic_dark",
+    "voice": "bm_george",
+    "ttsSpeed": 1.0
+  },
+  "beats": [
+    {
+      "id": "b01", "chapter": "HOOK",
+      "text": "Nine trillion dollars. Nobody knows what it does.",
+      "builder": "hook_glitch", "trans": "flashCut",
+      "params": { "word": "$9 TRILLION", "kicker": "FED BALANCE SHEET", "sub": "MACROMECHANICS · EP.01", "three": { "preset": "tunnel", "speed": 3.4 } }
+    },
+    {
+      "id": "b02", "chapter": "HOOK",
+      "text": "Not a money printer. The plumbing behind every market.",
+      "builder": "custom", "trans": "glitchCut",
+      "params": { "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"kk\" style=\"opacity:0\">THE FED · OPEN MARKET DESK</div><div class=\"anton\" id=\"w1\" style=\"font-size:148px;color:var(--text);opacity:0\">PLUMBING,</div><div class=\"anton\" id=\"w2\" style=\"font-size:148px;color:var(--accent);opacity:0\">NOT A PRINTING PRESS</div></div>'); FF.stage3d({ components: [ { name: 'depth_tunnel', params: { rings: 12, speed: 3.2 } }, { name: 'particle_storm', params: { count: 620, spread: 12 } } ], camera: { move: 'flythrough', from: 8.2, to: -1.4 } }); const tl = FF.timeline(); tl.fromTo('#kk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05); tl.fromTo('#w1', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.18); tl.fromTo('#w2', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.42); FF.camImpact(tl, 0.18, 1.2); FF.mark(0.18, 'impact'); FF.mark(0.42, 'whoosh_fast'); FF.finish();" }
+    },
+    {
+      "id": "b03", "chapter": "HOOK",
+      "text": "Watch what happens when the pipes turn on.",
+      "builder": "feed_scroll", "trans": "warpSpeed",
+      "params": { "stopWord": "LIQUIDITY", "subline": "RESERVES → DEALERS → MARKETS", "three": { "preset": "datastream", "speed": 2.2 } }
+    },
+    {
+      "id": "b04", "chapter": "MEET",
+      "text": "MacroMechanics. The balance sheet decoded.",
+      "builder": "section", "trans": "clockWipe",
+      "params": { "num": 1, "totalChapters": 3, "kicker": "MACROMECHANICS · EP.01", "title": "THE $9T MACHINE", "sub": "HOW THE FED MOVES EVERY ASSET YOU OWN", "three": { "preset": "city" } }
+    },
+    {
+      "id": "b05", "chapter": "MEET",
+      "text": "Step one. The Fed buys bonds from primary dealers.",
+      "builder": "three_scene", "trans": "shutterFan",
+      "params": { "kicker": "STEP 01 · QE", "title": "FED BUYS BONDS", "sub": "PRIMARY DEALERS · OPEN MARKET DESK", "three": { "preset": "orbitals" } }
+    },
+    {
+      "id": "b06", "chapter": "MEET",
+      "text": "Paying with brand new reserves. Money born yesterday.",
+      "builder": "cascade", "trans": "diagSlice",
+      "params": { "rows": [ { "label": "FED DEBIT", "sub": "SECURITIES +$1B", "to": "+1,000,000,000", "color": "#E8B84B" }, { "label": "BANK CREDIT", "sub": "RESERVES", "to": "+$1,000,000,000", "color": "#E8B84B" }, { "label": "MONEY SUPPLY", "sub": "M0 EXPANDS", "to": "NEWLY CREATED", "color": "#F5D67B" } ], "three": { "preset": "cubes" } }
+    },
+    {
+      "id": "b07", "chapter": "MEET",
+      "text": "Those reserves are raw liquidity for the entire system.",
+      "builder": "bigtext", "trans": "liquidSwipe",
+      "params": { "kicker": "THE FUEL", "lines": [ "RAW", "LIQUIDITY" ], "sub": "THE SYSTEM'S FUEL", "components": [ { "name": "holo_panels", "params": { "panels": 5 } } ], "camera": { "move": "vertigo", "fov": [44, 76] } }
+    },
+    {
+      "id": "b08", "chapter": "MECH",
+      "text": "Banks now hold three point four trillion of it.",
+      "builder": "statcount", "trans": "pixelDissolve",
+      "params": { "kicker": "BANK RESERVES AT THE FED", "from": 0, "to": 3400, "prefix": "$", "suffix": "B", "label": "2024 LEVELS", "sub": "PRE-2008: $47B", "components": [ { "name": "globe_zoom", "params": { "arcs": 3 } } ], "camera": { "move": "overshoot", "distance": 6.4 } }
+    },
+    {
+      "id": "b09", "chapter": "MECH",
+      "text": "Excess cash immediately starts hunting for a home.",
+      "builder": "custom", "trans": "dotMatrix",
+      "params": { "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"cn\" style=\"padding:24px 30px;opacity:0;border-top:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">EXCESS RESERVES</div><div class=\"anton\" style=\"font-size:52px;color:var(--text);margin-top:8px\">CASH HUNTS FOR A HOME</div></div></div>'); FF.stage3d({ components: [ { name: 'coin_cascade', params: { count: 34 } }, { name: 'spotlight_cone', params: {} } ], camera: { move: 'arc_sweep', from: -0.7, to: 0.7 } }); const tl = FF.timeline(); tl.fromTo('#cn', { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.5); FF.mark(0.5, 'coin'); FF.mark(0.9, 'cash_register'); FF.finish();" }
+    },
+    {
+      "id": "b10", "chapter": "MECH",
+      "text": "Two point five trillion parks overnight in reverse repo.",
+      "builder": "meter", "trans": "tileFlip",
+      "params": { "kicker": "OVERNIGHT PARKING", "value": 2550, "label": "ON REVERSE REPO · PEAK 2022", "suffix": "$B", "components": [ { "name": "dark_grid_stage", "params": { "gridSize": 26 } } ], "camera": { "move": "arc_sweep", "from": -0.6, "to": 0.6 } }
+    },
+    {
+      "id": "b11", "chapter": "MECH",
+      "text": "The spill leaks straight into risk assets.",
+      "builder": "custom", "trans": "liquidSwipe",
+      "params": { "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 60px 560px;pointer-events:none\"><div class=\"kicker\" id=\"kk2\" style=\"opacity:0\">LIQUIDITY SPILL · RISK ASSETS</div></div>'); FF.stage3d({ components: [ { name: 'neon_data_chart', params: { values: [12, 19, 26, 38, 52, 71, 96], labels: ['Q1','Q2','Q3','Q4','Q5','Q6','Q7'] } } ], camera: { move: 'overshoot', distance: 10.2 } }); const tl = FF.timeline(); tl.fromTo('#kk2', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3 }, 0.4); FF.mark(0.4, 'laser_scan'); FF.mark(0.8, 'riser_short'); FF.finish();" }
+    },
+    {
+      "id": "b12", "chapter": "MECH",
+      "text": "Stocks. Credit. Crypto. Everything that absorbs a bid.",
+      "builder": "barchart", "trans": "prismSplit",
+      "params": { "kicker": "WHERE THE SPILL GOES", "bars": [ { "label": "STOCKS", "value": 86, "color": "#E8B84B", "h": 0.86 }, { "label": "CREDIT", "value": 72, "color": "#F5D67B", "h": 0.72 }, { "label": "CRYPTO", "value": 64, "color": "#D9A441", "h": 0.64 } ], "three": { "preset": "terrain" } }
+    },
+    {
+      "id": "b13", "chapter": "MECH",
+      "text": "Money never sleeps. It must go somewhere.",
+      "builder": "three_scene", "trans": "smokeOut",
+      "params": { "kicker": "THE IRON LAW", "title": "MONEY GOES SOMEWHERE", "sub": "460 PARTICLES · ONE DESTINATION", "three": { "preset": "swarm" } }
+    },
+    {
+      "id": "b14", "chapter": "MECH",
+      "text": "Then the Fed flips the switch. Quantitative tightening.",
+      "builder": "redacted", "trans": "dataCorrupt",
+      "params": { "kicker": "CLASSIFIED · FOMC", "lines": [ { "text": "FED BALANCE SHEET RUNOFF", "highlight": "RUNOFF", "redact": true }, { "text": "QT ACTIVE SINCE 2022", "highlight": "QT", "redact": true }, { "text": "LIQUIDITY DRAIN ENGAGED", "highlight": "DRAIN", "redact": true } ], "sub": "REVERSE OF QE", "components": [ { "name": "evidence_board", "params": {} } ], "camera": { "move": "handheld" } }
+    },
+    {
+      "id": "b15", "chapter": "MECH",
+      "text": "Ninety five billion drains out every month.",
+      "builder": "statcount", "trans": "magnify",
+      "params": { "kicker": "QT RUNOFF CAP", "from": 0, "to": 95, "prefix": "$", "suffix": "B/MO", "label": "CAP: $60B TSY + $35B MBS", "sub": "SINCE JUNE 2022", "three": { "preset": "terrain" } }
+    },
+    {
+      "id": "b16", "chapter": "IMPACT",
+      "text": "Two regimes. Liquidity flood versus liquidity drain.",
+      "builder": "compare", "trans": "curtainSplit",
+      "params": { "cols": [ { "title": "QE ERA", "body": "Reserves rising. Everything floats. Risk-on by default.", "color": "#E8B84B", "icon": "▲" }, { "title": "QT ERA", "body": "Reserves draining. Cash gets scarce. Volatility returns.", "color": "#8C93A8", "icon": "▼" } ], "components": [ { "name": "floating_shards", "params": {} } ], "camera": { "move": "vertigo", "fov": [46, 66] } }
+    },
+    {
+      "id": "b17", "chapter": "IMPACT",
+      "text": "From pandemic panic to the great drain.",
+      "builder": "timeline", "trans": "spinWipe",
+      "params": { "nodes": [ { "date": "MAR 2020", "title": "QE UNLIMITED", "sub": "PANIC", "color": "#E8B84B" }, { "date": "APR 2022", "title": "$9T PEAK", "sub": "MAX LIQUIDITY", "color": "#F5D67B" }, { "date": "JUN 2022", "title": "QT ON", "sub": "DRAIN", "color": "#D9A441" }, { "date": "NOW", "title": "RUNOFF", "sub": "STILL DRAINING", "color": "#8C93A8" } ], "three": { "preset": "helix" } }
+    },
+    {
+      "id": "b18", "chapter": "IMPACT",
+      "text": "Liquidity is the tide. Respect it when it goes out.",
+      "builder": "shatter_text", "trans": "blindsZip",
+      "params": { "word": "TIDE", "kicker": "RISK WARNING", "sub": "DEPTH IS RELATIVE", "three": { "preset": "wormhole" } }
+    },
+    {
+      "id": "b19", "chapter": "IMPACT",
+      "text": "Track reserves, reverse repo, the balance sheet. The rest is noise.",
+      "builder": "custom", "trans": "zoomThrough",
+      "params": { "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"wl\" style=\"padding:22px 28px;opacity:0;border-left:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">THE ONLY DASHBOARD</div><div class=\"anton\" style=\"font-size:44px;color:var(--text);margin-top:6px\">RESERVES · RRP · BALANCE SHEET</div></div></div>'); FF.stage3d({ components: [ { name: 'radar_sweep', params: {} }, { name: 'holo_panels', params: { panels: 4 } } ], camera: { move: 'arc_sweep', from: -0.5, to: 0.5 } }); const tl = FF.timeline(); tl.fromTo('#wl', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.55); FF.mark(0.55, 'laser_scan'); FF.mark(1.1, 'impact'); FF.finish();" }
+    },
+    {
+      "id": "b20", "chapter": "CTA",
+      "text": "Three numbers. That is the whole story.",
+      "builder": "stat_barrage", "trans": "whipLeft",
+      "params": { "kicker": "MEMORIZE THESE", "stats": [ { "v": 9, "suf": "T", "lab": "PEAK BALANCE SHEET" }, { "v": 2550, "suf": "B", "lab": "REVERSE REPO PEAK" }, { "v": 95, "suf": "B/MO", "lab": "QT DRAIN RATE" } ], "three": { "preset": "ring" } }
+    },
+    {
+      "id": "b21", "chapter": "CTA",
+      "text": "Follow MacroMechanics. The mechanics behind the money.",
+      "builder": "reelcta", "trans": "irisDiamond",
+      "params": { "pill": "NEW EPISODES", "title": "THE MECHANICS BEHIND THE MONEY", "rows": [ "FED PLUMBING DECODED", "MACRO DATA WITHOUT THE NOISE" ], "cta": "FOLLOW @MACROMECHANICS", "three": { "preset": "orbitals" } }
+    },
+    {
+      "id": "b22", "chapter": "CTA",
+      "text": "New brief every Tuesday.",
+      "builder": "custom", "trans": "flashCut",
+      "params": { "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"ek\" style=\"opacity:0\">MACROMECHANICS · EP.01 COMPLETE</div><div class=\"anton\" id=\"et\" style=\"font-size:118px;color:var(--text);opacity:0\">NEW BRIEF</div><div class=\"anton\" id=\"et2\" style=\"font-size:118px;color:var(--accent);opacity:0\">EVERY TUESDAY</div></div>'); FF.stage3d({ components: [ { name: 'orbit_rings', params: {} } ], camera: { move: 'dolly_in' } }); const tl = FF.timeline(); tl.fromTo('#ek', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.08); tl.fromTo('#et', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.2); tl.fromTo('#et2', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.44); FF.camImpact(tl, 0.2, 1.1); FF.mark(0.2, 'impact'); FF.mark(0.44, 'chime_reveal'); FF.finish();" }
+    }
+  ]
+}

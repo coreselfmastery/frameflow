@@ -1,6 +1,6 @@
 {
   "name": "frameflow",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "FrameFlow \u2014 InstaBox-first Linux AI motion-design video studio: React+Three.js 3D scene components, 41+ builders, 22+ transitions, 65 SFX smart mixer, resumable agent pipeline, bundled video-studio-pro kit + 2 real demo videos",
   "type": "module",
   "bin": {

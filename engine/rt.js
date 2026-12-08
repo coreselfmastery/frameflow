@@ -1468,8 +1468,12 @@ window.SCENE = function (spec) {
     attachCamera(tl, spec);
     attachKineticCaptions(tl, spec);
 
+    window.__threeExpected = !!(spec.three || spec.scene3d || spec.components || spec.camera);
     if (spec.three && window.FF3D) {
-      try { window.__ffThree = FF3D.mount(spec); } catch (e) { window.__ffThree = null; }
+      try { window.__ffThree = FF3D.mount(spec); } catch (e) {
+        window.__gl3dStatus = { ok: false, error: 'FF3D threw: ' + ((e && e.message) || e) };
+        window.__ffThree = null;
+      }
     }
 
     /* v5: canvas FX layer (confetti / sparks / shockwaves / particle text — deterministic) */

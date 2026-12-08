@@ -1,0 +1,149 @@
+{
+  "episodeTitle": "Reverse Repo — The $2.5T Parking Garage",
+  "format": "reel_60s",
+  "orientation": "reel",
+  "kineticCaptions": true,
+  "videoKey": "macro_ep02",
+  "channel": {
+    "name": "@MacroMechanics",
+    "themePreset": "noir_gold",
+    "captionStyle": "karaokeFill",
+    "bgmStyle": "bgm_cinematic_dark",
+    "voice": "bm_george",
+    "ttsSpeed": 1.0
+  },
+  "beats": [
+    {
+      "id": "b01", "chapter": "HOOK",
+      "text": "Every night, trillions park inside the Fed. Then vanish by morning.",
+      "builder": "hook_glitch", "trans": "flashCut",
+      "params": { "word": "ON RRP", "kicker": "OVERNIGHT REVERSE REPO", "sub": "MACROMECHANICS · EP.02", "three": { "preset": "tunnel", "speed": 3.0 } }
+    },
+    {
+      "id": "b02", "chapter": "HOOK",
+      "text": "The safest parking garage on Earth. Here's how it works.",
+      "builder": "custom", "trans": "glitchCut",
+      "params": { "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"kk\" style=\"opacity:0\">THE OVERNIGHT GARAGE</div><div class=\"anton\" id=\"w1\" style=\"font-size:148px;color:var(--text);opacity:0\">PARK YOUR TRILLIONS,</div><div class=\"anton\" id=\"w2\" style=\"font-size:148px;color:var(--accent);opacity:0\">GET COLLATERAL BACK</div></div>'); FF.stage3d({ components: [ { name: 'depth_tunnel', params: { rings: 12, speed: 2.6 } }, { name: 'particle_storm', params: { count: 520, spread: 11 } } ], camera: { move: 'flythrough', from: 8.2, to: -1.4 } }); const tl = FF.timeline(); tl.fromTo('#kk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05); tl.fromTo('#w1', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.18); tl.fromTo('#w2', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.42, ease: 'power4.out' }, 0.42); FF.camImpact(tl, 0.18, 1.2); FF.mark(0.18, 'impact'); FF.mark(0.42, 'whoosh_fast'); FF.finish();" }
+    },
+    {
+      "id": "b03", "chapter": "HOOK",
+      "text": "Watch one night in the garage, frame by frame.",
+      "builder": "feed_scroll", "trans": "warpSpeed",
+      "params": { "stopWord": "OVERNIGHT", "subline": "CASH IN → TREASURY OUT → REVERSE AT DAWN", "three": { "preset": "datastream", "speed": 2.0 } }
+    },
+    {
+      "id": "b04", "chapter": "MEET",
+      "text": "MacroMechanics. The reverse repo, decoded.",
+      "builder": "section", "trans": "clockWipe",
+      "params": { "num": 1, "totalChapters": 3, "kicker": "MACROMECHANICS · EP.02", "title": "THE $2.5T GARAGE", "sub": "OVERNIGHT REVERSE REPO FACILITY", "three": { "preset": "city" } }
+    },
+    {
+      "id": "b05", "chapter": "MEET",
+      "text": "Step one. Money funds drown in deposits.",
+      "builder": "three_scene", "trans": "shutterFan",
+      "params": { "kicker": "STEP 01 · THE CROWD", "title": "FUNDS FLOOD IN", "sub": "QE LEFT THEM AWASH IN CASH", "three": { "preset": "orbitals" } }
+    },
+    {
+      "id": "b06", "chapter": "MEET",
+      "text": "QE handed them cash they couldn't deploy.",
+      "builder": "cascade", "trans": "diagSlice",
+      "params": { "rows": [ { "label": "FED BUYS", "sub": "BONDS LEAVE FUNDS", "to": "CASH ARRIVES", "color": "#E8B84B" }, { "label": "FUNDS HOLD", "sub": "DEPOSITS SWELL", "to": "+$ TRILLIONS", "color": "#F5D67B" }, { "label": "PROBLEM", "sub": "CASH NEEDS A HOME", "to": "OVERNIGHT", "color": "#D9A441" } ], "three": { "preset": "cubes" } }
+    },
+    {
+      "id": "b07", "chapter": "MEET",
+      "text": "Cash must hold something safe overnight.",
+      "builder": "bigtext", "trans": "liquidSwipe",
+      "params": { "kicker": "THE RULE", "lines": [ "CASH NEEDS", "COLLATERAL" ], "sub": "SECURITY, EVERY SINGLE NIGHT", "components": [ { "name": "holo_panels", "params": { "panels": 5 } } ], "camera": { "move": "vertigo", "fov": [44, 76] } }
+    },
+    {
+      "id": "b08", "chapter": "MECH",
+      "text": "The Fed offers the trade. Cash in, Treasuries out.",
+      "builder": "statcount", "trans": "pixelDissolve",
+      "params": { "kicker": "THE MECHANICS", "from": 0, "to": 1, "prefix": "TRADE ", "suffix": " SWAP", "label": "CASH FOR TREASURIES", "sub": "REVERSED AT DAWN, PLUS INTEREST", "components": [ { "name": "globe_zoom", "params": { "arcs": 3 } } ], "camera": { "move": "overshoot", "distance": 6.4 } }
+    },
+    {
+      "id": "b09", "chapter": "MECH",
+      "text": "Money funds queue for the Fed's garage every afternoon.",
+      "builder": "custom", "trans": "dotMatrix",
+      "params": { "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"cn\" style=\"padding:24px 30px;opacity:0;border-top:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">THE AFTERNOON QUEUE</div><div class=\"anton\" style=\"font-size:52px;color:var(--text);margin-top:8px\">EVERY FUND. EVERY DAY.</div></div></div>'); FF.stage3d({ components: [ { name: 'coin_cascade', params: { count: 30 } }, { name: 'spotlight_cone', params: {} } ], camera: { move: 'arc_sweep', from: -0.6, to: 0.6 } }); const tl = FF.timeline(); tl.fromTo('#cn', { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.5); FF.mark(0.5, 'coin'); FF.mark(0.9, 'cash_register'); FF.finish();" }
+    },
+    {
+      "id": "b10", "chapter": "MECH",
+      "text": "Usage exploded. Two point five five trillion at the peak.",
+      "builder": "statcount", "trans": "tileFlip",
+      "params": { "kicker": "PEAK USAGE · DEC 2022", "from": 0, "to": 2550, "prefix": "$", "suffix": "B", "label": "PARKED OVERNIGHT", "sub": "THE HIGH-WATER MARK", "components": [ { "name": "dark_grid_stage", "params": { "gridSize": 26 } } ], "camera": { "move": "arc_sweep", "from": -0.5, "to": 0.5 } }
+    },
+    {
+      "id": "b11", "chapter": "MECH",
+      "text": "The rate was tiny. The safety was total.",
+      "builder": "meter", "trans": "magnify",
+      "params": { "kicker": "THE PRICE OF SAFETY", "value": 5, "label": "BASIS POINTS AT THE PEAK", "suffix": "BP", "components": [ { "name": "dark_grid_stage", "params": { "gridSize": 22 } } ], "camera": { "move": "handheld" } }
+    },
+    {
+      "id": "b12", "chapter": "MECH",
+      "text": "Who parks there. Government funds, above all.",
+      "builder": "barchart", "trans": "prismSplit",
+      "params": { "kicker": "THE CUSTOMERS", "bars": [ { "label": "GOV FUNDS", "value": 82, "color": "#E8B84B", "h": 0.82 }, { "label": "PRIME FUNDS", "value": 34, "color": "#F5D67B", "h": 0.34 }, { "label": "OTHERS", "value": 18, "color": "#D9A441", "h": 0.18 } ], "three": { "preset": "terrain" } }
+    },
+    {
+      "id": "b13", "chapter": "MECH",
+      "text": "Bills got scarce. The garage absorbed the overflow.",
+      "builder": "three_scene", "trans": "smokeOut",
+      "params": { "kicker": "THE SHORTAGE", "title": "NO BILLS? GO TO RRP", "sub": "T-BILL SUPPLY COULDN'T ABSORB QE", "three": { "preset": "swarm" } }
+    },
+    {
+      "id": "b14", "chapter": "MECH",
+      "text": "Then QT drained the garage from the other end.",
+      "builder": "redacted", "trans": "dataCorrupt",
+      "params": { "kicker": "CLASSIFIED · FOMC", "lines": [ { "text": "QT DRAINS RESERVES", "highlight": "DRAINS", "redact": true }, { "text": "RRP BECOMES THE BUFFER", "highlight": "BUFFER", "redact": true }, { "text": "GARAGE EMPTIES AS CASH SCARCES", "highlight": "EMPTIES", "redact": true } ], "sub": "THE OTHER DRAIN", "components": [ { "name": "evidence_board", "params": {} } ], "camera": { "move": "handheld" } }
+    },
+    {
+      "id": "b15", "chapter": "MECH",
+      "text": "From two and a half trillion, toward zero.",
+      "builder": "statcount", "trans": "magnify",
+      "params": { "kicker": "THE GREAT UNPARKING", "from": 2550, "to": 0, "prefix": "$", "suffix": "B", "label": "USAGE THROUGH THE DRAIN YEARS", "sub": "RESERVES GOT SCARCE AGAIN", "three": { "preset": "helix" } }
+    },
+    {
+      "id": "b16", "chapter": "IMPACT",
+      "text": "A full garage means fear. An empty one means scarcity.",
+      "builder": "compare", "trans": "curtainSplit",
+      "params": { "cols": [ { "title": "FULL GARAGE", "body": "Excess cash everywhere. Liquidity sloshing. Risk-on fuel.", "color": "#E8B84B", "icon": "▲" }, { "title": "EMPTY GARAGE", "body": "Cash is scarce again. Buffers gone. Stress watch begins.", "color": "#8C93A8", "icon": "▼" } ], "components": [ { "name": "floating_shards", "params": {} } ], "camera": { "move": "vertigo", "fov": [46, 66] } }
+    },
+    {
+      "id": "b17", "chapter": "IMPACT",
+      "text": "From launch to peak to empty, in four years.",
+      "builder": "timeline", "trans": "spinWipe",
+      "params": { "nodes": [ { "date": "MAR 2021", "title": "FACILITY REVIVED", "sub": "SLR EXEMPTION", "color": "#E8B84B" }, { "date": "DEC 2022", "title": "$2.55T PEAK", "sub": "MAX CASH", "color": "#F5D67B" }, { "date": "2024", "title": "DRAIN BEGINS", "sub": "QT BITES", "color": "#D9A441" }, { "date": "2025", "title": "GARAGE NEARLY EMPTY", "sub": "SCARCITY", "color": "#8C93A8" } ], "three": { "preset": "wormhole" } }
+    },
+    {
+      "id": "b18", "chapter": "IMPACT",
+      "text": "The garage is the market's pressure gauge.",
+      "builder": "shatter_text", "trans": "blindsZip",
+      "params": { "word": "GAUGE", "kicker": "READ IT RIGHT", "sub": "PRESSURE, NOT PANIC", "three": { "preset": "wormhole" } }
+    },
+    {
+      "id": "b19", "chapter": "IMPACT",
+      "text": "Watch the gauge. Reserves, RRP, and the balance sheet.",
+      "builder": "custom", "trans": "zoomThrough",
+      "params": { "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 60px 560px;pointer-events:none\"><div class=\"card\" id=\"wl\" style=\"padding:22px 28px;opacity:0;border-left:4px solid var(--accent)\"><div class=\"kicker\" style=\"font-size:16px\">THE FUEL GAUGE</div><div class=\"anton\" style=\"font-size:44px;color:var(--text);margin-top:6px\">RRP = THE PRESSURE READING</div></div></div>'); FF.stage3d({ components: [ { name: 'radar_sweep', params: {} }, { name: 'holo_panels', params: { panels: 4 } } ], camera: { move: 'arc_sweep', from: -0.5, to: 0.5 } }); const tl = FF.timeline(); tl.fromTo('#wl', { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.55); FF.mark(0.55, 'laser_scan'); FF.mark(1.1, 'impact'); FF.finish();" }
+    },
+    {
+      "id": "b20", "chapter": "CTA",
+      "text": "The numbers again. Park. Peak. Empty.",
+      "builder": "stat_barrage", "trans": "whipLeft",
+      "params": { "kicker": "MEMORIZE THESE", "stats": [ { "v": 2550, "suf": "B", "lab": "PEAK OVERNIGHT PARK" }, { "v": 5, "suf": "BP", "lab": "THE PRICE OF SAFETY" }, { "v": 4, "suf": "YRS", "lab": "RISE AND DRAIN" } ], "three": { "preset": "ring" } }
+    },
+    {
+      "id": "b21", "chapter": "CTA",
+      "text": "Follow MacroMechanics. The mechanics behind the money.",
+      "builder": "reelcta", "trans": "irisDiamond",
+      "params": { "pill": "NEW EPISODES", "title": "THE MECHANICS BEHIND THE MONEY", "rows": [ "FED PLUMBING DECODED", "MACRO DATA WITHOUT THE NOISE" ], "cta": "FOLLOW @MACROMECHANICS", "three": { "preset": "orbitals" } }
+    },
+    {
+      "id": "b22", "chapter": "CTA",
+      "text": "New brief every Tuesday.",
+      "builder": "custom", "trans": "flashCut",
+      "params": { "code": "FF.mountHTML('<div style=\"position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center\"><div class=\"kicker\" id=\"ek\" style=\"opacity:0\">MACROMECHANICS · EP.02 COMPLETE</div><div class=\"anton\" id=\"et\" style=\"font-size:118px;color:var(--text);opacity:0\">NEW BRIEF</div><div class=\"anton\" id=\"et2\" style=\"font-size:118px;color:var(--accent);opacity:0\">EVERY TUESDAY</div></div>'); FF.stage3d({ components: [ { name: 'orbit_rings', params: {} } ], camera: { move: 'dolly_in' } }); const tl = FF.timeline(); tl.fromTo('#ek', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.08); tl.fromTo('#et', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.2); tl.fromTo('#et2', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power4.out' }, 0.44); FF.camImpact(tl, 0.2, 1.1); FF.mark(0.2, 'impact'); FF.mark(0.44, 'chime_reveal'); FF.finish();" }
+    }
+  ]
+}

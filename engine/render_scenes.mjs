@@ -50,6 +50,24 @@ export async function renderProject(projectDir, opts = {}) {
     ],
   });
 
+  // v3.1: WebGL sanity probe — silently-dead WebGL used to produce 3D-less videos.
+  // Refuse to render before wasting hours: every 3D scene needs a live WebGL context.
+  {
+    const probe = await browser.newPage();
+    const webglOk = await probe.evaluate(() => {
+      try {
+        const c = document.createElement('canvas');
+        return !!(c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'));
+      } catch (e) { return false; }
+    });
+    await probe.close();
+    if (!webglOk) {
+      await browser.close();
+      throw new Error('WebGL unavailable in this Chromium (SwiftShader off?) — 3D scenes CANNOT render. ' +
+        'The scene HTML needs --enable-unsafe-swiftshader. Refusing to produce a 3D-less video.');
+    }
+  }
+
   const results = {};
   for (const video of targets) {
     const scenes = manifest.scenes[video] || [];
@@ -115,6 +133,15 @@ export async function renderProject(projectDir, opts = {}) {
         await p.goto('file://' + s.file, { waitUntil: 'load' });
         await p.waitForFunction('window.sceneReady === true', null, { timeout: 15000 });
         await p.evaluate(() => document.fonts.ready);
+        // v3.1: loud failure instead of silently rendering a 2D-only scene
+        const gl3d = await p.evaluate(() => ({
+          expected: window.__threeExpected === true,
+          status: window.__gl3dStatus || null,
+        }));
+        if (gl3d.expected && (!gl3d.status || !gl3d.status.ok)) {
+          throw new Error(`scene ${s.name}: 3D layer FAILED — ${gl3d.status?.error || 'no WebGL status'} — ` +
+            'refusing to render a 3D-less frame set. Fix WebGL/scene spec, then re-render.');
+        }
         if (s.i > 0) {
           const prevImg = path.join(lastDir, scenes[s.i - 1].name + '.jpg');
           if (fs.existsSync(prevImg)) {

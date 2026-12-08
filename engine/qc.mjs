@@ -28,8 +28,19 @@ const MIME = {
 };
 
 function findChrome() {
-  const cands = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'];
-  for (const c of cands) if (fs.existsSync(c)) return c;
+  const cands = [process.env.CHROMIUM_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].filter(Boolean);
+  // v3.1: scan the Playwright cache too — agents must not need env vars set by hand
+  try {
+    const cache = path.join(process.env.HOME || '/home', '.cache/ms-playwright');
+    if (fs.existsSync(cache)) {
+      for (const d of fs.readdirSync(cache).filter(d => d.startsWith('chromium'))) {
+        for (const sub of ['chrome-linux64/chrome', 'chrome-linux/chrome']) {
+          cands.push(path.join(cache, d, sub));
+        }
+      }
+    }
+  } catch {}
+  for (const c of cands) if (c && fs.existsSync(c)) return c;
   try { return execFileSync('which', ['chromium'], { encoding: 'utf8' }).trim(); } catch {}
   return '';
 }
@@ -96,7 +107,7 @@ export async function qcProject(projectDir, opts = {}) {
         const s = scenes[i];
         const frames = [];
         try {
-          await page.goto(baseUrl + s.urlPath, { waitUntil: 'domcontentloaded' });
+          await page.goto('file://' + s.file, { waitUntil: 'domcontentloaded' }); // v3.1: http origin blocks file:// subresources -> scenes never booted
           await page.waitForFunction('window.sceneReady === true', null, { timeout: 30000 });
           for (const frac of samples) {
             const t = Math.max(0.05, Math.min(s.dur - 0.05, s.dur * frac));

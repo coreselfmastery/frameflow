@@ -47,6 +47,7 @@ function sceneJSON(spec) {
 
 export async function buildProjectScenes(projectDir) {
   if (!bundleReady) await ensureRuntimeBundle();
+  projectDir = path.resolve(projectDir); // scene manifest must carry absolute file:// paths
   const scriptsPath = path.join(projectDir, 'scripts.json');
   const scripts = JSON.parse(fs.readFileSync(scriptsPath, 'utf8'));
   const voPath = path.join(projectDir, 'assets', 'audio', 'vo_manifest.json');
@@ -151,9 +152,34 @@ export async function buildProjectScenes(projectDir) {
       }
       // file:// absolute asset paths — scenes must be self-contained when loaded
       // by the Playwright renderer and smoke_all.mjs (file:// protocol, no http server)
-      const CSS = 'file://' + path.join(ENGINE_ROOT, 'engine', 'scene.css');
-      const BUNDLE = 'file://' + path.join(ENGINE_ROOT, 'engine', 'vendor', 'rt3d_bundle.js');
-      const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${CSS}"><style>body{width:${W}px;height:${H}px}</style></head><body><script src="${BUNDLE}"><\/script><script>SCENE(${sceneJSON(spec)});<\/script></body></html>`;
+      //
+      // v3.1 RUNTIME DISPATCH: v3.0 shipped only the React bundle, which silently
+      // collapsed ~34 of the 41 builders into a generic hero view (the "flat video"
+      // regression). The scene now loads BOTH runtimes and dispatches:
+      //   - classic rt.js + rtx.js + rtxt.js: the full 41-builder catalog, FF3D 3D
+      //     layer, 22 transitions, 9 caption styles, FFX canvas compositor
+      //   - React rt3d_bundle: bespoke `code` scenes + declarative `components` stages
+      const V = p => 'file://' + path.join(ENGINE_ROOT, 'engine', p);
+      const needsThree = vcfg.items.some(b => (b.params && (b.params.three || b.three)) || b.three);
+      const needsAnime = vcfg.items.some(b => b.builder === 'chip_rain');
+      const needsMatter = vcfg.items.some(b => b.builder === 'physics_drop');
+      const CSS = V('scene.css');
+      const BUNDLE = V('vendor/rt3d_bundle.js');
+      const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${CSS}"><style>body{width:${W}px;height:${H}px}</style></head><body>
+<script src="${V('vendor/gsap.min.js')}"><\/script>
+${needsThree ? `<script src="${V('vendor/three.min.js')}"><\/script>\n<script src="${V('rt3d.js')}"><\/script>` : ''}
+${needsAnime ? `<script src="${V('vendor/anime.min.js')}"><\/script>` : ''}
+${needsMatter ? `<script src="${V('vendor/matter.min.js')}"><\/script>` : ''}
+<script src="${V('rt.js')}"><\/script>
+<script src="${V('rtx.js')}"><\/script>
+<script src="${V('rtxt.js')}"><\/script>
+<script src="${BUNDLE}"><\/script>
+<script>(function (spec) {
+  var wantsReact = typeof spec.code === 'string' || (Array.isArray(spec.components) && spec.components.length);
+  if (wantsReact && window.SCENE_REACT) { SCENE_REACT(spec); }
+  else if (window.SCENE) { SCENE(spec); }
+  else if (window.SCENE_REACT) { SCENE_REACT(spec); }
+})(${sceneJSON(spec)});<\/script></body></html>`;
       const file = path.join(vDir, `${name}.html`);
       fs.writeFileSync(file, html);
       sceneList.push({ name, file, urlPath: `/scenes/${videoKey}/${name}.html`, dur: b.dur, vo: b.id, playVo: b.playVo, captionText: b.captionText });

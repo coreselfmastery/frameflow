@@ -23,6 +23,18 @@ python3 -c "import numpy, scipy, PIL" 2>/dev/null || \
   pip3 install --user --break-system-packages numpy scipy pillow || \
   pip3 install --user numpy scipy pillow
 
+echo "==> Installing LOCAL Kokoro TTS (Kokoro-82M on torch CPU — the one and only narrator)..."
+if ! python3 -c "import torch" 2>/dev/null; then
+  pip3 install --user --break-system-packages torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu || \
+    pip3 install --user torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+fi
+python3 -c "import kokoro, soundfile" 2>/dev/null || \
+  pip3 install --user --break-system-packages kokoro soundfile || \
+  pip3 install --user kokoro soundfile
+python3 -c "import spacy; spacy.load('en_core_web_sm')" 2>/dev/null || \
+  python3 -m spacy download en_core_web_sm || true
+echo "    (Kokoro-82M weights ~330MB download from HuggingFace on first synthesis — cached after)"
+
 echo "==> Installing Node dependencies (@google/genai, express, playwright-core, gsap)..."
 npm install --no-audit --no-fund
 

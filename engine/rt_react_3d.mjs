@@ -170,13 +170,20 @@ function FormulaBreakdownView({ spec }) {
   );
 }
 
+function dossierRows(spec) {
+  // accept BOTH classic redacted format (lines:[{text,highlight,redact}]) and react rows
+  if (Array.isArray(spec.rows) && spec.rows.length) return spec.rows;
+  if (Array.isArray(spec.lines) && spec.lines.length) return spec.lines.map(l => ({ label: l.text }));
+  return [];
+}
 function DossierRevealView({ spec }) {
-  const rows = spec.rows || [];
+  const rows = dossierRows(spec);
+  const title = spec.title || spec.sub || 'REDACTED';
   return h('div', {
     style: {
       position: 'absolute', left: '44px', right: '44px',
       top: spec.orientation === 'reel' ? '160px' : '110px',
-      bottom: spec.orientation === 'reel' ? '420px' : '160px',
+      bottom: spec.orientation === 'reel' ? '560px' : '160px',
       display: 'flex', flexDirection: 'column', justifyContent: 'flex-end',
     }
   },
@@ -226,13 +233,15 @@ function DossierRevealView({ spec }) {
 }
 
 function SplitVerdictView({ spec }) {
-  const a = spec.a || { v: '145 MO', l: 'MINIMUM PATH', sub: '$5,030 TOTAL', color: 'var(--danger)' };
-  const b = spec.b || { v: '27 MO', l: '$100 FLAT / MO', sub: '$2,614 TOTAL', color: 'var(--success)' };
+  // accept BOTH classic compare format (cols:[{title,body,color}]) and react a/b
+  const cols = Array.isArray(spec.cols) ? spec.cols : null;
+  const a = spec.a || (cols && cols[0] ? { v: cols[0].title, l: '', sub: cols[0].body, color: cols[0].color } : { v: '145 MO', l: 'MINIMUM PATH', sub: '$5,030 TOTAL', color: 'var(--danger)' });
+  const b = spec.b || (cols && cols[1] ? { v: cols[1].title, l: '', sub: cols[1].body, color: cols[1].color } : { v: '27 MO', l: '$100 FLAT / MO', sub: '$2,614 TOTAL', color: 'var(--success)' });
   return h('div', {
     style: {
       position: 'absolute', left: '44px', right: '44px',
       top: spec.orientation === 'reel' ? '160px' : '120px',
-      bottom: spec.orientation === 'reel' ? '420px' : '160px',
+      bottom: spec.orientation === 'reel' ? '560px' : '160px',
       display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: '16px',
     }
   },
@@ -293,7 +302,7 @@ function StatCountView({ spec }) {
     style: {
       position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'space-between',
-      padding: spec.orientation === 'reel' ? '145px 48px 435px' : '130px 96px 180px',
+      padding: spec.orientation === 'reel' ? '145px 48px 560px' : '130px 96px 180px',
       textAlign: 'center',
     }
   },
@@ -404,9 +413,10 @@ function buildAnimations(tl, spec) {
       tl.fromTo('.anim-meter', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }, 1.55);
     }
   } else if (t === 'dossier_reveal' || t === 'redacted') {
+    const rows = dossierRows(spec);
     tl.fromTo('.anim-panel', { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'expo.out' }, 0.06);
     mark(0.08, 'paper_slide');
-    (spec.rows || []).forEach((_, i) => {
+    rows.forEach((_, i) => {
       const at = 0.34 + i * 0.26;
       tl.fromTo(`.anim-row-${i}`, { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.26, ease: 'power2.out' }, at);
       mark(at, 'tick_soft');
@@ -533,7 +543,11 @@ function runCustomScene(spec, tl) {
     els: sel => Array.from(document.querySelectorAll(sel)),
     mount(reactEl) { const root = createRoot(stageEl); root.render(reactEl); return root; },
     mountHTML(html) { stageEl.innerHTML = html; },
-    stage3d(opts = {}) { state.stage3d = buildComponentStage(t3dEl, { ...spec, ...opts }); return state.stage3d; },
+    stage3d(opts = {}) {
+      window.__threeExpected = true; // custom scene explicitly requested a 3D stage
+      state.stage3d = buildComponentStage(t3dEl, { ...spec, ...opts });
+      return state.stage3d;
+    },
     timeline() { return tl; },
     mark,
     camImpact: (at, power) => camImpact(tl, at, power),
@@ -567,8 +581,8 @@ function runCustomScene(spec, tl) {
   }
 }
 
-window.applyTransition = function () {};
-window.SCENE = function (spec) {
+window.applyTransition = window.applyTransition || function () {};
+window.SCENE_REACT = function (spec) {
   window.__spec = spec;
   applyThemeVars(spec);
   document.body.innerHTML = `
@@ -599,12 +613,16 @@ window.SCENE = function (spec) {
 
   // Path 2 & 3 — React overlay view, with either the new declarative component stage
   // (spec.components + spec.camera) or the classic scene3d stage.
+  window.__threeExpected = true; // the React runtime ALWAYS mounts a 3D stage
   let stage3d = null;
   if (Array.isArray(spec.components) && spec.components.length) {
     stage3d = buildComponentStage(document.getElementById('stage3d'), spec);
   } else {
     const s3dSpec = { ...spec, scene3d: spec.scene3d || defaultScene3D(spec.type) };
     stage3d = create3DStage(document.getElementById('stage3d'), s3dSpec);
+  }
+  if (!stage3d && !window.__gl3dStatus) {
+    window.__gl3dStatus = { ok: false, error: '3D stage construction returned null' };
   }
   const root = createRoot(document.getElementById('react-stage'));
   root.render(h(SceneComponent, {

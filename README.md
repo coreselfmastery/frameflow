@@ -90,6 +90,31 @@ Ensure `~/.local/bin` is on your `PATH` (e.g. `export PATH="$HOME/.local/bin:$PA
    node projects/creative_demo/run_demo.mjs
    ```
 
+## What's new in v3.1.0
+
+**The full-capability fix release** (Kokoro local TTS + no more flat videos):
+
+- **LOCAL Kokoro TTS, always** — `engine/tts_kokoro.py` (Kokoro-82M on torch CPU) is
+  now the one and only narrator. No Gemini, no z-ai, no espeak. Voice via
+  `channel.voice` (bm_george / bf_emma / af_heart / af_bella...). Batch synth,
+  silence-compression + loudnorm post-chain built in.
+- **Runtime dispatch fix** — v3.0 scenes loaded only the React runtime, which
+  silently collapsed ~34 of the 41 builders into one generic hero view. Scenes now
+  load BOTH runtimes: classic (rt.js/rtx.js/rtxt.js — full builder catalog, FF3D,
+  22 transitions) + React (custom code / declarative components), dispatched per
+  beat. React scenes get real transitions again.
+- **WebGL hard gates** — browser-level probe + per-scene `__gl3dStatus`: a dead 3D
+  layer now aborts the render loudly instead of shipping a 3D-less video.
+- **Capability audit** — `frameflow audit <project>` + pipeline step 0 gate: 3D
+  coverage ≥40% (hard), bespoke ≥40%, builder/transition variety, captions, BGM,
+  HOOK/CTA structure, Kokoro voice. Flat storyboards cannot render.
+- **MacroMechanics flagship** — `projects/macro_mechanics`: finance niche,
+  22 beats / 76s, audit 100/100 (100% 3D, 10 bespoke, 16 builders, 20
+  transitions), Kokoro bm_george narration, full brand kit in `brand/`, plus
+  EP02 storyboard and a 50-episode production slate.
+- **Batch production** — `engine/batch_produce.mjs` renders a project queue
+  sequentially with resume + per-project status.
+
 ## What's new in v3.0.0
 
 - **React + Three.js scene components** (`engine/rt_react_3d.mjs`, `engine/scene_components.mjs`): 12 composable 3D stages + 11 camera rigs as declarative JSON (`components` + `camera` per beat), bundled to a single self-contained runtime via esbuild (`engine/vendor/rt3d_bundle.js`).

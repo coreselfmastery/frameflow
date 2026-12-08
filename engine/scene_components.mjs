@@ -720,7 +720,11 @@ export function buildComponentStage(container, spec) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
-  } catch (e) { return null; }
+  } catch (e) {
+    window.__gl3dStatus = { ok: false, error: 'WebGLRenderer failed: ' + ((e && e.message) || e) };
+    return null;
+  }
+  window.__gl3dStatus = { ok: true, engine: 'components' };
   const w = container.clientWidth || (spec.orientation === 'reel' ? 1080 : 1920);
   const h = container.clientHeight || (spec.orientation === 'reel' ? 1920 : 1080);
   renderer.outputColorSpace = THREE.SRGBColorSpace;

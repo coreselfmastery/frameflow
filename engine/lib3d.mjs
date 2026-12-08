@@ -58,6 +58,7 @@ export function create3DStage(container, spec) {
   try {
     return buildComponentStage(container, merged);
   } catch (e) {
+    window.__gl3dStatus = { ok: false, error: 'create3DStage failed: ' + ((e && e.message) || e) };
     console.warn('create3DStage failed:', e);
     return null;
   }

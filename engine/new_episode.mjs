@@ -9,17 +9,33 @@ import { renderProject } from './render_scenes.mjs';
 import { assembleProject } from './assemble.mjs';
 import { makeThumbnail } from './make_brand.mjs';
 import { qcProject } from './qc.mjs';
+import { auditScripts } from './capability_audit.mjs';
 
 export async function runProjectPipeline(projectDir, opts = {}) {
   const log = opts.log || console.log;
   const scripts = JSON.parse(fs.readFileSync(path.join(projectDir, 'scripts.json'), 'utf8'));
+
+  log('==> 0/7 Capability audit — full-engine gate (3D coverage, variety, sound, structure)...');
+  if (opts.skipAudit !== true) {
+    const audit = auditScripts(scripts);
+    log(`  [audit] score ${audit.score}/100 — 3D ${Math.round(audit.stats.ratio3d * 100)}% · bespoke ${audit.stats.nBespoke}/${audit.stats.beats} · builders ${audit.stats.builders} · trans ${audit.stats.distinctTrans} · ~${audit.stats.estDur}s`);
+    if (!audit.pass) {
+      const msg = ['CAPABILITY AUDIT FAILED (' + audit.fails + ' blocking):', ...audit.guidance].join('\n    ');
+      if (opts.auditFail === 'warn') {
+        log('  [audit] ' + msg);
+      } else {
+        throw new Error('\n' + msg + '\n  Fix scripts.json (or --audit-fail warn to override). No flat/3D-less videos ship.');
+      }
+    }
+  }
+
   log('==> 1/6 Matching stock photography...');
   if (!opts.skipStock) {
     await fetchStockForProject(projectDir, scripts, { pexelsKey: opts.pexelsKey, log });
   }
-  log('==> 2/6 Generating Kokoro/Gemini studio voiceovers...');
+  log('==> 2/7 Generating LOCAL Kokoro studio voiceovers...', );
   if (!opts.skipVo) {
-    await generateVoiceovers(projectDir, scripts, { apiKey: opts.apiKey, localTts: opts.localTts, force: opts.forceVo, log });
+    await generateVoiceovers(projectDir, scripts, { force: opts.forceVo, log });
   }
   log('==> 3/6 Compiling React + Three.js 3D motion-design scenes...');
   await buildProjectScenes(projectDir);

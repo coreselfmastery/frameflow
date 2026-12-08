@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 480" width="1920" height="480">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8DF8E"/>
+      <stop offset="0.55" stop-color="#F0C24B"/>
+      <stop offset="1" stop-color="#B8892D"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="0.28" cy="0.5" r="0.85">
+      <stop offset="0" stop-color="#0D1728"/>
+      <stop offset="1" stop-color="#05080F"/>
+    </radialGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F0C24B" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#F0C24B" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F0C24B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="480" fill="url(#bgGlow)"/>
+
+  <!-- faint hex lattice -->
+  <g stroke="#F0C24B" stroke-opacity="0.08" stroke-width="2" fill="none">
+    <polygon points="1660,70 1730,110 1730,190 1660,230 1590,190 1590,110"/>
+    <polygon points="1770,150 1840,190 1840,270 1770,310 1700,270 1700,190"/>
+    <polygon points="1660,310 1730,350 1730,430 1660,470 1590,430 1590,350"/>
+    <polygon points="240,320 310,360 310,440 240,480 170,440 170,360" transform="translate(-40,-140)"/>
+  </g>
+
+  <!-- mark -->
+  <g transform="translate(140,60) scale(0.75)">
+    <polygon points="240,34 414,134 414,346 240,446 66,346 66,134"
+      fill="none" stroke="#F0C24B" stroke-width="6" stroke-linejoin="round"/>
+    <polyline points="96,326 144,152 192,300 240,118 288,300 336,152 384,326"
+      fill="none" stroke="#38BDF8" stroke-width="10" stroke-opacity="0.35"
+      stroke-linecap="round" stroke-linejoin="round" transform="translate(0,14)"/>
+    <polyline points="96,326 144,152 192,300 240,118 288,300 336,152 384,326"
+      fill="none" stroke="url(#g3)" stroke-width="26"
+      stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#F8DF8E">
+      <circle cx="144" cy="152" r="9"/>
+      <circle cx="240" cy="118" r="11"/>
+      <circle cx="336" cy="152" r="9"/>
+    </g>
+    <line x1="96" y1="368" x2="384" y2="368" stroke="#F0C24B" stroke-width="3" stroke-opacity="0.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- title block -->
+  <text x="560" y="200" font-family="Anton, Archivo Black, sans-serif"
+    font-size="128" letter-spacing="12" fill="#F0C24B">MACROMECHANICS</text>
+  <text x="568" y="258" font-family="JetBrains Mono, monospace"
+    font-size="34" letter-spacing="16" fill="#38BDF8">THE MECHANICS BEHIND THE MONEY</text>
+
+  <!-- pulse separator -->
+  <rect x="568" y="300" width="800" height="3" fill="url(#scan)"/>
+
+  <!-- schedule chips -->
+  <g font-family="JetBrains Mono, monospace" font-size="26" letter-spacing="5" fill="#F0C24B">
+    <rect x="568" y="330" width="330" height="54" rx="12" fill="none" stroke="#F0C24B" stroke-opacity="0.55" stroke-width="2"/>
+    <text x="610" y="366">BALANCE SHEET WATCH</text>
+    <rect x="928" y="330" width="250" height="54" rx="12" fill="none" stroke="#F0C24B" stroke-opacity="0.55" stroke-width="2"/>
+    <text x="962" y="366">NEW TUESDAYS</text>
+    <rect x="1210" y="330" width="150" height="54" rx="12" fill="none" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="2"/>
+    <text x="1243" y="366">@MACROMECH</text>
+  </g>
+</svg>
